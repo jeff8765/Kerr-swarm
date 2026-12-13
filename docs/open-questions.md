@@ -14,10 +14,10 @@
 
 | | Questions |
 |---|---|
-| Open | 117 |
-| Deliberately open (story space) | 26 |
+| Open | 119 |
+| Deliberately open (story space) | 27 |
 | Answered elsewhere, with a pointer left in the doc | 36 |
-| Docs with questions still open | 26 |
+| Docs with questions still open | 27 |
 
 ## The questions by theme
 Each links to its doc's own list, which is the source. Answered questions are left out here; their pointers stay in the docs.
@@ -148,6 +148,9 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [open-drums.md](open-drums.md#open-questions): What the Lantern's beam-by-share rule makes of a drum's unused shares over very long times.
 - [open-drums.md](open-drums.md#open-questions): How a block gives its leave (by turn, by need, by lot or by a vote), and whether a block ever comes to count its own (families.md § How leave is given).
 - [open-drums.md](open-drums.md#open-questions): Who flies the Long Flight. The Spindle's lifts take about one resident in fifteen through the night, up to one in four if a drum builds for it (raft-habitat.md § Flying), so a block's place on it comes round by turn, goes to a share of each block every year, or is the court's to give. *(deliberately open)*
+- [unrestricted-drums.md](unrestricted-drums.md#open-questions): Which neighbours keep taking Cowslip's certificates if it ever misses a payment, and who keeps the apprentices?
+- [unrestricted-drums.md](unrestricted-drums.md#open-questions): How often a drum abolishes the allowance and how many restore it before they need a Count.
+- [unrestricted-drums.md](unrestricted-drums.md#open-questions): Whether Osier could have done it with its rings shut. *(deliberately open)*
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Glide catches and the frail.** Hedda doesn't glide. Is there a gentler catch lane, or do the old and the ill simply stay home? (raft-transport.md)
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Spirits across the quay.** Sorrel's cheap gin, carried over in visitors' bags, may be part of what keeps Lovage's methanol deaths as low as they are. *(deliberately open)*
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Hollow time by age** gives Sorrel's elders several times an equal share: economy.md's "allotted by age or service" column at work. How much do Low-deck families mind? *(deliberately open)*

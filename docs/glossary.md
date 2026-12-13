@@ -420,6 +420,12 @@ Drums that fit nobody and hold their numbers by standing alone (proposal): about
 
 Matches: free drum, free drums, marked drum, marked drums, service drum, service drums
 
+### Unrestricted drums
+
+Drums that have abolished the birth allowance (proposal). Contraception is voluntary and all the drum's children have equal standing. A free drum still has an allowance. The home drum answers for a lodger's children under the certificate. See unrestricted-drums.md.
+
+Matches: unrestricted drum, unrestricted drums
+
 ### Counted drums
 
 Drums that license first and second children and enforce it (rung 3 and above of people.md's ladder; the fitting, a keep or a penalty is not counting), about 1% of drums at a quiet time and many more after a raft-wide shock. A drum counts when it has to shrink, since people will wait for a third child and won't wait for a first. Where other drums take the implants out by right for two children, a counted drum leaves them in and draws lots, for a decade or two; the darkest are rare and shunned. Named for the Count, the board at every station ring showing people against shares. See people.md.
@@ -434,7 +440,7 @@ Matches: right of the Glide
 
 ### Open drums
 
-Drums that hold births to deaths without coercion and keep their rings open both ways, about a quarter of drums at a quiet time. They run a Margin under par, post a Ledger, leave the giving of third children to their blocks, and spend more of their wallets on each other's time. See open-drums.md.
+Drums that hold births to deaths without a Count and keep their rings open both ways, about a quarter of drums at a quiet time. They run a Margin under par, post a Ledger, leave the giving of third children to their blocks, and spend more of their wallets on each other's time. See open-drums.md.
 
 Matches: open drum, open drums
 
@@ -643,6 +649,12 @@ Galleries behind the drum, outside the jacket, glazed with ~1.5 m of water, wher
 Matches: the Window
 
 ## Across Merrow
+
+### Cowslip and Osier
+
+Two unrestricted drums on Merrow (proposal). Cowslip abolished the allowance six years ago after a Count. Osier has kept a register for four thousand years without one. Visitors disagree about what the children owe to their other table and what the drum owes to swaps. See unrestricted-drums.md.
+
+Matches: Cowslip, Osier
 
 ### The Passing
 
