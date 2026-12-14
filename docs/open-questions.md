@@ -15,7 +15,7 @@
 | | Questions |
 |---|---|
 | Open | 119 |
-| Deliberately open (story space) | 27 |
+| Deliberately open (story space) | 28 |
 | Answered elsewhere, with a pointer left in the doc | 36 |
 | Docs with questions still open | 27 |
 
@@ -51,6 +51,7 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [raft-habitat.md](raft-habitat.md#open-questions): The back-cap rotary joint: ~160 GW of heat in two loops, ~240 m³/s of ammonia, turning at 0.55 rpm.
 - [raft-habitat.md](raft-habitat.md#open-questions): How the hull's heat really splits between the room loop and the hot loop. Planning takes 0.45 / 0.35 kW; if the rooms take 0.55 kW, the hull needs ~2.1 m² rather than ~1.95.
 - [raft-habitat.md](raft-habitat.md#open-questions): How much gravity children need.
+- [raft-habitat.md](raft-habitat.md#open-questions): Where the play sets go in a drum that raises its children low for their bones (ashgrove.md) when its light decks make the better playground. *(deliberately open)*
 - [raft-habitat.md](raft-habitat.md#open-questions): How big the Hollow's lake is: its share of the drum's inside water (habitat-design.md § The moat).
 - [raft-habitat.md](raft-habitat.md#open-questions): How drums lay out their open height: a court in every block, a few great halls, tall streets or none, and who decides. *(deliberately open)*
 - [raft-habitat.md](raft-habitat.md#open-questions): How much of daily life stays inside a drum of 200 M. Cabs are sized for random destinations, the worst case.
