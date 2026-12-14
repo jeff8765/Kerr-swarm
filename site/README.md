@@ -1,6 +1,6 @@
 # World bible site
 
-A static website built from `docs/`. The markdown is the only content: the site adds navigation, search and links, and is rebuilt on every push to `main` by `.github/workflows/pages.yml`, then published with GitHub Pages at https://jeff87654.github.io/Kerr-swarm/.
+A static website built from `docs/`. The markdown is the only content: the site adds navigation, search and links, and is rebuilt on every push to `main` by `.github/workflows/pages.yml`, then published with GitHub Pages at https://jeff8765.github.io/Kerr-swarm/.
 
 ## What the build adds
 

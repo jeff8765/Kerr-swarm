@@ -26,7 +26,7 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 ASSETS = Path(__file__).resolve().parent / "assets"
-REPO = os.environ.get("GITHUB_REPOSITORY", "jeff87654/Kerr-swarm")
+REPO = os.environ.get("GITHUB_REPOSITORY", "jeff8765/Kerr-swarm")
 BRANCH = os.environ.get("SITE_BRANCH", "main")
 SITE_NAME = "Kerr swarm"
 FONTS = ("https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400"

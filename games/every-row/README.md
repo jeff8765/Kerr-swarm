@@ -4,7 +4,7 @@ An endless flight through the drums of Merrow. Each drum is a nation of two hund
 
 Made after Ethan Mollick's [Portals](https://github.com/emollick/ai-portals), for this setting. Everything is generated in the browser as it flies: no pictures, models or recordings are loaded, and the sound is synthesised.
 
-**Watch it** on the site: https://jeff87654.github.io/Kerr-swarm/every-row/
+**Watch it** on the site: https://jeff8765.github.io/Kerr-swarm/every-row/
 
 ## Controls
 

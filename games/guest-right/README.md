@@ -4,7 +4,7 @@ A first-person game set in **Chervil**, the open hall drum across the rows from 
 
 The three days happen in one block, Candlewick. The rest of Chervil is there too. All 65,807 blocks of its indoor city can be walked into or reached by cab, each with its own name, streets, court, hall and cook; and the drum's great places are built by hand, from the vat halls of the Keel and a glide car out to Sorrel to the top of the end walls, both axles, and a Window on the stars.
 
-Play it on the world-bible site at **https://jeff87654.github.io/Kerr-swarm/guest-right/**. A desktop browser with a real graphics card is best; it needs WebGL 2.
+Play it on the world-bible site at **https://jeff8765.github.io/Kerr-swarm/guest-right/**. A desktop browser with a real graphics card is best; it needs WebGL 2.
 
 ## Playing
 
