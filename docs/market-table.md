@@ -1,32 +1,42 @@
 # The market table
 
-*Food system proposal, 14 Dec 2026. A possible refit for one nation drum in the mature Shade. The Mill and Vat tables in cuisine.md, the plant in food-system.md and the prices in daily-life.md remain the baseline. All figures are per person unless marked otherwise.*
+*Food system proposal, 14 Dec 2026. A refit for one nation drum in the mature Shade, with seven dinners and a scene in Chervil. See food-system.md for the three tiers, cuisine.md for ingredient prices and daily-life.md for the household bill. Figures are per person unless marked otherwise.*
 
 At a hall in Chervil they bring round a tray of cucumbers. One cook wants his whole, to crack under the flat of a knife. Another wants the skins in long ribbons and will take all the crooked ones. The broth cook has already bought the middles. Between them they take the tray.
 
 Give the kitchens first choice of **what has to stay whole**. A whole cucumber for the stockpot is an expensive way to make flavoured water. A cucumber you can hear the next table eating is worth growing.
 
-I’d build for **293 W a head**, including the kitchens, air and water, against the Shade’s 330 W. Keep the common basket’s 200 g of fresh food a day. Serve seven different dinners in a week, with intact proteins and something fresh every day. Give cooks the ingredients loose. Leave the choice of a pie, a dumpling or a bowl of broth until after the food has left the Keel.
+Plan for **about 300 W a head** for an everyday week in a refitted hall, including the kitchens, air and water. Keep **330 W** for the average across the Shade. Give each kitchen the common basket’s 200 g of fresh food a head each day. Serve seven different dinners in a week, with intact proteins and something fresh every day. Give cooks the ingredients loose. Leave the choice of a pie, a dumpling or a bowl of broth until after the food has left the Keel.
 
-## What fits on the meter
+## Three numbers for the same drum
 
-Every row buys 2,220 kcal eaten, or 2.580 kWh of food energy a day. The proposed menus also hold protein, fat, digestible carbohydrate and fibre fixed. The old basket gives calories by product, so its exact nutrient mix is unknown.
+- **225 W for bulk synthesis.** The factory takes concentrated carbon dioxide, water, nitrogen gas and minerals and delivers the ingredients for a 2,400 kcal test ration. The central calculation gives 222 W. It stops before distribution, cooking, plate waste and habitat recovery.
+- **About 300 W for a varied diet.** Start again with the hall’s 2,220 kcal menu. Preserve 80 g of protein and 30 g of fibre every day. The direct Mill calculation gives **302 W** including the rest of the food, waste and services. The existing ingredient prices give **293 W** for the same meals. The two estimates bracket the planning figure.
+- **330 W for the Shade.** This is the line in the 2 kWe life. Drums differ, kitchens miss their targets and people give feasts. The average includes the commons’ 230 W food credit and another 100 W from wallets. Add neither of the first two figures to it.
+
+The direct estimate comes to **7.24 kWh a day**, of which the household would pay 1.72 after its credit. That leaves 0.68 kWh against the average, or 5.7 GW in a nation drum of 200 million if everyone ate this way. A 3% Garden takes nearly all that margin. See [the direct Mill calculation](#the-direct-mill).
+
+## What fits at the existing prices
+
+The menu, extras, chart and ingredient ledger below use cuisine.md’s prices. Every row buys 2,220 kcal eaten, or 2.580 kWh of food energy a day. The proposed menus also hold protein, fat, digestible carbohydrate and fibre fixed. The old basket gives calories by product, so its exact nutrient mix is unknown.
 
 | Weekly average | kWh/day | W | Efficiency |
 |---|---:|---:|---:|
 | Shade budget at this intake | 7.92 | 330 | 32.6% |
 | Mill, herbs and amino acids, refitted kitchen | 5.40 | 225 | 47.8% |
 | Seven dinners, 100 g fresh a day | 6.61 | 275 | 39.1% |
-| **Seven dinners, 200 g fresh a day** | **7.03** | **293** | **36.7%** |
+| **Seven dinners at ingredient prices, 200 g fresh** | **7.03** | **293** | **36.7%** |
 | Same food, old kitchen and losses | 7.50 | 313 | 34.4% |
 | 200 g, double the four Vat specialities | 7.31 | 304 | 35.3% |
 | Double portions plus half an orchard apple and a cultivated steak a week | 7.86 | 328 | 32.8% |
 
+The 225 W Mill day in this table includes cooking and recovery for 2,220 kcal with free amino acids. Its numerical match to the 2,400 kcal factory allowance is a coincidence.
+
 **The extra 100 g of greens costs 17½ W.** The kitchen and waste changes together save nearly 20 W. A drum could use those savings to go from a garnish and a small salad to a proper vegetable course, even if the Mill never gets any better.
 
-![Average power for seven dinners at two Garden efficiencies, with and without extras](diagrams/market-table.svg "The percentages on the lines belong to the Garden alone. All three weeks include the rest of the diet and the services.")
+![Average power for seven dinners at two Garden efficiencies, with and without extras](diagrams/market-table.svg "At the ingredient prices in cuisine.md. The percentages on the lines belong to the Garden alone. Each week includes the other foods and services.")
 
-The 293 W week frees **0.89 kWh a day**, or 7.4 GW across a nation drum of 200 million. If the commons keeps paying the first 230 W, the household spends about 1.51 kWh of its 21.6 kWh daily wallet on the rest, against 2.4 today. A drum could keep the difference for bad harvests. The 328 W week leaves just 2.4 W to spare.
+At these prices the 293 W week frees **0.89 kWh a day**, or 7.4 GW across a nation drum of 200 million. If the commons keeps paying the first 230 W, the household spends about 1.51 kWh of its 21.6 kWh daily wallet on the rest, against 2.4 today. A drum could keep the difference for bad harvests. The 328 W week leaves just 2.4 W to spare.
 
 ## Seven dinners
 
@@ -123,34 +133,54 @@ If all three lines miss together and the kitchens stay as they are, the hall can
 
 The Mill figure deserves particular scrutiny. A mole of starch repeats holds about 0.754 kWh of dietary energy. At 67% there’s 1.125 kWh to make it. Going through six methanols takes 18 moles of hydrogen and can give back six. Even with 90% hydrogen return, 95% net yield and an ambitious 40 kWh/kg of new hydrogen including heat supply, the hydrogen alone takes **1.070 kWh**. That leaves 0.055 for the rest. The gas-phase step that gives back the hydrogen alone absorbs about 0.14 kWh of heat per six methanols. Closing that gap requires heat recovery at the right temperature, better yields or a different route.
 
-## A Mill that could do better
+## The direct Mill
 
 Keep methanol for storage and the lines that need it. For the steady load, try making the carbon skeletons at the oxidation state the food needs. A separate set of reusable catalysts assembles starch, oils and proteins. Make the proteins a cook actually wants to set, stretch or whip. Keep the living mycelium, fruit, cultivated fats, DHA and Garden. This is the speculative part of the proposal.
 
-For an electricity test, replace the flour, precision proteins and ordinary Mill solids in the seven dinners. Replace even the flour’s carbohydrate, fat and fibre. With recovered nitrogen supplied as ammonia by the existing loops, budget the following per mole.
+**At the plant gate**, the test ration supplies 383 g digestible carbohydrate, 38 g fibre, 66⅔ g fat and 60 g protein. Count 2 kcal/g for 14 g of fermentable fibre here only. That gives 2,400 kcal, or 2.789 kWh. With nitrogen gas as the source, the products require 2.671 kAh of charge and 0.507 kWh of activation work before losses. At the central assumptions the daily electricity bill in kWh is
+
+`(2.671 × 1.50 + 0.507 / 0.70) / 0.95 + 0.35 ≈ 5.33`.
+
+That’s **222 W at 52.3% efficiency**. Use 225 W for planning. The working range of 50–55% is a judgement about a mature plant. Treat 60–65% as a research goal. Reaching 70% would leave only 3.98 kWh a day for the whole plant, requiring a further saving of about 57% of the frontier case’s assembly electricity if all other costs held steady. At the earlier optimistic assumptions the same calculation gave 194 W.
+
+**At the hall**, replace the flour, precision proteins and ordinary Mill solids in the seven dinners. Replace even the flour’s carbohydrate, fat and fibre. The drum returns nitrogen as ammonia. The calculation uses these charges and activation costs per mole.
 
 | Product represented | Electrons | Activation equivalents |
 |---|---:|---:|
 | Starch or fibre repeat | 24 | 9 |
 | Oil as triolein | 320 | 60 |
-| Mean protein residue | 20.48 | 16 |
+| Mean protein residue | 20.48 from ammonia, 24.56 from nitrogen gas | 16 |
 
-Count 96.485 kJ per mole of electrons per volt across the complete reduction system. Add 50 kJ per activation equivalent divided by the efficiency of supplying that work. Divide both costs together by net yield after recycling, the fraction of work retained in usable product after discards and reprocessing. Add plant auxiliaries and then charge for losses, the other foods and services as before. The starch allowance pays for two three-carbon units at four equivalents each, then one to join the chain. For fat, allow 27 precursor activations, 24 extensions and nine for the backbone and finishing. For protein, allow 12 for the precursor and four for translation. These are energy budgets for a hypothetical route.
+Count 96.485 kJ per mole of electrons per volt across the complete reduction system. Add 50 kJ per activation equivalent divided by the efficiency of supplying that work. Divide both costs together by net yield after recycling, the fraction of work retained in usable product after discards and reprocessing. Add plant auxiliaries and then charge for losses, the other foods and services as before.
+
+The starch allowance pays for two three-carbon units at four equivalents each, then one to join the chain. The harder case uses nine per three-carbon unit as in the Calvin cycle, giving 19 for the repeat. For fat, allow 27 precursor activations, 24 extensions and nine for the backbone and finishing. For protein, allow 12 for the precursor and four for translation. These are energy budgets for a hypothetical route.
 
 For a molecule with `a` carbons, `b` hydrogens, `c` oxygens and `d` nitrogens, the electron count from carbon dioxide, water and ammonia is `4a + b − 2c − 3d`. Ignore trace sulphur. The air and waste line already pays to recover ammonia and re-fix lost nitrogen.
 
-| Effective voltage · net yield · activation efficiency | Auxiliaries, kWh/day | Average W | All-in efficiency |
-|---|---:|---:|---:|
-| 1.60 V · 90% · 50% | 0.60 | 345 | 31.1% |
-| 1.35 V · 97% · 75% | 0.25 | 277 | 38.8% |
-| 1.30 V · 98% · 85% | 0.18 | 264 | 40.7% |
+### What the chemistry has to deliver
 
-At the middle setting the new lines draw about 100 A per person in aggregate, or 10 m² of active electrode at 1 mA/cm². Stacking saves floor, but the metal and the liquid between the plates still count. At that setting separation, circulation, cleaning, heat supply and catalyst replacement together must stay below **0.625 kWh/day** for the new lines to beat the old ones. The model assumes the proteins fold and cook properly. It also assumes that the voltage and activation costs can be achieved together, even though changing the chemical route can change both. Neither the combined performance nor the service life is established.
+The voltage covers both electrodes and electrical conversion losses. The auxiliary allowance covers separation, circulation, cleaning, heat supply and catalyst replacement at the Mill. Each row uses the same chemistry for both menus. Only the hall pays for cooking, lost food and habitat services.
+
+| Assumptions | Bulk test, 2,400 kcal | Hall, 2,220 kcal |
+|---|---:|---:|
+| Frontier · 1.30 V, 98% yield, 85% activation efficiency, 0.18 kWh/day auxiliaries | 181 W · 64.4% | 264 W · 40.7% |
+| Optimistic · 1.35 V, 97%, 75%, 0.25 kWh/day | 194 W · 59.8% | 277 W · 38.8% |
+| **Central · 1.50 V, 95%, 70%, 0.35 kWh/day** | **222 W · 52.3%** | **302 W · 35.6%** |
+| Central with 19 activation equivalents per starch repeat instead of nine | 245 W · 47.5% | 319 W · 33.7% |
+| Higher losses · 1.60 V, 90%, 50%, 0.60 kWh/day | 270 W · 43.1% | 345 W · 31.1% |
+
+At the central settings the hall spends 4.610 kWh a day on direct synthesis, 0.930 on the Garden and 0.473 on the remaining Vat foods. Allow 2% losses on the 6.013 kWh subtotal, then add the same 1.104 kWh of services. That gets to 7.24 kWh without counting nitrogen recovery or the diner’s heat twice.
+
+**Why move up from 194 W?** A route that saves activation work can need electrons delivered at a more demanding potential. A selective reaction on its own says little about the cost of supplying the other electrode and recovering the product. Even keeping all the other optimistic assumptions, the 2,400 kcal plant crosses 200 W at about 1.40 V. At the central voltage, yield and activation efficiency, the direct Mill would need its auxiliary bill below **0.142 kWh/day** to beat the 293 W ingredient estimate. Keep both ways of supplying the kitchens until the machinery earns its place.
+
+**When the Garden falls short.** At 3% Garden efficiency the central week takes **328 W**. If starch also needs 19 activation equivalents the week takes **345 W**. Reduce the fresh order from 200 to **150 g a day** and replace the missing nutrients with staples. The same seven dinners then take 329.7 W. That leaves very little for further losses.
+
+The plant-gate test calls for about 117 A per person in aggregate if the 95% yield is charged as extra current. At 1 mA/cm² that takes nearly 12 m² of electrode area. Just one micrometre of copper across one face would tie up about 105 g, roughly a resident’s entire copper share at the planned white-dwarf mix (element-cycles.md). Stacking saves floor. The design still needs abundant materials, long-lived catalysts and proteins that fold and cook as required.
 
 ## What the drum has to check
 
 - **Space and metal.** At 2% loss the Garden needs 74.5 kg of fresh food per square metre of growing surface per year on the old 1 m² a head. At 5% that’s 4.65 kWh/kg for this mix. For comparison, a review puts vertical-farm lettuce at 60–105 kg/m² a year. Another puts its current electricity cost at 10–18 kWh/kg and the technical target at 3.1–7.4. Fruit crops could spoil both numbers. Keep the refit inside the existing 0.35 t allowance including the larder. Count the wet stores, electrodes, working water and catalysts before replacing any line.
-- **Heat.** In raft-habitat.md the 283 K panels reject 327 W/m² and the 330 K panels 605 W/m². If 37 W disappears from the hot loop, shifting another 44 W from hot to cold would use up all the area saved, even before allowing for plumbing. Check the two temperatures separately and keep the hot tap supplied.
+- **Heat.** In raft-habitat.md the 283 K panels reject 327 W/m² and the 330 K panels 605 W/m². If the direct Mill saves the full 28 W on the hot loop, shifting another 33 W from hot to cold would use up all the area saved, even before allowing for plumbing. Check the two temperatures separately and keep the hot tap supplied.
 - **Air and reserves.** Balance oxygen from electrolysis and plants against people, Vats and waste oxidation on each menu. A more efficient Mill can make less gross oxygen and consume less internally. Preserve independent air regeneration, the cabin’s roughly 55-day emergency margin, 60 kg of survival oxygen, and the separate 95 kg methanol and 145 kg oxygen weather bank in full-swarm.md. The existing plant’s 1.2 kg of gross oxygen per day cannot simply be carried into a new design. The dry ingredients weigh about 44 kg for 90 days before salts and packing. The shorter mineral float in element-cycles.md still needs working recovery.
 - **Food quality.** Keep the vitamin and mineral programme, essential fatty acids, amino acid balance, nucleic acid limits and independent fallback lines in food-system.md. Verify digestibility and the nutrient profile of each substitute, including during a blight. The model balances four quantities. It cannot establish lifelong adequacy or enjoyment.
 
@@ -158,10 +188,11 @@ Try the week in one 400-seat hall. Weigh the returns, meter the kitchen and reco
 
 ## Reproducing the figures
 
-Run [the model](https://github.com/jeff8765/Kerr-swarm/blob/main/models/food_table.py) with Python 3. It checks each day’s four nutrient totals and prints the [weekly ledger](https://github.com/jeff8765/Kerr-swarm/blob/main/models/out/food_table.txt). For a tighter budget try `python3 models/food_table.py --fresh 100 --watts 300 --garden 0.03`. Vary the bulk lines with `--mill` and `--flour`, the kitchen with `--kitchen` and `--loss`, or the protein mix with `--amino`. The search minimises electricity for each count of the six extras at a chosen fresh weight. The seven menus and portion sizes are design choices. Other cuisines will give other answers.
+Run [the model](https://github.com/jeff8765/Kerr-swarm/blob/main/models/food_table.py) with Python 3. It checks each day’s four nutrient totals and prints the [weekly ledger](https://github.com/jeff8765/Kerr-swarm/blob/main/models/out/food_table.txt). Reproduce the difficult week with `python3 models/food_table.py --garden 0.03 --fresh 150`. The bulk test stays fixed when meal settings change. The direct Mill and ingredient estimates both use `--fresh`, `--garden`, `--kitchen` and `--loss`. The ingredient estimate alone uses `--mill`, `--flour` and `--amino`. At those ingredient prices the search minimises electricity for each count of the six extras at a chosen fresh weight. The seven menus and portion sizes are design choices. Other cuisines will give other answers.
 
 ## Evidence behind the estimates
 
+- [Bar-Even and colleagues on carbon fixation](https://doi.org/10.1093/jxb/err417) discuss how activation work, carbon dioxide concentration and the energy of the electron donor interact. [A coupled electrochemical experiment](https://doi.org/10.1002/anie.202103634) measured charge going into one product. The whole plant also has to pay for voltage losses and purification.
 - [Cai and colleagues, Science, 2021](https://doi.org/10.1126/science.abh4049) demonstrated cell-free starch synthesis. [Electrochemical carbohydrate synthesis, Nature Synthesis, 2026](https://www.nature.com/articles/s44160-025-00961-x) shows how far selectivity still has to go. Neither reports a 67% food plant.
 - [US Department of Energy electrolysis targets](https://www.energy.gov/cmei/fuels/technical-targets-high-temperature-electrolysis) separate electrical and thermal inputs. [The capillary-fed cell](https://doi.org/10.1038/s41467-022-28953-x) and [the heat of methanol dehydrogenation](https://doi.org/10.1002/advs.76842) give component checks.
 - [Leger and colleagues, PNAS, 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8255800/) separate methanol, biomass and recovered protein yields. [Wittek and colleagues, Foods, 2021](https://doi.org/10.3390/foods10010102) show directional structure in wet soy protein. The proposed flour needs its own trials.

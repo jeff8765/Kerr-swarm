@@ -4,7 +4,7 @@
 
 ## Summary
 
-For a proposed week of seven dinners with a choice of extras at the same calorie intake, see [the market table](market-table.md). The prices below remain the baseline.
+Allow **about 300 W a head** for an everyday week of varied meals in a refitted hall. [The market table](market-table.md) gets 302 W by counting the work of synthesis and 293 W by applying the ingredient prices below to the same seven menus. Across the Shade, daily-life.md still allows 330 W on average. The Mill and Vat days below keep their own menus and prices.
 
 - At extraordinary effort the Mill reaches ~67% (sugar, starch, fat) and ~55% (amino acids); the best Vats ~45% (~35% per calorie eaten); the Garden ~5%.
 - A **Mill-table** day (Mill, ferments, amino acids, the herb pot) costs **5.5 kWh all-in (230 W)**. A **Vat-table** day (Mill, the best Vats, ~100 g of produce) costs **7.75 kWh (323 W)**. food-system.md's common day re-prices from 10.9 to ~8.0 kWh.

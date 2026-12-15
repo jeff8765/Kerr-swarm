@@ -1,4 +1,4 @@
-"""The market table, a proposal for the Shade (docs/market-table.md).
+"""Food planning and the market table for the Shade (docs/market-table.md).
 
 Run python3 models/food_table.py for the ledger and seven-day tradeoffs.
 Use --help for prices and constraints. Standard library only. The product
@@ -156,17 +156,55 @@ def old_common():
     return production / .95 / DAY + 55
 
 
-def direct(plant, fresh, volts=1.35, yield_net=.97, coupling=.75, auxiliary=.25):
-    """Hypothetical direct Mill, with ammonia supplied by the existing loops.
+@dataclass(frozen=True)
+class Synthesis:
+    """Direct Mill assumptions, shared by the two different electricity meters."""
+    volts: float = 1.50
+    yield_net: float = .95
+    coupling: float = .70
+    auxiliary: float = .35       # kWh per person-day
+    starch_activation: int = 9   # ATP equivalents per polymer repeat
 
-    All flour solids replaced by their constituent equivalents, including
-    their fibre. Assume the new proteins do the same culinary jobs. Charge
-    50 kJ/mol per activation equivalent in addition to electrical reduction.
+    def electricity(self, food, *, ammonia):
+        """kWh/day from concentrated CO2 and water, with either NH3 or N2."""
+        polymer = (food.carb + food.fibre) / 162.14
+        oil = food.fat / 885.45
+        residues = food.protein / 111.1254
+        # Mean residue C4.9384 H7.7583 N1.3577 O1.4773, neglect trace S.
+        # With recovered NH3, the drum's loops already paid to reduce nitrogen.
+        residue_charge = 4*4.9384 + 7.7583 - 2*1.4773
+        if ammonia:
+            residue_charge -= 3*1.3577
+        electrons = 24*polymer + 320*oil + residue_charge*residues
+        activations = self.starch_activation*polymer + 60*oil + 16*residues
+        reduction = electrons * 96.485 * self.volts
+        assembly = activations * 50 / self.coupling
+        return (reduction + assembly) / (3600 * self.yield_net) + self.auxiliary
+
+
+CENTRAL = Synthesis()
+OPTIMISTIC = Synthesis(1.35, .97, .75, .25)
+FRONTIER = Synthesis(1.30, .98, .85, .18)
+HIGH_LOSS = Synthesis(1.60, .90, .50, .60)
+HIGH_ACTIVATION = replace(CENTRAL, starch_activation=19)
+
+# Standalone production test. 14 g of the 38 g of fibre supply 2 kcal/g
+# in this ration only. The separate 2,220 kcal hall menu gives no fibre credit.
+RATION = Food(383, 600/9, 60, 38)
+RATION_EDIBLE = (RATION.kcal() + 14*2) * KWH
+
+
+def bulk(chemistry=CENTRAL):
+    """W at the factory gate for 2,400 kcal, no plate loss or drum services."""
+    return chemistry.electricity(RATION, ammonia=False) / DAY
+
+
+def direct(plant, fresh, chemistry=CENTRAL):
+    """All-in W for the seven 2,220 kcal days with the direct Mill.
+
+    Replace all flour solids, including fibre. Assume the new proteins do the
+    same culinary jobs. Keep the Garden and the remaining Vat products.
     """
-    def price(grams, mass, electrons, activations):
-        kj_mol = electrons * 96.485 * volts + activations * 50 / coupling
-        return grams / mass * kj_mol / (3600 * yield_net)
-
     def production(day):
         lines = menu(day, fresh)
         bill = costs(lines, plant)
@@ -175,11 +213,8 @@ def direct(plant, fresh, volts=1.35, yield_net=.97, coupling=.75, auxiliary=.25)
         polymer = sum(f.carb + f.fibre for f in work) + lines["Soured starch"].carb/.95
         lipid = sum(f.fat for f in work)
         protein = sum(f.protein for f in work)
-        # C4.9384 H7.7583 N1.3577 O1.4773, neglect trace S; already reduced N.
-        charge = 4*4.9384 + 7.7583 - 2*1.4773 - 3*1.3577
-        return (price(polymer, 162.14, 24, 9) + price(lipid, 885.45, 320, 60)
-                + price(protein, 111.1254, charge, 16)
-                + auxiliary + sum(bill[k] for k in keep))
+        solids = Food(polymer, lipid, protein)
+        return chemistry.electricity(solids, ammonia=True) + sum(bill[k] for k in keep)
 
     return plant.all_in(mean(production(d) for d in range(7))) / DAY
 
@@ -188,7 +223,29 @@ def report(plant, fresh, budget, amino):
     def row(label, w):
         print(f"{label:36} {w*DAY:6.3f} {w:6.1f} {EDIBLE/(DAY*w):6.1%}")
 
-    print(f"{TARGET.kcal()} kcal eaten = {EDIBLE:.4f} kWh/day. Efficiencies include all services.")
+    print("Planning figures per person (separate estimates)")
+    print("225 W bulk synthesis / ~300 W varied meals with services / 330 W Shade average")
+    print(f"\nBulk synthesis, 2,400 kcal = {RATION_EDIBLE:.4f} kWh/day, N2 feed")
+    print(f"Market table, 2,220 kcal eaten = {EDIBLE:.4f} kWh/day, recovered NH3")
+    print(f"Direct Mill, {fresh:g} g Garden/day, {plant.garden:.1%} Garden efficiency, no free amino acids")
+    print("Only the market table includes food loss, kitchen and drum services.")
+    print("                            Bulk synthesis           Market table")
+    print("Case                      kWh      W    eff        kWh      W    eff")
+    for label, chemistry in [
+        ("Frontier", FRONTIER), ("Optimistic", OPTIMISTIC), ("Central", CENTRAL),
+        ("Higher activation", HIGH_ACTIVATION), ("Higher losses", HIGH_LOSS),
+    ]:
+        b = bulk(chemistry)
+        d = direct(plant, fresh, chemistry)
+        print(f"{label:22} {b*DAY:6.3f} {b:6.1f} {RATION_EDIBLE/(DAY*b):6.1%}     "
+              f"{d*DAY:6.3f} {d:6.1f} {EDIBLE/(DAY*d):6.1%}")
+    print(f"Market table margin at central settings against {budget:g} W  {budget-direct(plant, fresh):+.1f} W")
+    dim = replace(plant, garden=.03)
+    print(f"\n{'Market table only':36}    kWh      W    eff")
+    row("Central with Garden at 3%", direct(dim, fresh))
+    row("Higher activation and Garden at 3%", direct(dim, fresh, HIGH_ACTIVATION))
+
+    print(f"\nIngredient prices from cuisine.md, {TARGET.kcal()} kcal eaten, all services included")
     print(f"{'Average per person':36}    kWh      W    eff")
     row("Old common basket, all Vat oil", old_common())
     row("Shade allocation at same kcal", 330)
@@ -209,9 +266,6 @@ def report(plant, fresh, budget, amino):
         ("All three misses, old kitchen/loss",
          dict(garden=.03, mill=.6, flour=.25, kitchen=30, loss=.05))]:
         row(label, power(replace(plant, **change), fresh, amino=amino))
-    row("Direct Mill, no free amino acids", direct(plant, fresh))
-    row("Direct, higher losses", direct(plant, fresh, 1.60, .90, .50, .60))
-    row("Direct, ambitious", direct(plant, fresh, 1.30, .98, .85, .18))
 
     print("\nInput per person per day (kWh)")
     for key in days[0]:
@@ -239,7 +293,24 @@ def validate():
     assert isclose(mean(d.garden for d in WEEK), 200)
     assert isclose(mill_day(p), 225.10, abs_tol=.01)
     assert isclose(power(p, 200), 292.80, abs_tol=.01)
-    assert isclose(direct(p, 200), 276.86, abs_tol=.01)
+    assert isclose(RATION_EDIBLE, 2400*KWH)
+    assert isclose(bulk(), 222.11, abs_tol=.01)
+    assert isclose(bulk(OPTIMISTIC), 194.38, abs_tol=.01)
+    assert isclose(bulk(HIGH_ACTIVATION), 244.71, abs_tol=.01)
+    assert isclose(direct(p, 200), 301.65, abs_tol=.01)
+    assert isclose(direct(p, 200, OPTIMISTIC), 276.86, abs_tol=.01)
+    assert isclose(direct(p, 200, FRONTIER), 264.27, abs_tol=.01)
+    assert isclose(direct(p, 200, HIGH_ACTIVATION), 318.59, abs_tol=.01)
+    dim = replace(p, garden=.03)
+    assert isclose(direct(dim, 200), 328.01, abs_tol=.01)
+    assert isclose(direct(dim, 200, HIGH_ACTIVATION), 344.94, abs_tol=.01)
+    assert isclose(direct(dim, 150, HIGH_ACTIVATION), 329.72, abs_tol=.01)
+    # Break-even auxiliary spend at the central settings, before plate loss.
+    threshold = CENTRAL.auxiliary + (power(p, 200) - direct(p, 200))*DAY*(1 - p.loss)
+    assert isclose(threshold, .142, abs_tol=.0005)
+    assert isclose(direct(p, 200) - direct(replace(p, loops=0), 200), p.loops)
+    assert isclose(direct(p, 200, replace(CENTRAL, auxiliary=.35 + DAY)) -
+                   direct(p, 200), 1 / (1 - p.loss))
     assert isclose(power(p, 200, OPTIONS), 327.65, abs_tol=.01)
     assert isclose(power(p, 200) - power(replace(p, kitchen=0), 200), 18)
     assert power(p, 100) < power(p, 200) < power(p, 200, OPTIONS) < 330
@@ -254,10 +325,10 @@ def validate():
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--fresh", type=float, default=200, help="mean Garden g/day, 0 to 200")
-    parser.add_argument("--amino", type=float, default=0, help="free amino acid equivalent g/day, 0 to 20")
+    parser.add_argument("--amino", type=float, default=0, help="ingredient pricing only, free amino acid equivalent g/day, 0 to 20")
     parser.add_argument("--watts", type=float, default=330, help="all-in daily average power budget")
-    parser.add_argument("--mill", type=float, default=.67, help="Mill starch and oil efficiency as fraction")
-    parser.add_argument("--flour", type=float, default=.35, help="protein flour efficiency as fraction")
+    parser.add_argument("--mill", type=float, default=.67, help="ingredient pricing only, Mill starch and oil efficiency")
+    parser.add_argument("--flour", type=float, default=.35, help="ingredient pricing only, protein flour efficiency")
     parser.add_argument("--garden", type=float, default=.05, help="Garden efficiency as fraction")
     parser.add_argument("--kitchen", type=float, default=18, help="kitchen W/person")
     parser.add_argument("--loss", type=float, default=.02, help="fraction of production lost")

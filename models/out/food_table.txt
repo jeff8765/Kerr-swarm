@@ -1,4 +1,24 @@
-2220 kcal eaten = 2.5801 kWh/day. Efficiencies include all services.
+Planning figures per person (separate estimates)
+225 W bulk synthesis / ~300 W varied meals with services / 330 W Shade average
+
+Bulk synthesis, 2,400 kcal = 2.7893 kWh/day, N2 feed
+Market table, 2,220 kcal eaten = 2.5801 kWh/day, recovered NH3
+Direct Mill, 200 g Garden/day, 5.0% Garden efficiency, no free amino acids
+Only the market table includes food loss, kitchen and drum services.
+                            Bulk synthesis           Market table
+Case                      kWh      W    eff        kWh      W    eff
+Frontier                4.333  180.5  64.4%      6.343  264.3  40.7%
+Optimistic              4.665  194.4  59.8%      6.645  276.9  38.8%
+Central                 5.331  222.1  52.3%      7.240  301.7  35.6%
+Higher activation       5.873  244.7  47.5%      7.646  318.6  33.7%
+Higher losses           6.476  269.8  43.1%      8.283  345.1  31.1%
+Market table margin at central settings against 330 W  +28.3 W
+
+Market table only                       kWh      W    eff
+Central with Garden at 3%             7.872  328.0  32.8%
+Higher activation and Garden at 3%    8.279  344.9  31.2%
+
+Ingredient prices from cuisine.md, 2220 kcal eaten, all services included
 Average per person                      kWh      W    eff
 Old common basket, all Vat oil        7.981  332.6  32.3%
 Shade allocation at same kcal         7.920  330.0  32.6%
@@ -19,9 +39,6 @@ Garden at 3%                          7.660  319.2  33.7%
 Mill at 60%                           7.399  308.3  34.9%
 Flour at 25%                          7.454  310.6  34.6%
 All three misses, old kitchen/loss    8.979  374.1  28.7%
-Direct Mill, no free amino acids      6.645  276.9  38.8%
-Direct, higher losses                 8.283  345.1  31.1%
-Direct, ambitious                     6.343  264.3  40.7%
 
 Input per person per day (kWh)
 Garden                 0.9298
