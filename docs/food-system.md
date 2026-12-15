@@ -4,7 +4,19 @@
 
 ## Summary
 
-A [proposed refit](market-table.md) keeps the common diet’s 200 g of fresh produce and prices a week of meals at ~293 W a head in the mature Shade. The figures below remain the baseline.
+**The mature Shade budgets 330 W a head for food, kitchens, air and water** (daily-life.md). The proposed refit of 14 Dec 2026 fits inside that budget. Each figure answers a different question.
+
+| What is being planned | Electricity per person |
+|---|---:|
+| Bulk ingredients for a 2,400 kcal reference ration, at the plant gate | **225 W** |
+| A varied 2,220 kcal day with 200 g fresh, including losses and services | **~300 W** |
+| Average across the Shade, including feasts and differences between drums | **330 W** |
+
+The [market table](market-table.md) works through the three figures. A direct Mill at the central assumptions takes 222 W for the bulk test, about 52% of electricity reaching food, and 302 W for the varied day, about 36%. The same meals priced ingredient by ingredient at cuisine.md’s best rates come to 293 W. Keep the existing Mill and Vat price lists for individual purchases. Only the 330 W average enters the swarm power budget.
+
+### Earlier plant estimates
+
+The original planning, ration and best-case figures below are the comparisons used in energy-budget.md and cuisine.md.
 
 - A person eats ~2,200 kcal/day ≈ 107 W. The common diet needs **~0.45 kW of electricity per person** (10.9 kWh/day). A ration floor is ~0.34 kW; a generous diet ~0.78 kW.
 - At best-case efficiencies the common diet falls to ~0.33 kW (8.0 kWh/day), and an all-Mill day to ~0.23 kW (5.5 kWh/day). See cuisine.md.
