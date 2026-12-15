@@ -67,6 +67,7 @@ All in [`docs/`](docs/).
 - [xray-power.md](docs/xray-power.md): turning the hole's X-rays into electricity
 - [food-system.md](docs/food-system.md): the Mill, the Vats and the Garden
 - [cuisine.md](docs/cuisine.md): what the kitchens make and what it costs
+- [market-table.md](docs/market-table.md): a proposed food plant refit, seven dinners and what 330 W a head buys
 - [eating-out.md](docs/eating-out.md): the Crosswise Guide, an in-world guide to restaurants on Herb Row
 
 **Society**
@@ -111,3 +112,4 @@ All in [`docs/`](docs/).
 - [models/placing.py](models/placing.py): a drum with the wish saturated, held by who is born to a place: the room for thirds, what a drum carries by the leak and the door, whether a child outside the allowance pays, and when the line outside takes off (output in `models/out/placing.txt`). Pure Python; a second or two.
 - [models/placeless_share.py](models/placeless_share.py): how many people a drum carries outside its places under each rule, behind `families.md` § The fitting and § Drums that chose otherwise and `third-chair.md`: free entry at a door of fixed size, the line outside with the placed carrying the habit back, the hull-heat wall, service drums, a fitted drum's ledger, a free drum's keep, old age, houses and box, and twins (output in `models/out/placeless_share.txt`). Pure Python; a few seconds.
 - [models/flight.py](models/flight.py): flying the Spindle, behind `raft-habitat.md` § Flying: what wing-sleeves can do in heliox, lengthwise against anti, drifts to the nets, collision energies, how many fly at once, the Long Flight's turns and lifts, the dimming line, and the crowd's drag on the air (output in `models/out/flight.txt`). Pure Python; under a second.
+- [models/food_table.py](models/food_table.py) computes the seven days in [the market table](docs/market-table.md) and finds the cheapest sets of extras at each level of variety ([output](models/out/food_table.txt)). Pure Python, under a second.

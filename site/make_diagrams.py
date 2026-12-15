@@ -474,10 +474,70 @@ def glide():
         "columns; a car let go at one drum's rim coasts 24.5 km to the next in 140 seconds.", b)
 
 
+# ---------------------------------------------------------------------------
+def market_table():
+    """Power for the seven dinners in market-table.md. At fixed intake, extra
+    Garden produce displaces staples in proportion to its nutrient content."""
+    W, H = 440, 434
+    left, right = 73, W - 73
+    # models/food_table.py: power() at 100 and 200 g a day.
+    menus = [
+        ("5% Garden with extras", 310.137, 327.646, "k-sacc", "k-acc", "9 5"),
+        ("3% Garden", 288.469, 319.155, "k-xray", "k-fxray", "1 6"),
+        ("5% Garden", 275.291, 292.800, "k-swater", "k-water", "none"),
+    ]
+
+    def y(watts):
+        return 86 + (330 - watts) * 3.5
+
+    # The site normally gives wide cross-sections a horizontal scroll on phones.
+    # This compact plot can fit in the column, including its endpoint labels.
+    b = ['<style>figure.diagram svg[aria-labelledby~="market-table-title"]'
+         '{min-width:0;max-width:40rem}</style>']
+    b.append(text(18, 32, "A week at the market table", "k-ttl"))
+    b.append(text(18, 53, "Average power per person for food, kitchens, air and water."))
+    b.append(text(left, 78, "330 W budget", "k-th"))
+    b.append(f'<path class="k-sink" stroke-width="1.5" d="M{left},{y(330)} H{right}"/>')
+    for watts in (300, 270):
+        b.append(f'<path class="k-line" d="M{left},{y(watts)} H{right}"/>')
+        b.append(text(left - 11, y(watts) + 4, f"{watts} W", "k-tm", "end"))
+    for name, low, high, stroke, fill, dash in menus:
+        b.append(f'<path class="{stroke}" stroke-width="3" stroke-linecap="round" '
+                 f'stroke-dasharray="{dash}" d="M{left},{y(low):.1f} L{right},{y(high):.1f}"/>')
+        for x, watts, dx, anchor in [(left, low, -11, "end"), (right, high, 11, "start")]:
+            b.append(f'<circle class="{fill}" cx="{x}" cy="{y(watts):.1f}" r="4"/>')
+            b.append(text(x + dx, y(watts) + 5, f"{watts:.0f} W", "k-th", anchor))
+        # Direct labels keep the three comparisons legible in monochrome.
+        angle = math.degrees(math.atan2(y(high) - y(low), right - left))
+        centre = y((low + high) / 2)
+        b.append(f'<g transform="translate({W/2},{centre:.1f}) rotate({angle:.1f})">')
+        if abs(centre + 14 - y(300)) < 15:
+            b.append('<rect class="k-bg" x="-50" y="5" width="100" height="21"/>')
+        b.append(text(0, 19, name, "k-th", "middle"))
+        b.append('</g>')
+    for x, grams in [(left, 100), (W / 2, 150), (right, 200)]:
+        b.append(f'<path class="k-lead" d="M{x},{y(270)} v5"/>')
+        b.append(text(x, 319, f"{grams} g", "k-th", "middle"))
+    b.append(text(W / 2, 340, "Fresh Garden produce per person per day", "k-t", "middle"))
+    b.append(f'<path class="k-line" d="M18,356 H{W-18}"/>')
+    b.append(lines(18, 378, [
+        ("What 35 extra watts buy each week", "k-th"),
+        "Double portions of four Vat specialties, half an orchard",
+        "apple and a 200 g cultivated steak at 2,220 kcal a day.",
+    ], dy=19))
+    svg("market-table", W, H, "A week at the market table",
+        "Average watts per person as daily Garden produce rises from 100 to 200 grams. "
+        + " ".join(f"{label} rises from {low:.0f} to {high:.0f} watts." for label, low, high, *_ in menus)
+        + " The percentages are electricity-to-food efficiencies. The extras double four Vat specialties "
+        "and include half an orchard apple and one 200 g cultivated steak each week. "
+        "All three menus stay within 330 watts.", b)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     lantern_shade()
     drum_section()
     raft_cell()
     glide()
+    market_table()
     print("wrote", sorted(p.name for p in OUT.glob("*.svg")))

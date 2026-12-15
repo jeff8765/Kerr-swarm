@@ -3,6 +3,9 @@
 *Design proposal from a working session, Sept 2026. Companion to habitat-design.md and cuisine.md (what the kitchens make, sample days, calendar and culture). Figures are per person. "Efficiency" means electricity → food energy, including core processing. Values are far-future planning figures unless marked "today" or "best case". Best case means extraordinary-effort efficiencies, counted per calorie eaten (cuisine.md). In the mature civilization (full-swarm.md) power arrives by beam and there are no nights. Revised Oct 29, 2026 after a consistency audit.*
 
 ## Summary
+
+A [proposed refit](market-table.md) keeps the common diet’s 200 g of fresh produce and prices a week of meals at ~293 W a head in the mature Shade. The figures below remain the baseline.
+
 - A person eats ~2,200 kcal/day ≈ 107 W. The common diet needs **~0.45 kW of electricity per person** (10.9 kWh/day). A ration floor is ~0.34 kW; a generous diet ~0.78 kW.
 - At best-case efficiencies the common diet falls to ~0.33 kW (8.0 kWh/day), and an all-Mill day to ~0.23 kW (5.5 kWh/day). See cuisine.md.
 - The same calories from LED-grown plants would take ~3.5 kW even with far-future tech (~11 kW today). Making bulk calories by chemistry is the whole game.

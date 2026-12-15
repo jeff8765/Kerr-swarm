@@ -3,6 +3,9 @@
 *Design notes from a working session, Sept 2026. Builds on food-system.md (tiers, planning efficiencies, per-serving table), energy-budget.md (knot nights in the 10 M☉ ring design study) and full-swarm.md (the mature swarm, which has no nights). Prices use "extraordinary effort" efficiencies (what a civilization of up to ~10³³ people could reach by pouring effort into food chemistry), counted per calorie eaten. Item and meal costs are production energy; day totals are all-in (5% waste, 25 W air/waste loops, 30 W kitchens), as in food-system.md.*
 
 ## Summary
+
+For a proposed week of seven dinners with a choice of extras at the same calorie intake, see [the market table](market-table.md). The prices below remain the baseline.
+
 - At extraordinary effort the Mill reaches ~67% (sugar, starch, fat) and ~55% (amino acids); the best Vats ~45% (~35% per calorie eaten); the Garden ~5%.
 - A **Mill-table** day (Mill, ferments, amino acids, the herb pot) costs **5.5 kWh all-in (230 W)**. A **Vat-table** day (Mill, the best Vats, ~100 g of produce) costs **7.75 kWh (323 W)**. food-system.md's common day re-prices from 10.9 to ~8.0 kWh.
 - The Vats don't sell nutrition: Mill amino acids are cheaper protein than anything living cells make. They sell texture and flavor, closing three of the Mill table's four gaps (fiber, elastic dough, egg). Juicy crunch stays in the Garden.
