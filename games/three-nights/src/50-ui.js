@@ -330,7 +330,7 @@ function headerHTML(d) {
   const v = state.visited[d.key];
   if (v && v.first < dayOf(state.t)) chips.push('<span class="chip">first visited day ' + v.first + "</span>");
   const blurb = d.blurb || KIND_BLURB[d.sub];
-  const fam = (d.famous || []).map((f) => '<div class="famous"><b>' + esc(f.t) + "</b><br>" + esc(fillItem(d, { t: f.d, n: f.n, years: f.years, ago: f.ago }, hash32("fam", d.x, d.y))) + "</div>").join("");
+  const fam = (d.famous || []).map((f) => '<div class="famous"><b>' + esc(fill(d, f.t, hash32("famt", d.x, d.y))) + "</b><br>" + esc(fillItem(d, { t: f.d, n: f.n, years: f.years, ago: f.ago }, hash32("fam", d.x, d.y))) + "</div>").join("");
   return '<section aria-label="' + esc(d.name) + '"><p class="lede">' + esc(blurb) + '</p><div class="chips">' + chips.join("") + "</div>" + fam + "</section>";
 }
 

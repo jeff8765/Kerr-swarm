@@ -47,7 +47,7 @@ function drumFacts(d) {
   return [
     "This drum: " + d.name + ", a " + d.kindLabel + " on " + d.row + ", Merrow. " + (d.blurb || KIND_BLURB[d.sub]),
     "Its board today: shares " + fmtInt(b.shares) + ", places " + fmtInt(b.places) + ", people " + fmtInt(b.people) + (d.open ? ", Margin " + fmtInt(b.margin) : "") + (d.sub === "counted" ? ", above par, births licensed this year " + fmtInt(d.licences) + ", par in about " + d.yearsToPar + " years" : "") + ".",
-    "Known for: " + (d.famous || []).map((f) => f.t + ": " + fillItem(d, { t: f.d, n: f.n, years: f.years, ago: f.ago }, hash32("fam", d.x, d.y))).join(" "),
+    "Known for: " + (d.famous || []).map((f) => fill(d, f.t, hash32("famt", d.x, d.y)) + ": " + fillItem(d, { t: f.d, n: f.n, years: f.years, ago: f.ago }, hash32("fam", d.x, d.y))).join(" "),
     "Rules: " + d.rules.goods + " " + d.rules.births + " " + d.rules.gin + " Guests: " + (d.guestRight ? "grants guest-right. " : "no guest-right. ") + (d.rules.guests ? d.rules.guests.t : ""),
     "Customs: " + (d.customs || []).join(" "),
     d.history ? "History: " + d.name + " " + d.history : "",
