@@ -17,12 +17,14 @@ import { createStack, trapTab } from './stack.js';
 import { createHud } from './hud.js';
 import { createTalk } from './talk.js';
 import { createVenue } from './venue.js';
+import { createTravel } from './travel.js';
 import { createScreens } from './screens.js';
 import { createJournal } from './journal.js';
 import { createMap } from './map.js';
 import { createPhoto } from './photo.js';
 import { createCardHome } from './card.js';
 import { createTouch } from './touch.js';
+import { createReached } from './chervil.js';
 
 const LAYERS = ['world', 'hud', 'touch', 'letter', 'note', 'fade', 'banner', 'talk', 'photo', 'screen', 'load'];
 
@@ -129,11 +131,14 @@ export function createUI(game) {
     openPause: () => screens.pause.open(),
     openJournal: () => journal.open(),
     openMap: () => map.open(),
+    openMapAt: (cell) => map.open('round', { cell }),
   };
+  ctx.reached = createReached(ctx);
 
   const hud = createHud(ctx);
   const talk = createTalk(ctx);
   const venue = createVenue(ctx);
+  const travel = createTravel(ctx);
   const screens = createScreens(ctx);
   const journal = createJournal(ctx);
   const map = createMap(ctx);
@@ -208,10 +213,14 @@ export function createUI(game) {
     choose: (speaker, prompt, options) => talk.choose(speaker, prompt, options),
     menu: (o) => venue.menu(o),
     pickHour: (o) => venue.pickHour(o),
+    // the Glide's departures board: { drums, here } -> Promise of a drum id or null
+    travel: { open: (o) => travel.open(o), close: () => travel.close(), get isOpen() { return travel.isOpen; } },
 
     pause: screens.pause,
     journal: { open: (tab) => journal.open(tab), close: () => journal.close(), get isOpen() { return journal.isOpen; } },
-    map: { open: (view) => map.open(view), close: () => map.close(), get isOpen() { return map.isOpen; } },
+    map: { open: (view, o) => map.open(view, o), close: () => map.close(), get isOpen() { return map.isOpen; } },
+    // the cab's block chooser on the map: Round the drum -> Promise of { L, i, j } or null
+    pickBlock: (o) => map.pick(o),
     photo: { enter: () => photo.enter(), exit: () => photo.exit(), take: () => photo.take(), get active() { return photo.active; } },
     cardHome: (o) => cardHome(o),
     credits: (lines) => screens.credits(lines),

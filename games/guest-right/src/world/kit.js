@@ -1,6 +1,7 @@
 // Building blocks for places: floors, ceilings, walls with openings, stairs, lamps. Everything takes a Scope `s` and
 // flat coordinates in that scope's frame (x spinward, y up, z back). Colours are sRGB hex.
 import { hexLin, kelvin, clamp, rgb8, toHex } from '../core/util.js';
+import { LOOK } from './look.js';
 
 // ---------- floors and ceilings ----------
 // A walkable floor: the top face at height y, plus what the feet need. o: { surf, slab (thickness drawn below, default 0), level, noCollide }
@@ -121,8 +122,8 @@ export function warm(K = 2900) { return kelvin(K); }
 //         · 'pole' (a street lamp standing on the floor, o.h) · 'bulb' (bare light, no fitting)
 //   o: { K (kelvin) | color, power (default 1 = one ordinary lamp), range, clip: [x0,y0,z0,x1,y1,z1] (the room), level, lampFlag (default true: dims in the lamp-night), night, fill (default true) }
 export function lamp(s, kind, x, y, z, o = {}) {
-  const g = s.g, col = o.color ? (typeof o.color === 'string' ? hexLin(o.color) : o.color) : warm(o.K || 2900);
-  const P = o.power === undefined ? 1 : o.power, lampFlag = o.lampFlag !== false;
+  const g = s.g, col = o.color ? (typeof o.color === 'string' ? hexLin(o.color) : o.color) : warm((o.K || 2900) + LOOK.lamp.K);
+  const P = (o.power === undefined ? 1 : o.power) * LOOK.lamp.power, lampFlag = o.lampFlag !== false;
   const hex = toHex(Math.pow(col[0], 1 / 2.2) * 255, Math.pow(col[1], 1 / 2.2) * 255, Math.pow(col[2], 1 / 2.2) * 255);
   const em = { emissive: (o.glow || 5) * Math.sqrt(P), lamp: lampFlag, night: !!o.night };
   const common = { color: col, clip: o.clip, lamp: lampFlag, night: !!o.night, soft: o.soft };

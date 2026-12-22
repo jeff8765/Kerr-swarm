@@ -1,0 +1,78 @@
+Planning figures per person (separate estimates)
+225 W bulk synthesis / ~300 W varied meals with services / 330 W Shade average
+
+Bulk synthesis, 2,400 kcal = 2.7893 kWh/day, N2 feed
+Market table, 2,220 kcal eaten = 2.5801 kWh/day, recovered NH3
+Direct Mill, 200 g Garden/day, 5.0% Garden efficiency, no free amino acids
+Only the market table includes food loss, kitchen and drum services.
+                            Bulk synthesis           Market table
+Case                      kWh      W    eff        kWh      W    eff
+Frontier                4.333  180.5  64.4%      6.343  264.3  40.7%
+Optimistic              4.665  194.4  59.8%      6.645  276.9  38.8%
+Central                 5.331  222.1  52.3%      7.240  301.7  35.6%
+Higher activation       5.873  244.7  47.5%      7.646  318.6  33.7%
+Higher losses           6.476  269.8  43.1%      8.283  345.1  31.1%
+Market table margin at central settings against 330 W  +28.3 W
+
+Market table only                       kWh      W    eff
+Central with Garden at 3%             7.872  328.0  32.8%
+Higher activation and Garden at 3%    8.279  344.9  31.2%
+
+Ingredient prices from cuisine.md, 2220 kcal eaten, all services included
+Average per person                      kWh      W    eff
+Old common basket, all Vat oil        7.981  332.6  32.3%
+Shade allocation at same kcal         7.920  330.0  32.6%
+Mill day, same targets, 5 g herbs     5.402  225.1  47.8%
+100 g fresh, old kitchen and loss     7.069  294.5  36.5%
+100 g fresh, seven dinners            6.607  275.3  39.1%
+100 g fresh, six extras               7.443  310.1  34.7%
+200 g fresh, old kitchen and loss     7.502  312.6  34.4%
+200 g fresh, seven dinners            7.027  292.8  36.7%
+200 g fresh, six extras               7.864  327.6  32.8%
+
+Selected week, 200 g/day Garden, 0 g/day amino acids
+Selected                              7.027  292.8  36.7%
+Old kitchen                           7.315  304.8  35.3%
+Old loss                              7.214  300.6  35.8%
+Precision at 40%                      6.909  287.9  37.3%
+Garden at 3%                          7.660  319.2  33.7%
+Mill at 60%                           7.399  308.3  34.9%
+Flour at 25%                          7.454  310.6  34.6%
+All three misses, old kitchen/loss    8.979  374.1  28.7%
+
+Input per person per day (kWh)
+Garden                 0.9298
+Precision              0.2324
+Mycelium               0.2324
+Plant cells            0.1240
+Cultivated fat         0.1046
+DHA                    0.0119
+Soured starch          0.1461
+Amino acids            0.0000
+Flour                  1.0460
+Starch                 1.7569
+Oil                    1.0819
+Fibre                  0.1388
+Total before loss      5.8047
+Food lost              0.1185
+Kitchen, loops, extras 1.1040
+Production efficiency before loss 44.45%
+Efficiency with loss, no services 43.56%
+Day totals incl. services 6.535 7.244 7.116 6.703 7.711 7.043 6.838
+With all six extras       8.896 7.571 7.483 6.951 9.587 7.421 7.136
+
+Cheapest sets at 200 g fresh/day (* within 330 W)
+* 292.80 W   0   base
+* 294.81 W   1   fungus
+* 297.72 W   2   fungus, fruit
+* 300.84 W   3   fungus, fruit, animal
+* 304.38 W   4   precision, fungus, fruit, animal
+* 314.82 W   5   precision, fungus, fruit, animal, steak
+* 327.65 W   6   precision, fungus, fruit, animal, apple, steak
+Single upgrades, net kWh/week
+precision       0.595
+fungus          0.337
+fruit           0.489
+animal          0.524
+apple           2.155
+steak           1.754

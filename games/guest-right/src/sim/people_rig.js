@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { Geo, MeshBuf } from '../world/meshbuilder.js';
 import { hexLin, Rng, clamp, lerp, mixHex, shadeHex, hashStr } from '../core/util.js';
+import { PROFILE } from '../core/profile.js';
 
 const TAU = Math.PI * 2;
 
@@ -499,13 +500,47 @@ const SHOES = ['#2a1e18', '#3a2a20', '#1e1a18', '#5a3a22', '#7a4a2a', '#8a2f3c',
 const PATCHES = ['#e8c25a', '#e0607a', '#3fa7a3', '#f0d070', '#d05a3a', '#6c9a4c', '#c94f6d', '#2f6f8f', '#e9e2d0'];
 const APRONS = ['#e9e2d0', '#ece4d0', '#d8ccb0', '#c9b89a', '#2f4f4a', '#5a4a3a', '#8a3a2e'];
 const BAGS = ['#6b4a2f', '#7a5233', '#4a3020', '#8a6240', '#3a2a20', '#a07a4a', '#5a3a2a'];
+const HATS = ['#4a3b2e', '#26306b', '#7a2a3a', '#2f4f4a', '#c9a66b', '#5b4060', '#d6a640'];
 
-function pickHair(rng, age) {
-  if (age > 78 || (age > 58 && rng.chance(0.55)) || (age > 45 && rng.chance(0.18))) return rng.pick(HAIR_GREY);
-  const u = rng.next(); if (u < 0.64) return rng.pick(HAIR_DARK); if (u < 0.9) return rng.pick(HAIR_MID); return rng.pick(HAIR_DYED);
+// How a drum dresses (src/drums/README.md, "People"): Chervil's palettes and shares are the defaults; PROFILE.people
+// is laid over them, and a region's `people` over that. Lists replace lists; a share is a chance from 0 to 1.
+const DRESS0 = {
+  skins: SKINS, hairDark: HAIR_DARK, hairMid: HAIR_MID, hairDyed: HAIR_DYED, hairGrey: HAIR_GREY,
+  tops: TOPS, linings: LININGS, bottoms: BOTTOMS, shoes: SHOES, patches: PATCHES, aprons: APRONS, bags: BAGS, hats: HATS,
+  apron: 0.06, hat: 0.07, shawl: 0.1, shawlElder: 0.32, kerchief: 0.13, satchel: 0.14, sash: 0.42, patch: 0.32, plainBottom: 0.82, height: 1.71,
+};
+const GARMENTS = ['short', 'long', 'skirt', 'none'];
+const HAIRSTYLES = ['short', 'tied', 'long', 'bun', 'cropped', 'bald', 'cap', 'scarf'];
+const cumulative = (w, keys) => { let t = 0; for (const k of keys) t += Math.max(0, w[k] || 0); let a = 0; return keys.map((k) => (a += Math.max(0, w[k] || 0) / (t || 1))); };
+function makeDress(over) {
+  const D = Object.assign({}, DRESS0);
+  for (const o of over) {
+    if (!o) continue;
+    for (const k in o) if (k !== 'garment' && k !== 'hairStyles' && k !== 'dyed' && o[k] !== undefined && (!Array.isArray(DRESS0[k]) || (Array.isArray(o[k]) && o[k].length))) D[k] = o[k];
+    if (o.garment) D.garmentCum = cumulative(o.garment, GARMENTS);
+    if (o.hairStyles) D.hairCum = cumulative(o.hairStyles, HAIRSTYLES);
+    if (o.dyed !== undefined) D.dyed = o.dyed;
+  }
+  return D;
+}
+const DRUM_DRESS = makeDress([PROFILE.people]);
+const dressCache = new Map();
+// The palette for someone of a region (a region object from src/city/regions.js, or null for the drum's own).
+export function dressOf(region) {
+  if (!region || !region.people || !Object.keys(region.people).length) return DRUM_DRESS;
+  let d = dressCache.get(region); if (!d) { d = makeDress([PROFILE.people, region.people]); dressCache.set(region, d); }
+  return d;
+}
+
+function pickHair(rng, age, D) {
+  if (age > 78 || (age > 58 && rng.chance(0.55)) || (age > 45 && rng.chance(0.18))) return rng.pick(D.hairGrey);
+  const u = rng.next(), dy = D.dyed === undefined ? 0.1 : D.dyed, mid = D.dyed === undefined ? 0.9 : 1 - dy, dark = D.dyed === undefined ? 0.64 : 0.64 * (1 - dy) / 0.9;
+  if (u < dark) return rng.pick(D.hairDark); if (u < mid) return rng.pick(D.hairMid); return rng.pick(D.hairDyed);
 }
 // look spec -> the full description the rig needs. spec may come from CAST[id].look (fixed) or be generated.
-export function makeLook(seed, spec) {
+// region (optional): the region of the block the person lives in, whose `people` palette they dress from.
+export function makeLook(seed, spec, region) {
+  const D = dressOf(region);
   const rng = new Rng(typeof seed === 'string' ? hashStr(seed) : seed);
   let age = spec && spec.age !== undefined ? spec.age : null;
   if (age === null) { const u = rng.next(); age = u < 1 / 7 ? rng.i(2, 14) : u < 1 / 7 + 1 / 6 ? rng.i(80, 112) : rng.i(15, 79); }
@@ -518,49 +553,50 @@ export function makeLook(seed, spec) {
   L.bw = bw * (spec && spec.build ? 1 : rng.f(0.95, 1.05));
   if (spec && spec.height) L.H = spec.height;
   else if (child) L.H = clamp(0.76 + 0.058 * age + rng.f(-0.05, 0.05), 0.8, 1.68);
-  else { L.H = clamp(1.71 + rng.gauss() * 0.24 - (elder ? 0.04 : 0), 1.5, 1.95); if (age < 17) L.H -= 0.04; }
+  else { L.H = clamp(D.height + rng.gauss() * 0.24 - (elder ? 0.04 : 0), 1.5, 1.95); if (age < 17) L.H -= 0.04; }
   L.shoulder = rng.f(0.93, 1.07); L.hips = rng.f(0.93, 1.09);
   const hx = (k, list) => (spec && spec[k]) || rng.pick(list);
-  L.skin = (spec && spec.skin) || mixHex(rng.pick(SKINS), rng.pick(SKINS), rng.f(0, 0.4));
-  L.hair = (spec && spec.hair) || pickHair(rng, age);
+  L.skin = (spec && spec.skin) || mixHex(rng.pick(D.skins), rng.pick(D.skins), rng.f(0, 0.4));
+  L.hair = (spec && spec.hair) || pickHair(rng, age, D);
   let hs = spec && spec.hairStyle;
   if (!hs) {
     const u = rng.next();
-    hs = u < 0.24 ? 'short' : u < 0.39 ? 'tied' : u < 0.53 ? 'long' : u < 0.63 ? 'bun' : u < 0.78 ? 'cropped' : u < 0.84 ? (age > 40 ? 'bald' : 'cropped') : u < 0.9 ? 'cap' : 'scarf';
+    if (D.hairCum) { let k = 0; while (k < HAIRSTYLES.length - 1 && u >= D.hairCum[k]) k++; hs = HAIRSTYLES[k]; if (hs === 'bald' && age <= 40) hs = 'cropped'; }
+    else hs = u < 0.24 ? 'short' : u < 0.39 ? 'tied' : u < 0.53 ? 'long' : u < 0.63 ? 'bun' : u < 0.78 ? 'cropped' : u < 0.84 ? (age > 40 ? 'bald' : 'cropped') : u < 0.9 ? 'cap' : 'scarf';
     if (child && hs === 'bun' && rng.chance(0.5)) hs = 'tied';
   }
   L.hairStyle = hs;
-  L.top = (spec && spec.top) || (child ? rng.pick(TOPS.slice(0, 26)) : rng.pick(TOPS));
-  L.lining = (spec && spec.lining) || rng.pick(LININGS);
+  L.top = (spec && spec.top) || (child ? rng.pick(D.tops.slice(0, 26)) : rng.pick(D.tops));
+  L.lining = (spec && spec.lining) || rng.pick(D.linings);
   if (L.lining === L.top) L.lining = shadeHex(L.top, 1.35);
-  L.bottom = (spec && spec.bottom) || (rng.chance(child ? 0.35 : 0.18) ? rng.pick(TOPS) : rng.pick(BOTTOMS));
-  L.shoe = rng.pick(SHOES);
+  L.bottom = (spec && spec.bottom) || (rng.chance(child ? 0.35 : D.plainBottom === 0.82 ? 0.18 : 1 - D.plainBottom) ? rng.pick(D.tops) : rng.pick(D.bottoms));
+  L.shoe = rng.pick(D.shoes);
   const acc = spec && spec.accent ? [spec.accent] : [];
   if (!spec) {
-    if (rng.chance(elder ? 0.32 : 0.1)) acc.push('shawl');
-    if (rng.chance(0.13)) acc.push('kerchief');
-    if (rng.chance(child ? 0.25 : 0.14)) acc.push('satchel');
+    if (rng.chance(elder ? D.shawlElder : D.shawl)) acc.push('shawl');
+    if (rng.chance(D.kerchief)) acc.push('kerchief');
+    if (rng.chance(child ? 0.25 : D.satchel)) acc.push('satchel');
     if (rng.chance(elder ? 0.42 : age > 45 ? 0.2 : 0.06)) acc.push('spectacles');
-    if (rng.chance(child ? 0.06 : 0.07)) acc.push('hat');
+    if (rng.chance(child ? 0.06 : D.hat)) acc.push('hat');
     if (elder && age > 88 && rng.chance(0.35)) acc.push('cane');
-    if (!child && rng.chance(0.06)) acc.push('apron');
+    if (!child && rng.chance(D.apron)) acc.push('apron');
   }
   L.accents = acc;
-  if (spec && spec.apron) L.apron = spec.apron; else if (acc.indexOf('apron') >= 0) L.apron = rng.pick(APRONS);
+  if (spec && spec.apron) L.apron = spec.apron; else if (acc.indexOf('apron') >= 0) L.apron = rng.pick(D.aprons);
   // what they wear over the trousers
   const gu = rng.next();
-  L.garment = spec && spec.garment ? spec.garment : gu < 0.34 ? 'short' : gu < 0.58 ? 'long' : gu < 0.8 ? 'skirt' : 'none';
+  L.garment = spec && spec.garment ? spec.garment : D.garmentCum ? GARMENTS[D.garmentCum.findIndex((c) => gu < c) < 0 ? 3 : D.garmentCum.findIndex((c) => gu < c)] : gu < 0.34 ? 'short' : gu < 0.58 ? 'long' : gu < 0.8 ? 'skirt' : 'none';
   if (child && L.garment === 'long') L.garment = 'short';
-  if (L.garment === 'skirt') { L.skirt = (spec && spec.bottom && rng.chance(0.5)) ? spec.bottom : rng.pick(TOPS); if (L.skirt === L.top) L.skirt = rng.pick(LININGS); }
-  L.accentCol = rng.pick(LININGS.concat(TOPS.slice(0, 12)));
+  if (L.garment === 'skirt') { L.skirt = (spec && spec.bottom && rng.chance(0.5)) ? spec.bottom : rng.pick(D.tops); if (L.skirt === L.top) L.skirt = rng.pick(D.linings); }
+  L.accentCol = rng.pick(D.linings.concat(D.tops.slice(0, 12)));
   if (L.accentCol === L.top) L.accentCol = L.lining;
-  L.hat = rng.pick(['#4a3b2e', '#26306b', '#7a2a3a', '#2f4f4a', '#c9a66b', '#5b4060', '#d6a640']);
-  L.headCloth = hs === 'cap' ? (spec && spec.apron ? '#f2ede2' : rng.pick(['#e9e2d0', L.lining, '#2f4f4a', '#c9552e'])) : hs === 'scarf' ? (spec && spec.lining ? spec.lining : rng.pick(LININGS.concat(TOPS.slice(0, 10)))) : null;
-  L.sash = rng.chance(0.42) ? rng.pick(LININGS) : null;
+  L.hat = rng.pick(D.hats);
+  L.headCloth = hs === 'cap' ? (spec && spec.apron ? '#f2ede2' : rng.pick(['#e9e2d0', L.lining, '#2f4f4a', '#c9552e'])) : hs === 'scarf' ? (spec && spec.lining ? spec.lining : rng.pick(D.linings.concat(D.tops.slice(0, 10)))) : null;
+  L.sash = rng.chance(D.sash) ? rng.pick(D.linings) : null;
   L.collar = rng.chance(0.75);
-  L.bag = rng.pick(BAGS);
+  L.bag = rng.pick(D.bags);
   L.metal = rng.pick(['#2a2420', '#c8a45a', '#5a4a40', '#8a8a90']);
-  if (rng.chance(child ? 0.15 : 0.32)) L.patch = { where: rng.pick(['chest', 'thigh', 'upper', 'fore', 'hem']), col: rng.pick(PATCHES), side: rng.sign(), rot: rng.f(-0.4, 0.4) };
+  if (rng.chance(child ? 0.15 : D.patch)) L.patch = { where: rng.pick(['chest', 'thigh', 'upper', 'fore', 'hem']), col: rng.pick(D.patches), side: rng.sign(), rot: rng.f(-0.4, 0.4) };
   L.handed = rng.chance(0.1) ? -1 : 1;
   L.habit = child ? rng.pick(['hang', 'hang', 'hips', 'back']) : elder ? rng.pick(['back', 'front', 'hang', 'front']) : rng.pick(['hang', 'hang', 'front', 'back', 'fold', 'hips']);
   L.stoop = elder ? rng.f(0.08, 0.24) + (age > 95 ? 0.08 : 0) : rng.f(-0.02, 0.04);

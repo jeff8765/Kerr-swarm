@@ -2,12 +2,13 @@
 // this turns them into a population per frame with believable days: meals fill the hall, mornings the shops,
 // evenings the court, the small hours empty the streets. People walk the paths to the spots they choose (keeping to
 // the right, giving way to each other and to the player), stay a while, and move on. Named people keep their posts.
-import { CAST } from '../content/cast.js';
-import { PLACES } from '../content/places.js';
+import { CAST, PLACES } from '../core/content.js';
+import { PROFILE } from '../core/profile.js';
 import { Rng, clamp, lerp, wrapPi, damp, hashStr } from '../core/util.js';
 
 // Crowd magnets: at these times a share of everyone who can reach the place goes there. Extend freely.
-export const MAGNETS = [
+// (These are Chervil's three days. Another drum's profile gives its own: `magnets`, and `castDays` for its named people.)
+const CHERVIL_MAGNETS = [
   { day: 1, from: 12.6, to: 14.4, place: 'hall', k: 0.45 },
   { day: 2, from: 18.8, to: 21.2, place: 'court', k: 0.45 },
   { day: 3, from: 5.4, to: 7.7, place: 'dawn-terrace', k: 0.7 },
@@ -17,8 +18,9 @@ export const MAGNETS = [
   { day: 3, from: 16.6, to: 17.7, place: 'court', k: 0.5 },
   { day: 3, from: 21.6, to: 24.0, place: 'spindle', k: 0.7 },
 ];
+export const MAGNETS = PROFILE.handBuilt ? CHERVIL_MAGNETS : (PROFILE.magnets || []);
 // Where named people are on particular days (on top of their work and home). from/to in hours.
-export const CAST_DAYS = {
+const CHERVIL_CAST_DAYS = {
   // the Thursday: ramen at Marit's table at one, the letter at eight. The Quiet: the feast's making ready, the model dawn,
   // the Quiet reading, the block court at seven. Booking Day: the dawn, the Ledger, the question, the feast, the vote, the flight.
   marit: [
@@ -85,22 +87,29 @@ const PERFORM_TAGS = ['flute', 'sing', 'drum'];
 // Indexing the world: per frame, its spots (with floor, seat and table heights, zone, nearest walkway node,
 // neighbours), its walkways (with portals: the ends where people come and go) and its places.
 // ---------------------------------------------------------------------------------------------------------------
+// A scope that manages itself (a city block) is left out until it says it is ready.
+const waiting = (sc) => !!(sc && sc.managed && !sc.live);
+const newFrameInfo = (f) => ({ id: f.id, frame: f, spots: [], byCat: {}, people: [], places: new Map(), crowd: new Map(), nodes: [], portals: [], pathLen: 0, managed: 0 });
 export function indexWorld(game) {
   const W = game.world, frames = new Map();
-  const fiFor = (f) => { let fi = frames.get(f.id); if (!fi) frames.set(f.id, fi = { id: f.id, frame: f, spots: [], byCat: {}, people: [], places: new Map(), crowd: new Map(), nodes: [], portals: [], pathLen: 0 }); return fi; };
-  for (const s of W.spots) if (s.frame && s.type && isFinite(s.x) && isFinite(s.y) && isFinite(s.z)) fiFor(s.frame).spots.push(s);
+  const fiFor = (f) => { let fi = frames.get(f.id); if (!fi) frames.set(f.id, fi = newFrameInfo(f)); return fi; };
+  const live = new Set();
+  for (const s of W.spots) if (s.frame && s.type && isFinite(s.x) && isFinite(s.y) && isFinite(s.z) && !waiting(s.scope)) { const fi = fiFor(s.frame); fi.spots.push(s); if (s.scope && s.scope.managed && !live.has(s.scope)) { live.add(s.scope); fi.managed++; } }
   for (const [id, nav] of W.navs) if (nav.nodes.length && W.frames.get(id)) fiFor(W.frames.get(id));
-  for (const zn of W.zones) if (zn.frame) { const fi = frames.get(zn.frame.id); if (!fi) continue; for (const key of [zn.place, zn.id]) { if (!key) continue; let a = fi.places.get(key); if (!a) fi.places.set(key, a = []); if (a.indexOf(zn) < 0) a.push(zn); } }
+  for (const zn of W.zones) if (zn.frame && !waiting(zn.scope)) { const fi = frames.get(zn.frame.id); if (!fi) continue; for (const key of [zn.place, zn.id]) { if (!key) continue; let a = fi.places.get(key); if (!a) fi.places.set(key, a = []); if (a.indexOf(zn) < 0) a.push(zn); } }
   for (const fi of frames.values()) finishFrame(game, fi);
   return frames;
 }
 function areaOf(place, frameId) { const P = place && PLACES[place]; return P ? P.area : frameId; }
-function finishFrame(game, fi) {
-  const W = game.world, f = fi.frame, col = W.colliders(f), nav = W.nav(f);
-  fi.nav = nav; fi.nodes = nav.nodes; fi.col = col;
+// The walkways of a frame: every node's zone, the total length, and the ends where people come and go.
+// fresh: only nodes that have not been looked at yet get their zone worked out.
+function navInfo(game, fi, fresh) {
+  const W = game.world, f = fi.frame, nav = W.nav(f);
+  fi.nav = nav; fi.nodes = nav.nodes; fi.col = W.colliders(f);
   let len = 0;
   for (const n of nav.nodes) {
     for (const l of n.links) len += l.d * 0.5;
+    if (fresh && n._zone !== undefined && !(n._zone && n._zone.scope && !n._zone.scope.active)) continue;
     const zn = W.zoneAt(f, n.x, n.y + 0.6, n.z); n._zone = zn; n._place = zn ? (zn.place || zn.id) : null;
   }
   fi.pathLen = len;
@@ -108,8 +117,65 @@ function finishFrame(game, fi) {
   const ends = nav.nodes.filter((n) => n.links.length === 1);
   const streety = ends.filter((n) => { const P = n._place && PLACES[n._place]; return !P || P.kind === 'avenue' || P.kind === 'street' || P.kind === 'platform' || P.kind === 'atrium' || P.kind === 'lobby'; });
   fi.portals = streety.length ? streety : ends.length ? ends : nav.nodes.slice();
-  // spots
+  fi.astar = null;
+}
+function finishFrame(game, fi) {
+  navInfo(game, fi, false);
+  spotInfo(game, fi, fi.spots);
+  spotNeighbours(fi.spots);
+}
+
+// One scope at a time (city blocks, which come and go while people are about).
+// indexScope: add a scope's spots, zones and walkways to its frame's index. Returns { fi, spots, nodes }.
+export function indexScope(game, frames, scope) {
+  const W = game.world, f = scope.frame; let fi = frames.get(f.id);
+  if (!fi) { fi = newFrameInfo(f); frames.set(f.id, fi); }
+  // a region that was taken down and built again has a new frame under the old name
+  if (fi.frame !== f) { fi.frame = f; for (const p of fi.people) p.frame = f; fi.spots = []; fi.byCat = {}; fi.places = new Map(); fi.crowd = new Map(); fi.managed = 0; }
+  fi.managed++; fi.stamp = (fi.stamp || 0) + 1;
+  for (const zn of W.zones) if (zn.scope === scope) for (const key of [zn.place, zn.id]) { if (!key) continue; let a = fi.places.get(key); if (!a) fi.places.set(key, a = []); if (a.indexOf(zn) < 0) a.push(zn); fi.crowd.delete(key); }
+  navInfo(game, fi, true);
+  const added = [];
+  for (const s of W.spots) if (s.scope === scope && s.type && isFinite(s.x) && isFinite(s.y) && isFinite(s.z)) added.push(s);
+  const nodes = fi.nav.nodes.filter((n) => n.owner === scope);
+  return { fi, spots: [], todo: added, nodes };
+}
+// ...its spots are then read in a few at a time: indexSpots(game, job, n) returns true when the last has been done.
+export function indexSpots(game, job, n) {
+  const part = job.todo.splice(0, n), fi = job.fi;
+  for (const s of part) fi.spots.push(s);
+  spotInfo(game, fi, part, job.nodes);
+  for (const s of part) job.spots.push(s);
+  if (job.todo.length) return false;
+  spotNeighbours(job.spots); fi.stamp = (fi.stamp || 0) + 1;
+  return true;
+}
+// unindexScope: forget a scope's spots and zones (call before the scope is disposed, then refreshFrame once it has gone).
+export function unindexScope(game, frames, scope) {
+  const fi = frames.get(scope.frame.id); if (!fi) return null;
+  fi.managed = Math.max(0, fi.managed - 1); fi.stamp = (fi.stamp || 0) + 1;
+  fi.spots = fi.spots.filter((s) => s.scope !== scope);
+  for (const k in fi.byCat) fi.byCat[k] = fi.byCat[k].filter((s) => s.scope !== scope);
+  for (const [key, a] of [...fi.places]) { const b = a.filter((zn) => zn.scope !== scope); if (b.length !== a.length) { fi.crowd.delete(key); if (b.length) fi.places.set(key, b); else fi.places.delete(key); } }
   for (const s of fi.spots) {
+    const pp = s.pp, lk = pp.link;
+    if (lk && (lk.a.owner === scope || lk.b.owner === scope)) { pp.link = null; pp.relink = true; }
+    if (pp.zone && pp.zone.scope === scope) { pp.zone = null; pp.place = null; pp.zoneId = null; }
+  }
+  return fi;
+}
+// refreshFrame: after scopes have gone, read the frame's walkways again and re-seat what leaned on them.
+export function refreshFrame(game, fi) {
+  navInfo(game, fi, true);
+  for (const s of fi.spots) if (s.pp.relink) { s.pp.relink = false; const lk = nearestLink(fi, s.x, s.pp.floor, s.z, 14); if (lk) { s.pp.link = lk; s.pp.nodeD = lk.d; } else s.pp.nodeD = 1e9; }
+}
+
+// What people need to know about a spot: its kind, the floor under it, seat and table heights, its zone and nearest walkway.
+// nodes: look for each spot's walkway among these only (a scope's own), not the whole frame's.
+function spotInfo(game, fi, list, nodes) {
+  const W = game.world, f = fi.frame, col = fi.col, src = nodes ? { nav: { nodes } } : fi;
+  {
+  for (const s of list) {
     const pp = s.pp = { cat: catOf(s), floor: s.y, seatH: 0, tableH: 0, workH: 0.9, node: null, nodeD: 1e9, nbr: [], place: null, area: null, zone: null, face: s.yaw || 0, tag: null };
     const seat = s.type === 'sit' || s.type === 'bath' || s.type === 'bed';
     if (seat) {
@@ -127,14 +193,17 @@ function finishFrame(game, fi) {
     }
     const zn = W.zoneAt(f, s.x, pp.floor + 0.6, s.z); pp.zone = zn; pp.place = zn ? (zn.place || zn.id) : null; pp.area = areaOf(zn && zn.place, f.id);
     pp.zoneId = zn ? zn.id : null;
-    const lk = nearestLink(fi, s.x, pp.floor, s.z, 14); if (lk) { pp.link = lk; pp.nodeD = lk.d; }
+    const lk = nearestLink(src, s.x, pp.floor, s.z, 14); if (lk) { pp.link = lk; pp.nodeD = lk.d; }
     if (s.tags) { for (const t of s.tags) if (WORK_TAGS.indexOf(t) >= 0 || PLAY_TAGS.indexOf(t) >= 0 || PERFORM_TAGS.indexOf(t) >= 0 || t === 'dance' || t === 'rail') { pp.tag = t; break; } }
     (fi.byCat[pp.cat] || (fi.byCat[pp.cat] = [])).push(s);
   }
-  // neighbours (tables, benches, groups) and chat groups facing their middle
+  }
+}
+// neighbours (tables, benches, groups) and chat groups facing their middle, among the given spots
+function spotNeighbours(spots) {
   const grid = new Map(); const key = (x, z) => Math.floor(x / 3) * 7919 + Math.floor(z / 3);
-  for (const s of fi.spots) { const k = key(s.x, s.z); let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(s); }
-  for (const s of fi.spots) {
+  for (const s of spots) { const k = key(s.x, s.z); let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(s); }
+  for (const s of spots) {
     // spots too close to share
     for (let ix = -1; ix <= 1; ix++) for (let iz = -1; iz <= 1; iz++) { const a = grid.get(key(s.x + ix * 3, s.z + iz * 3)); if (a) for (const o of a) if (o !== s && Math.abs(o.y - s.y) < 1 && Math.abs(o.x - s.x) < 0.52 && Math.abs(o.z - s.z) < 0.52 && o.type !== 'bed') (s.pp.close || (s.pp.close = [])).push(o); }
     if (s.type !== 'sit' && s.type !== 'chat' && s.type !== 'stand' && s.type !== 'bath') continue;
@@ -144,12 +213,10 @@ function finishFrame(game, fi) {
       for (const o of a) if (o !== s && Math.abs(o.y - s.y) < 1 && Math.hypot(o.x - s.x, o.z - s.z) < r && (o.type === s.type || (s.type === 'chat' && o.type === 'stand'))) s.pp.nbr.push(o);
     }
   }
-  for (const s of fi.spots) if (s.type === 'chat' && s.pp.nbr.length) {
+  for (const s of spots) if (s.type === 'chat' && s.pp.nbr.length) {
     let cx = s.x, cz = s.z, n = 1; for (const o of s.pp.nbr) if (o.type === 'chat') { cx += o.x; cz += o.z; n++; }
     cx /= n; cz /= n; if (Math.hypot(cx - s.x, cz - s.z) > 0.2) s.pp.face = Math.atan2(cx - s.x, cz - s.z);
   }
-  // A* scratch
-  fi.astar = null;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -189,10 +256,10 @@ export function route(fi, a, b) {
 export function nowMin(game) { return (game.clock.day - 1) * 1440 + game.clock.minutes; }
 
 // Weights for what an anonymous person wants to do now.
-export function wantsFor(p, hour, day, fi, magnet) {
+export function wantsFor(p, hour, day, fi, magnet, event) {
   const L = p.body.L, child = L.child, elder = L.elder, W = WANT;
   const night = hour >= 23.2 || hour < 6.4, late = hour >= 22 && !night, early = hour >= 6.4 && hour < 7.2;
-  const q = day === 2;
+  const q = day === QUIET_DAY;
   W.meal = (hour >= 7 && hour < 8.7) ? 1.0 : (hour >= 12.4 && hour < 14.1) ? 3.2 : (hour >= 18.4 && hour < 20.6) ? 2.8 : 0.03;
   if (q && W.meal > 0.5) W.meal *= 1.3;
   W.shop = night ? 0 : hour >= 8 && hour < 19.5 ? (hour < 12.4 ? 1.6 : 0.9) : 0.08;
@@ -202,7 +269,8 @@ export function wantsFor(p, hour, day, fi, magnet) {
   W.read = (q ? 0.5 : 0.3) * (child ? 0.4 : 1) * (night ? 0.1 : 1);
   W.play = child && hour >= 7.5 && hour < 20.5 ? 3.2 : 0;
   W.work = !child && L.age < 86 && hour >= 7.2 && hour < 19 ? (q ? 0.5 : 1.0) : 0;
-  W.perform = !child && L.age < 88 && hour >= 17.5 && hour < 23 ? 2.2 : 0.02;
+  // players play in the evening; a few in the afternoon too (a tea dance on the High decks starts at two)
+  W.perform = !child && L.age < 88 ? (hour >= 17.5 && hour < 23 ? 2.2 : hour >= 14 && hour < 17.5 ? 0.45 : 0.02) : 0.02;
   W.bath = night ? 0 : hour >= 7 && hour < 22 ? 0.45 : 0.05;
   W.bed = night ? 1.5 : 0;
   W.wander = night ? 0.25 : early ? 1.6 : 0.9;
@@ -210,15 +278,17 @@ export function wantsFor(p, hour, day, fi, magnet) {
   W.away = night ? 7 + (late ? 0 : 3) : late ? 1.8 : early ? 0.35 : 0.22;
   if (L.age < 6 && (hour >= 20 || hour < 7.5)) W.away += 6;
   W.magnet = magnet ? magnet.k * 14 : 0;
+  // a lot's event (Scope.event): as strong as lunch in the hall at k = 1 with nobody there yet, less as it fills
+  if (event) W.event = event._w * 3.2; else if (W.event !== undefined) delete W.event;
   // only what exists here (and has room) counts
-  for (const k in W) if (k !== 'wander' && k !== 'away' && k !== 'magnet' && k !== 'sweep') { const a = fi.byCat[k]; if (!a || !a.length || (fi.free && fi.free[k] === 0)) W[k] = 0; }
+  for (const k in W) if (k !== 'wander' && k !== 'away' && k !== 'magnet' && k !== 'sweep' && k !== 'event') { const a = fi.byCat[k]; if (!a || !a.length || (fi.free && fi.free[k] === 0)) W[k] = 0; }
   return W;
 }
 const WANT = {};
 export function pickKey(rng, W) { let sum = 0; for (const k in W) sum += W[k]; let u = rng.next() * sum; for (const k in W) { u -= W[k]; if (u <= 0) return k; } return 'wander'; }
 
 export function activeMagnet(fi, day, hour, list) {
-  for (const m of list) if (m.day === day && hour >= m.from && hour < m.to && fi.places.has(m.place)) return m;
+  for (const m of list) if ((!m.day || m.day === day) && hour >= m.from && hour < m.to && fi.places.has(m.place)) return m;      // day 0: every day
   return null;
 }
 
@@ -237,7 +307,7 @@ export function findSpot(M, p, cat, place) {
   const fi = p.fi; let list;
   if (place) {
     list = [];
-    for (const s of fi.spots) if (s.pp.place === place && s.pp.cat !== 'bed' && s.pp.cat !== 'work' && s.pp.cat !== 'perform' && spotFree(s, p)) list.push(s);
+    for (const s of fi.spots) if (s.pp.place === place && s.pp.cat !== 'bed' && s.pp.cat !== 'work' && s.pp.cat !== 'perform' && spotFree(s, p) && !emptied(fi, s)) list.push(s);
     const crowd = crowdPoints(M, fi, place); for (const s of crowd) if (!s.taken) list.push(s);
   } else list = fi.byCat[cat];
   if (!list || !list.length) return null;
@@ -247,7 +317,7 @@ export function findSpot(M, p, cat, place) {
     const s = list[(Math.random() * list.length) | 0];
     if (!spotFree(s, p)) continue;
     if (cat === 'play' && !p.body.L.child) continue;
-    if (s.pp.blocked) continue;
+    if (s.pp.blocked || emptied(fi, s)) continue;
     const d = Math.hypot(s.x - p.x, s.z - p.z) + Math.abs(s.pp.floor - p.y) * 3;
     let sc = scoreSpot(p, s, d);
     if (cat === 'meal' && !s.pp.tableH) sc *= 0.3;
@@ -304,7 +374,7 @@ export function poseForSpot(p, s, hour, day) {
       if (has(s, 'read') || pp.place === 'books') return 'read';
       if (L.child && pp.seatH < 0.05) return 'sitfloor';
       const u = Math.random();
-      if (day !== 2 && !L.elder && u < 0.08) return 'device';
+      if (day !== QUIET_DAY && !L.elder && u < 0.08) return 'device';
       if (pp.tableH && u < 0.35) return 'drink';
       if (u < 0.45 && !L.child) return 'read';
       return 'sittalk';
@@ -314,7 +384,7 @@ export function poseForSpot(p, s, hour, day) {
       if (has(s, 'board') || has(s, 'read')) return 'readboard';
       if (pp.tag === 'rail' || has(s, 'rail') || has(s, 'lean')) return 'lean';
       if (pp.tag && WORK_TAGS.indexOf(pp.tag) >= 0) return 'work';
-      if (day !== 2 && !L.elder && Math.random() < 0.06) return 'device';
+      if (day !== QUIET_DAY && !L.elder && Math.random() < 0.06) return 'device';
       return pp.nbr.length ? 'talk' : 'stand';
     }
     case 'customer': return 'customer';
@@ -354,6 +424,8 @@ export function stayFor(p, s, cat, hour) {
 // Named people: where they should be now
 // ---------------------------------------------------------------------------------------------------------------
 const COOKS = { hall: 1, kitchen: 1 };
+export const CAST_DAYS = PROFILE.handBuilt ? CHERVIL_CAST_DAYS : (PROFILE.castDays || {});
+const QUIET_DAY = PROFILE.clock && PROFILE.clock.quiet !== undefined ? PROFILE.clock.quiet : 2;
 export function castPlan(id, day, hour) {
   const c = CAST[id]; if (!c || c.offstage) return null;
   const extra = CAST_DAYS[id];
@@ -361,7 +433,7 @@ export function castPlan(id, day, hour) {
   const L = c.look || {}, child = c.age < 15, elder = c.age >= 85;
   if (hour >= 23.2 || hour < 6.5) return c.home ? { place: c.home, kind: 'night' } : null;
   if (child) {
-    if (c.work && hour >= 8.5 && hour < 15 && day !== 2) return { place: c.work, kind: 'work' };
+    if (c.work && hour >= 8.5 && hour < 15 && day !== QUIET_DAY) return { place: c.work, kind: 'work' };
     if (hour < 20) return { place: 'court', kind: 'play', alt: c.home };
     return c.home ? { place: c.home, kind: 'home' } : null;
   }
@@ -438,3 +510,64 @@ export function planRoute(fi, p, tx, ty, tz, tl) {
   return pts;
 }
 function linkWidth(a, b) { for (const l of a.links) if (l.to === b) return l.width || 1.6; return 1.6; }
+
+// ---------------------------------------------------------------------------------------------------------------
+// A lot's events (Scope.event in src/world/world.js): hours when people want to be in a zone, or when it stands empty
+// ---------------------------------------------------------------------------------------------------------------
+const inSpan = (h, r) => !r ? true : r[0] <= r[1] ? h >= r[0] && h < r[1] : h >= r[0] || h < r[1];
+export function eventNow(e, hour, day, dayName) { return inSpan(hour, e.hours) && (!e.days || e.days.some((d) => d === day || d === dayName)); }
+const zoneIdOf = (s) => s.pp.zoneId || (s.pp.zone && s.pp.zone.id) || null;
+// a spot in a zone that an event empties now (fi.empty is set by the people before they choose)
+export function emptied(fi, s) { return !!fi.empty && fi.empty.size > 0 && !!s.pp && fi.empty.has(zoneIdOf(s)); }
+// the zone ids that stand empty now in a frame, or null
+export function emptyNow(world, fi, hour, day, dayName) {
+  let out = null;
+  for (const e of world.crowdEvents) if (e.empty && e.frame.id === fi.id && e.scope.active !== false && eventNow(e, hour, day, dayName)) (out || (out = new Set())).add(e.zone);
+  return out;
+}
+// the spots an event fills (cached until the frame's index changes), and where it is
+export function eventSpots(M, fi, e) {
+  if (e._fi === fi && e._stamp === fi.stamp) return e._spots;
+  const key = e.zone || e.place, list = [];
+  for (const s of fi.spots) {
+    if (e.zone ? s.pp.zoneId !== e.zone : s.pp.place !== e.place) continue;
+    const c = s.pp.cat; if (c === 'bed' || c === 'work' || c === 'perform') continue;
+    if (e.tags && !(s.tags && e.tags.some((t) => s.tags.indexOf(t) >= 0))) continue;
+    list.push(s);
+  }
+  if (e.crowd !== false && !e.tags && key) for (const s of crowdPoints(M, fi, key)) list.push(s);
+  const zs = key && fi.places.get(key);
+  e._at = zs && zs.length ? [(zs[0].x0 + zs[0].x1) / 2, (zs[0].z0 + zs[0].z1) / 2] : list.length ? [list[0].x, list[0].z] : null;
+  e._fi = fi; e._stamp = fi.stamp; e._spots = list;
+  return list;
+}
+// the event person p is most wanted at now (its _w: k times the share still to come), or null. hour is the drum's;
+// someone whose own clock says it is night stays away.
+export function activeEvent(M, fi, p, hour, day, dayName) {
+  const ev = M.game.world.crowdEvents; if (!ev || !ev.length) return null;
+  const own = p.shift ? (hour + p.shift + 48) % 24 : hour;
+  if (own >= 23.2 || own < 6.4) return null;
+  let best = null, bw = 0;
+  for (const e of ev) {
+    if (e.empty || e.frame.id !== fi.id || e.scope.active === false || !eventNow(e, hour, day, dayName)) continue;
+    const list = eventSpots(M, fi, e); if (!list.length || !e._at) continue;
+    if (Math.hypot(p.x - e._at[0], p.z - e._at[1]) > e.radius) continue;
+    let have = 0; for (const s of list) if (s.taken && s.taken !== p) have++;
+    const w = e.k * Math.max(0, 1 - have / Math.max(1, e.want));
+    if (w > bw) { bw = w; best = e; }
+  }
+  if (best) best._w = bw;
+  return best;
+}
+// a free spot at an event, near p
+export function findEventSpot(M, p, e) {
+  const fi = p.fi, list = eventSpots(M, fi, e); if (!list.length) return null;
+  let best = null, bs = -1;
+  for (let i = 0, n = Math.min(list.length, 14); i < n; i++) {
+    const s = list[(Math.random() * list.length) | 0];
+    if (!spotFree(s, p) || s.pp.blocked || (s.pp.cat === 'play' && !p.body.L.child)) continue;
+    const d = Math.hypot(s.x - p.x, s.z - p.z) + Math.abs(s.pp.floor - p.y) * 3, sc = scoreSpot(p, s, d);
+    if (sc > bs) { bs = sc; best = s; }
+  }
+  return best;
+}

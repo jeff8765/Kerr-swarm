@@ -462,6 +462,144 @@ function drawReport(rows, cpu) {
   if (cpu) h += `<p>CPU: ${JSON.stringify(cpu)}</p>`;
   $('report').innerHTML = h;
 }
+// A drum's sound, rendered offline: every bed asked for, in the drum at large and in each region.
+// o: { sound (PROFILE.sound), regions ([{ id, sound }]), beds ([ids]), seconds, hour, day (a day name) }
+// Rows: { kind: region id or 'drum', name: bed, rmsDb, centroid, ..., layers, mix }
+window.audioDrumTest = async function (o) {
+  const rows = [];
+  const beds = o.beds || ['arcade', 'court', 'hall', 'shop', 'quiet'];
+  const regions = [null].concat(o.regions || []);
+  const sec = o.seconds || 8;
+  const oldClock = game.clock;
+  // hourRate: the clock moves this many hours a second of render (for bells that keep the hours)
+  if (typeof o.hour === 'number') game.clock = { hours: o.hour, day: 1, dayName: () => o.day || 'Firstday' };
+  const onStep = typeof o.hour === 'number' && o.hourRate ? (a, t) => { game.clock.hours = o.hour + t * o.hourRate; } : null;
+  try {
+    for (const r of regions) for (const b of beds) {
+      $('status').textContent = `rendering ${r ? r.id : 'drum'} ${b}`;
+      let dbg = null;
+      try {
+        const row = await testItem(r ? r.id : 'drum', b, sec, (a) => {
+          a.drumSound(o.sound === undefined ? null : o.sound);
+          a.ambience(b, { fade: 0.5, region: r });
+          dbg = a.debug();
+        }, onStep, { silent: true });
+        row.built = dbg.built; row.layers = dbg.layers; row.mix = dbg.mix; row.bright = dbg.bright; row.level = dbg.level;
+        rows.push(row);
+      } catch (e) { rows.push({ kind: r ? r.id : 'drum', name: b, fail: ['exception: ' + e.message], errors: [] }); }
+    }
+    // dialogue babble in each region's way of speaking (voice.talk, pitch, range)
+    if (o.voice) for (const r of regions) {
+      try {
+        const row = await testItem(r ? r.id : 'drum', 'voice', 6, (a) => {
+          a.drumSound(o.sound === undefined ? null : o.sound);
+          a.ambience('none', { region: r });
+        }, (a, t) => {
+          const i = Math.round(t / 0.05);
+          for (const k of [i * 2, i * 2 + 1]) if (k < LINE.length * 2) a.voice({ pitch: 1, speed: 1, timbre: 'warm' }, (LINE + ' ' + LINE)[k]);
+        }, { silent: true });
+        rows.push(row);
+      } catch (e) { rows.push({ kind: r ? r.id : 'drum', name: 'voice', fail: ['exception: ' + e.message], errors: [] }); }
+    }
+  } finally { game.clock = oldClock; audio.drumSound(undefined); }
+  drawReport(rows, null);
+  return { rows };
+};
+// energy by pitch class (C = 0) between 130 Hz and 2 kHz, normalised to the loudest: shows a cue's key and mode
+function chroma(buf) {
+  const N = 8192, ch = buf.getChannelData(0), re = new Float32Array(N), im = new Float32Array(N), pc = new Float64Array(12);
+  for (let i = 0; i + N <= ch.length; i += N) {
+    for (let k = 0; k < N; k++) { re[k] = ch[i + k] * (0.5 - 0.5 * Math.cos(2 * Math.PI * k / N)); im[k] = 0; }
+    fft(re, im);
+    for (let k = 1; k < N / 2; k++) {
+      const f = k * buf.sampleRate / N; if (f < 130 || f > 2000) continue;
+      const m = 69 + 12 * Math.log2(f / 440), p = ((Math.round(m) % 12) + 12) % 12;
+      pc[p] += re[k] * re[k] + im[k] * im[k];
+    }
+  }
+  let mx = 0; for (const v of pc) mx = Math.max(mx, v);
+  return Array.from(pc, (v) => +(v / (mx || 1)).toFixed(2));
+}
+// pitched voices (bell, horn, peal): each case rendered offline, with the engine's debug() at the end
+const PITCHED = {
+  'bell C4 at 6 m': [8, (a) => a.bell(60, { pos: [3, 2, -5] })],
+  'bell G5 at 6 m': [6, (a) => a.bell('G5', { pos: [-3, 2, -5] })],
+  'bell C4 muffled': [6, (a) => a.bell(60, { pos: [3, 2, -5], muffled: true })],
+  'hand bell E5 at 1 m': [4, (a) => a.bell('E5', { size: 'hand', pos: [0.5, 0, -1] })],
+  'twelve, one by one': [12, (a) => { for (let i = 0; i < 12; i++) a.bell([79, 77, 76, 74, 72, 71, 69, 67, 65, 64, 62, 60][i], { pos: [0, 4, -12], delay: i * 0.26 }); }],
+  'peal 12 plain hunt': [30, (a) => a.peal({ pos: [6, 8, -30], method: 'plain-hunt', row: 3.12 })],
+  'peal 6 plain bob half-muffled': [24, (a) => a.peal({ notes: [74, 72, 71, 69, 67, 62], method: 'plain-bob', muffled: 'half', pos: [0, 5, -8], radius: 6 })],
+  'peal 10 hand bells rounds': [10, (a) => a.peal({ notes: ['E6', 'D6', 'C6', 'B5', 'A5', 'G5', 'F5', 'E5', 'D5', 'C5'], size: 'hand', method: 'rounds', max: 6, pos: [0, 0, -3] })],
+  'horn A3, 2.5 s': [5, (a) => a.horn(57, { length: 2.5, pos: [2, 0, -6] })],
+  'reed D4, 1.5 s': [4, (a) => a.horn('D4', { kind: 'reed', length: 1.5, pos: [-2, 0, -4] })],
+  "play('bell-note') x12, 1/3 s apart": [14, (a) => { [79, 77, 76, 74, 72, 71, 69, 67, 65, 64, 62, 60].forEach((n, i) => a.play('bell-note', { note: n, pos: [1, 3, -8], delay: i / 3 })); }],
+  "play('bell-note') rounds x3": [16, (a) => { for (let r = 0; r < 3; r++) for (let i = 0; i < 12; i++) a.play('bell-note', { note: 60 + [19, 17, 16, 14, 12, 11, 9, 7, 5, 4, 2, 0][i], pos: [1, 3, -8], delay: (r * 12 + i) / 3 }); }],
+  "play('bell-note', { pitch: 1.5 })": [7, (a) => a.play('bell-note', { pitch: 1.5, pos: [0, 2, -6] })],
+  "play('hand-bell', { note: 'A5' })": [4, (a) => a.play('hand-bell', { note: 'A5', pos: [0.4, 0, -1] })],
+  "play('horn-note', { dur: 3.2 })": [5, (a) => a.play('horn-note', { note: 50, dur: 3.2, pos: [2, 0, -6] })],
+  "play('reed-note', { dur: 0.3 }) x8": [4, (a) => { for (let i = 0; i < 8; i++) a.play('reed-note', { note: [62, 64, 66, 69, 71, 69, 66, 64][i], dur: 0.3, delay: i * 0.35, pos: [-2, 0, -4] }); }],
+  "play('slide-note') x4": [7, (a) => { [46, 41, 43, 46].forEach((n, i) => a.play('slide-note', { note: n, dur: 1.2, delay: i * 1.5, pos: [1, 0, -5] })); }],
+  'tune: horn, reed and slide, 100 bpm': [12, (a) => { window.__beats = 0; a.tune({ bpm: 100, pos: [0, 1, -5], onBeat: () => window.__beats++, parts: [
+    { voice: 'horn', notes: [[62, 1], [64, 1], [66, 1], [67, 1], [69, 2], [66, 2], [67, 1], [66, 1], [64, 1], [62, 1], [64, 4]] },
+    { voice: 'reed', notes: [[null, 2], [69, 2], [74, 2], [69, 2], [71, 2], [69, 2], [67, 4]], vol: 0.7 },
+    { voice: 'slide', notes: [[38, 4], [43, 4], [45, 4], [38, 4]], vol: 0.9 }] }); }],
+  'tune: choir in four parts': [12, (a) => { a.tune({ voice: 'choir', bpm: 60, pos: [0, 2, -8], notes: [[[50, 57, 62, 66], 3], [[52, 59, 64, 67], 3], [[50, 57, 62, 69], 4]] }); }],
+  'tune: flute, pluck, drum and chime': [10, (a) => { a.tune({ bpm: 120, loop: true, pos: [1, 0, -4], parts: [
+    { voice: 'flute', notes: [[74, 1], [76, 0.5], [78, 0.5], [79, 1], [76, 1]] },
+    { voice: 'pluck', notes: [[50, 1], [57, 1], [55, 1], [57, 1]] },
+    { voice: 'drum', notes: [['boom', 1], ['tek', 0.5], ['ka', 0.5], ['dum', 1], ['tek', 1]] },
+    { voice: 'chime', notes: [[null, 3], [86, 1]] }] }); }],
+  'tune: twelve bells, tempo 180 then 90': [14, (a) => { window.__beats = 0; window.__t = a.tune({ voice: 'bell', bpm: 180, loop: true, pos: [0, 4, -12], onBeat: () => window.__beats++, notes: [79, 77, 76, 74, 72, 71, 69, 67, 65, 64, 62, 60].map((n) => [n, 1]).concat([[null, 1]]) }); setTimeout(() => {}, 0); }],
+  'the Din: forty horns': [16, (a) => {
+    const notes = [45, 50, 52, 57, 59, 62, 64, 66, 69];
+    for (let i = 0; i < 40; i++) {
+      const ang = i / 40 * Math.PI * 2, d = 8 + (i * 37 % 60);
+      a.horn(notes[(i * 7) % notes.length], { kind: i % 3 ? 'horn' : 'reed', length: [1.5, 2.5, 4][i % 3], delay: (i * 0.29) % 9, vol: 0.8, pos: [Math.cos(ang) * d, 1, Math.sin(ang) * d] });
+    }
+  }],
+};
+// the small work loops (work.js), each standing 1.4 m off, as busy as param says
+window.audioWork = async function (o) {
+  const rows = [], names = (o && o.names) || audio.lists.work;
+  for (const n of names) {
+    try { rows.push(await testItem('work', n, (o && o.seconds) || 12, (a) => { a.loop(n, { pos: [1, 0, -1], param: o && typeof o.param === 'number' ? o.param : 0.5 }); })); }
+    catch (e) { rows.push({ kind: 'work', name: n, fail: ['exception: ' + e.message], errors: [] }); }
+  }
+  drawReport(rows, null);
+  return { rows };
+};
+window.audioPitched = async function (o) {
+  const rows = [];
+  for (const name of (o && o.cases) || Object.keys(PITCHED).filter((k) => !(o && o.match) || k.indexOf(o.match) >= 0)) {
+    const [sec, fn] = PITCHED[name];
+    let dbg = null;
+    try {
+      window.__beats = null; window.__t = null;
+      const row = await testItem('pitched', name, sec, (a) => { fn(a); }, (a, t) => {
+        if (window.__t && Math.abs(t - 7) < 0.026) window.__t.tempo(90);
+        if (t > sec - 0.2 && !dbg) dbg = a.debug();
+      });
+      row.tonal = dbg ? dbg.tonal : null; row.peals = dbg ? dbg.peals : null; row.beats = window.__beats;
+      rows.push(row);
+    } catch (e) { rows.push({ kind: 'pitched', name, fail: ['exception: ' + e.message], errors: [] }); }
+  }
+  drawReport(rows, null);
+  return { rows };
+};
+// the music of a drum: a cue rendered in the drum's mode, key and tempo
+window.audioDrumMusic = async function (o) {
+  const rows = [];
+  for (const c of o.cues || ['title', 'arrival']) {
+    try {
+      const r = await render(o.seconds || 20, (a) => { a.drumSound(o.sound === undefined ? null : o.sound); a.music(c, { fade: 0.5 }); });
+      const row = await testItem('music', c, o.seconds || 20, (a) => { a.drumSound(o.sound === undefined ? null : o.sound); a.music(c, { fade: 0.5 }); });
+      row.chroma = chroma(r.buf);
+      rows.push(row);
+    } catch (e) { rows.push({ kind: 'music', name: c, fail: ['exception: ' + e.message], errors: [] }); }
+  }
+  audio.drumSound(undefined);
+  return { rows };
+};
 $('selftest').onclick = () => window.audioSelfTest();
 window.audioDevReady = true;
 </script>

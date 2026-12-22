@@ -1,6 +1,6 @@
 # Raft transport: getting around inside a raft
 
-*Design proposal from a working session, Oct 2026. Travel between drums on one raft in the Shade (full-swarm.md): nation drums (habitat-design.md) on compact rafts at ~3 m² per person. Seat masses and the 1 g, 20 km/s express come from energy-budget.md; prices are in kWh, as in daily-life.md. The names (the Glide, quays, the tubes, cyclers) are proposals. Travel between rafts is out of scope. Revised Oct 2026: travellers' X-ray shielding is sized for dose, not heat, and drums' sides are shielded by their own water (habitat-design.md). Revised again Oct 2026: the nation drum is now 3 km in radius and ~200 M people (raft-habitat.md), so drums stand farther apart and glide faster. Revised Oct 29, 2026 after a consistency audit. Revised 2 Nov 2026 (radiation decisions, Jeff): the corona's leak is planned with an MeV tail of ~10%, so glide cars, tubes and cycler trunks carry several times more water; trunks are ~6 t/m² all round against cosmic rays; car backs are ~1.3 t/m² against the glow from other rafts; and nobody works behind a raft in a suit.*
+*Design proposal from a working session, Oct 2026. Travel between drums on one raft in the Shade (full-swarm.md): nation drums (habitat-design.md) on compact rafts at ~3 m² per person. Seat masses and the 1 g, 20 km/s express come from energy-budget.md; prices are in kWh, as in daily-life.md. The names (the Glide, quays, the tubes, cyclers) are proposals. Travel between rafts is out of scope. Revised Oct 2026: travellers' X-ray shielding is sized for dose, not heat, and drums' sides are shielded by their own water (habitat-design.md). Revised again Oct 2026: the nation drum is now 3 km in radius and ~200 M people (raft-habitat.md), so drums stand farther apart and glide faster. Revised Oct 29, 2026 after a consistency audit. Revised 2 Nov 2026 (radiation decisions, Jeff): the corona's leak is planned with an MeV tail of ~10%, so glide cars, tubes and cycler trunks carry several times more water; trunks are ~6 t/m² all round against cosmic rays; car backs are ~1.3 t/m² against the glow from other rafts; and nobody works behind a raft in a suit. Revised 2 Dec 2026 (Jeff's decision; raft-habitat.md § Open height): the nation drum is 4.1 km long, so the mid-raft is 4.1 km deep and the nine lane levels sit ~455 m apart; quays, hops and reach are unchanged.*
 
 ## Summary
 - **A raft is about the easiest place there is to move things.** It's vacuum, nearly weightless (~10⁻⁶ m/s² from its own mass), and turns only once per 39,000-year orbit, so a moving car keeps moving. Energy goes only into speed, and most of it comes back at the brake. Nothing drags; every loss is a conversion.
@@ -23,12 +23,12 @@
 
 ## Setting
 
-![A raft in side section](diagrams/raft-cell.svg "A raft in section: rectennas in front, radiators behind, and 3.75 km of mid-raft between.")
+![A raft in side section](diagrams/raft-cell.svg "A raft in section: rectennas in front, radiators behind, and 4.1 km of mid-raft between.")
 
 - **Spacing.** At ~3 m² per person, a nation drum (~200 M) gets ~600 km² of raft: drums ~24.5 km apart on a square grid. A 0.1 AU raft holds ~6 × 10¹⁹ people (~3 × 10¹¹ drums); the ~1.6 AU cap ~1.5 × 10²² (~7 × 10¹³ drums).
 - **Drums stand,** axis toward the Lantern, their water in a moat over the front cap and sides (habitat-design.md). Rims lie in the raft's plane.
 - **All drums spin the same way,** so neighbours share tangent lines (below). The raft's net spin is harmless: turning each drum once per orbit, to keep facing the Lantern, takes ~3.5 × 10⁶ N·m.
-- **Layers.** Rectennas in front, radiators behind. Between them lies ~3.75 km of mid-raft, the drums' length: truss, power lines and lanes.
+- **Layers.** Rectennas in front, radiators behind. Between them lies ~4.1 km of mid-raft, the drums' length: truss, power lines and lanes.
 - **Forces on a free car,** all tiny:
   - the raft's own gravity, ~1.2 × 10⁻⁶ m/s² toward its mid-plane and ~2 × 10⁻⁷–1 × 10⁻⁶ in the plane, toward its centre;
   - Coriolis from the raft's slow turn, ~2–4 × 10⁻⁷ m/s² at 20–40 km/s;
@@ -79,7 +79,7 @@
 - **Bigger drums reach more people.** People per km² of raft are fixed whatever the drum size, and a bigger drum's quay moves faster, so a glide covers more raft per minute. A raft of 2 km drums (93 s hops at 143.6 m/s) reaches ~1.1 × 10¹⁰ people in 20 minutes and ~1.5 × 10¹¹ in an hour (raft-habitat.md).
 - **Same speed only.** Drums glide only to drums with the same rim speed: a raft of nation drums, or districts of one size. World drums would glide at 313 m/s, but 145 km apart (7.7 min per hop).
 - **Capacity.** Trains of up to ~1,000 seats a few seconds apart carry ~1.2 M seats an hour per lane. A daily round trip to a neighbouring drum for everyone took ~6 lane levels in a 2 km drum of 60 M; a 3 km drum of 200 M would need ~20.
-  - Its 3.75 km length holds nine at the same spacing (~420 m), enough for a daily round trip for ~45% of residents, at a station ring under each (drum-transport.md).
+  - Its 4.1 km length holds nine, ~455 m apart (a tenth wouldn't fit at a 2 km drum's ~420 m), enough for a daily round trip for ~45% of residents, at a station ring under each (drum-transport.md).
   - So the Glide is the bottleneck, by choice: in a drum of 200 M most of life stays inside, and peak glides are priced or booked.
 - **It runs through the Dark.** The Glide needs no power beyond controls and the cabs inside the drums, so a raft under a beam cut can still move people and supplies between drums.
 
@@ -165,7 +165,7 @@ Every powered trip converts the car's kinetic energy four times: grid to motor a
 - **Travel between rafts:** answered in people.md § Leaving: it stays emigration, rare swaps by capsule during a close pass.
 
 ## Method
-- Drum (habitat-design.md): rim 3,000 m at 1 g, ω = 0.0572 rad/s (109.9 s a turn), length 3.75 km. Quay at 3,050 m: 174.4 m/s, 1.02 g. (A 2 km drum: 0.0700 rad/s, quay at 2,050 m, 143.6 m/s.)
+- Drum (habitat-design.md): rim 3,000 m at 1 g, ω = 0.0572 rad/s (109.9 s a turn), length 4.1 km (3.75 km until 2 Dec 2026). Quay at 3,050 m: 174.4 m/s, 1.02 g. (A 2 km drum: 0.0700 rad/s, quay at 2,050 m, 143.6 m/s.)
 - Pitch √(200 M × 3 m²) = 24.5 km; hop 24.5 km ÷ 174.4 m/s = 140 s. 3 m² per person is the raft standard, sized for daily-life.md's 2 kWe life. A raft living at the full common budget would need ~3.7 m² for its radiators (raft-habitat.md), stretching the pitch to ~27 km and the hop to ~156 s.
 - Glide reach: Manhattan distance n = (T − 5.6 min of cab rides and quays − 1 min per turn) ÷ 140 s; drums within reach 2n² + 2n + 1. Cab rides from drum-transport.md; quay waits 73 s out and 37 s in (a 2 km drum's 60 and 30, scaled with the drum's turn).
 - Tube trips: 1 g, cap 20 km/s; time 2√(d/g) below the cap, d/v + v/g above. Reach is the diamond of Manhattan radius d at 3.3 × 10⁵ people per km², after 7 min of overhead.
@@ -178,8 +178,8 @@ Every powered trip converts the car's kinetic energy four times: grid to motor a
   - MeV tail (2 Nov 2026): 10% of the leak, flat in νF_ν from 0.3 to 100 MeV, on a thermal bulk cut off at 160 keV; shells sized at the inner edge with a slant-path slab and buildup (threads/radiation, radiation_calc.py). The first check (Γ = 2.3 to 6 MeV) stopped short of the energies where water stops photons least well.
   - Radiator albedo: single scatter at ~100 keV gives ~2–7% of the X-ray energy for 0.3–1 g/cm² of carbon, close to the ~1.5–5% used for car backs; the glow from other rafts, not the albedo, sets them at ~1.3 t/m².
   - Cosmic rays: Globus & Strout's OLTARIS curve for water (200 mSv/yr behind 1 t/m², 93 behind 3, 26.5 behind 6), at 1–4× the local sea.
-- Capacity: 1,000-seat trains 3 s apart; a daily round trip for everyone of ~1.5 hops; peaks 1.5× a 16-hour average; lanes 60% used. Levels needed scale with people per drum: ~6 for 60 M, ~20 for 200 M; nine are built, ~420 m apart.
-- Self-gravity of a uniform disk of 2,950 kg/m²; Coriolis 2Ωv with Ω = 2π ÷ 39,000 years.
+- Capacity: 1,000-seat trains 3 s apart; a daily round trip for everyone of ~1.5 hops; peaks 1.5× a 16-hour average; lanes 60% used. Levels needed scale with people per drum: ~6 for 60 M, ~20 for 200 M; nine are built, ~455 m apart.
+- Self-gravity of a uniform disk of ~3,000 kg/m² (run at 2,950); Coriolis 2Ωv with Ω = 2π ÷ 39,000 years.
 - Eddy-current steering: lift-to-drag ≈ v/w, w = 2/(μ₀σt) ≈ 2.3 m/s for 2 cm of aluminium.
 - Cyclers: ~2 t per berth. Survival reserve: ~60 kg of oxygen for fuel cells, ~0.7 GJ (full-swarm.md).
 - Cooling penalty at 20 K: Carnot × 30%, ~47 W per W.

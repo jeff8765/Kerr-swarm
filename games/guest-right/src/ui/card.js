@@ -4,6 +4,11 @@
 import { h, btn, clear, isKey, isTyping, focusEl, hourLabel } from './dom.js';
 import { iconEl } from './icons.js';
 import { openScreen } from './stack.js';
+import { WORDS, pickLine } from '../core/content.js';
+import { DAY_NAMES, CALENDAR } from '../core/state.js';
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const capW = (s) => { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); };
 
 const MAX = 300;
 let uid = 0;
@@ -25,13 +30,13 @@ function stampSvg() {
     '<circle cx="32" cy="33" r="17"/><circle cx="32" cy="33" r="9"/><line x1="32" y1="14" x2="32" y2="52" stroke-dasharray="2 2"/>' +
     '<path d="M18 33h28" stroke-width=".8"/></g>' +
     '<circle cx="32" cy="33" r="2" fill="#ffd9a0"/>' +
-    '<text x="32" y="64" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="7.5" letter-spacing="1.4" fill="#f3e2c4">CHERVIL</text>' +
+    '<text x="32" y="64" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="7.5" letter-spacing="1.4" fill="#f3e2c4">' + esc(WORDS.drum.toUpperCase()) + '</text>' +
     '<g fill="#efe6d3">' + holes.join('') + '</g></svg>';
 }
 
 function postmarkSvg(place, day, delay) {
   const id = 'gr-pm-' + (++uid);
-  const top = String(place || 'Chervil').toUpperCase();
+  const top = String(place || WORDS.drum).toUpperCase();
   const d = day != null && day !== '' ? (typeof day === 'number' ? 'DAY ' + day : String(day).toUpperCase()) : '';
   const lines = [];
   for (let i = 0; i < 4; i++) {
@@ -59,8 +64,8 @@ function defaultFront() {
     '<defs><radialGradient id="gr-pcg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#5a3b22"/><stop offset=".6" stop-color="#2a1b12"/><stop offset="1" stop-color="#140d08"/></radialGradient></defs>' +
     '<rect width="480" height="320" fill="url(#gr-pcg)"/>' +
     '<g fill="none" stroke="#ffd9a0" stroke-opacity=".35" stroke-width="1.4">' + arches.join('') + '<path d="M0 300H480"/></g>' +
-    '<text x="240" y="118" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="58" fill="#ffe3a8">From Chervil</text>' +
-    '<text x="240" y="146" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="12" letter-spacing="4" fill="#f3ede2" fill-opacity=".8">AN OPEN DRUM ON HERB ROW</text></svg>';
+    '<text x="240" y="118" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="600" font-size="58" fill="#ffe3a8">From ' + esc(WORDS.drum) + '</text>' +
+    '<text x="240" y="146" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="12" letter-spacing="4" fill="#f3ede2" fill-opacity=".8">' + esc(WORDS.kicker.toUpperCase()) + '</text></svg>';
 }
 
 export function createCardHome(ctx) {
@@ -76,7 +81,7 @@ export function createCardHome(ctx) {
     let pick = photos.length ? 0 : -1;
     let side = 'front';
 
-    const toStr = String(o.to || 'Pell, at Spelt');
+    const toStr = String(o.to || WORDS.friend);
     const toParts = toStr.split(/,\s*/);
     const toName = toParts[0];
 
@@ -100,7 +105,7 @@ export function createCardHome(ctx) {
     const stamp = h('div', 'gr-pc-stamp');
     stamp.innerHTML = stampSvg();
     const pm = h('div', 'gr-pc-pm');
-    pm.innerHTML = postmarkSvg(o.place || 'Chervil', o.day, o.delay);
+    pm.innerHTML = postmarkSvg(o.place || WORDS.drum, o.day, o.delay);
     const addr = h('div', 'gr-pc-addr', [
       h('div', 'gr-pc-al', 'To ' + toName + (toParts.length > 1 ? ',' : '')),
       toParts.length > 1 ? h('div', 'gr-pc-al', toParts.slice(1).join(', ')) : null,
@@ -129,7 +134,7 @@ export function createCardHome(ctx) {
       thumbs.appendChild(b);
       return b;
     });
-    if (!photos.length) thumbs.appendChild(h('div', 'gr-ch-none', 'You kept no photos, so the front is the hall’s own card.'));
+    if (!photos.length) thumbs.appendChild(h('div', 'gr-ch-none', pickLine('You kept no photos, so the front is the hall’s own card.', 'You kept no photos, so the front is the drum’s own card.')));
 
     const notYet = btn('gr-btn is-quiet', [h('span', 'gr-key is-small', 'Esc'), 'Not yet']);
     const turn = btn('gr-btn is-primary', [iconEl('flip'), 'Turn it over']);
@@ -140,7 +145,7 @@ export function createCardHome(ctx) {
     const stepF = h('div', 'gr-ch-step', [thumbs]);
     const panel = h('div', 'gr-ch gr-rise', [
       h('div', 'gr-ch-head', [
-        h('div', 'gr-kicker', o.kicker || 'The fourth morning'),
+        h('div', 'gr-kicker', o.kicker || capW(DAY_NAMES[4] || CALENDAR.after)),
         h('div', 'gr-ch-title', o.title || 'A card home'),
         h('div', 'gr-ch-sub', o.sub || 'One from every row, sent by light. Choose the front, then write.'),
       ]),

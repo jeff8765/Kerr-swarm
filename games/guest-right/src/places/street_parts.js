@@ -9,16 +9,19 @@ import { prop, defineProp } from '../world/props.js';
 import { sign } from '../world/signs.js';
 import { Geo, MeshBuf } from '../world/meshbuilder.js';
 import { Rng, hashStr, shadeHex, mixHex } from '../core/util.js';
+import { LOOK, lookTable } from '../world/look.js';
+import { pickLine, ifKeeps } from '../core/content.js';
 
 // ---------------------------------------------------------------------------------------------------------------
 // street and side descriptors
 // ---------------------------------------------------------------------------------------------------------------
-export function street(axis, hw, H) {
+// c0: where the street's centre line lies across the frame (z for a street along x, x for one along z). Default 0.
+export function street(axis, hw, H, c0 = 0) {
   const X = axis === 'x';
-  const st = { axis, X, hw, H };
-  st.xz = (a, v) => (X ? [a, v] : [v, a]);
-  st.pt = (a, y, v) => (X ? [a, y, v] : [v, y, a]);
-  st.bx = (a0, v0, a1, v1, y0, y1) => (X ? [Math.min(a0, a1), y0, Math.min(v0, v1), Math.max(a0, a1), y1, Math.max(v0, v1)] : [Math.min(v0, v1), y0, Math.min(a0, a1), Math.max(v0, v1), y1, Math.max(a0, a1)]);
+  const st = { axis, X, hw, H, c0 };
+  st.xz = (a, v) => (X ? [a, v + c0] : [v + c0, a]);
+  st.pt = (a, y, v) => (X ? [a, y, v + c0] : [v + c0, y, a]);
+  st.bx = (a0, v0, a1, v1, y0, y1) => (X ? [Math.min(a0, a1), y0, Math.min(v0, v1) + c0, Math.max(a0, a1), y1, Math.max(v0, v1) + c0] : [Math.min(v0, v1) + c0, y0, Math.min(a0, a1), Math.max(v0, v1) + c0, y1, Math.max(a0, a1)]);
   const MAP = X ? { a: 'x', A: 'X', v: 'z', V: 'Z' } : { a: 'z', A: 'Z', v: 'x', V: 'X' };
   st.F = (f) => f.replace(/[aAvV]/g, (c) => MAP[c]);
   st.box = (g, a0, v0, a1, v1, y0, y1, o) => { const b = st.bx(a0, v0, a1, v1, y0, y1); if (o && o.faces) o = Object.assign({}, o, { faces: st.F(o.faces) }); g.box(b[0], b[1], b[2], b[3], b[4], b[5], o); };
@@ -62,12 +65,13 @@ export function found(game, id) { if (game.journal && game.journal.find) game.jo
 // ---------------------------------------------------------------------------------------------------------------
 // colours
 // ---------------------------------------------------------------------------------------------------------------
-export const FELT = ['#c9962e', '#2f6f73', '#b5532e', '#33407a', '#6b7a3a', '#8a2f3c'];
-export const LANTERN = ['#e8743b', '#f2c14e', '#3fa7a3', '#d95d7a', '#7aa85a', '#e9e2d0', '#c9552e'];
-export const CLOTH = ['#5b3a6e', '#d4878a', '#d6a640', '#26306b', '#5f8a3a', '#b5653a', '#2f6f8f', '#8a2f3c', '#e0b04a', '#3f7f6a'];
+export const FELT = lookTable('felt', ['#c9962e', '#2f6f73', '#b5532e', '#33407a', '#6b7a3a', '#8a2f3c']);
+export const LANTERN = lookTable('lantern', ['#e8743b', '#f2c14e', '#3fa7a3', '#d95d7a', '#7aa85a', '#e9e2d0', '#c9552e']);
+export const CLOTH = lookTable('cloth', ['#5b3a6e', '#d4878a', '#d6a640', '#26306b', '#5f8a3a', '#b5653a', '#2f6f8f', '#8a2f3c', '#e0b04a', '#3f7f6a']);
+const FLAGS = lookTable('flags', ['#c9552e', '#e7b547', '#2f6f73', '#e9e2d0', '#8a2f3c', '#6b8f4e', '#33407a']);
 
 // The finishes of ordinary fronts: every unit is somebody's, so no two neighbours match.
-export const FIN = [
+export const FIN = lookTable('fin', [
   { mat: 'plaster', tint: '#c45a36', dado: { h: 1.0, mat: 'tile', tint: '#2f6f73' }, trim: '#efe2c6', door: '#26306b', curtain: '#e8c26a' },
   { mat: 'paint', tint: '#2f6f73', dado: { h: 0.95, mat: 'wood', tint: '#5b3a26' }, trim: '#e3b456', door: '#a8412b', curtain: '#d98c5f' },
   { mat: 'plaster', tint: '#d9a441', dado: { h: 1.1, mat: 'pattern', tint: '#33407a' }, trim: '#3a2a20', door: '#2f6f73', curtain: '#b5532e' },
@@ -77,7 +81,7 @@ export const FIN = [
   { mat: 'block', tint: '#8fae96', dado: { h: 0.9, mat: 'wood', tint: '#3a2a20' }, trim: '#f0e6cf', door: '#3a2a20', curtain: '#e5b25d' },
   { mat: 'plaster', tint: '#b45f78', dado: { h: 1.05, mat: 'tile', tint: '#2b3a36' }, trim: '#f2e6cc', door: '#2f5d50', curtain: '#f0c98a' },
   { mat: 'wood', tint: '#a8794f', dado: { h: 0.9, mat: 'tile', tint: '#c9552e' }, trim: '#2a2622', door: '#33407a', curtain: '#9fc2a8' },
-];
+]);
 
 // ---------------------------------------------------------------------------------------------------------------
 // props
@@ -87,17 +91,17 @@ export const FIN = [
 defineProp('streets.bay', (g, p) => {
   const L = p.L, W = p.W, H = p.H, hw = W / 2;
   // the beam at a = 0: an I-section in oxide red on corbels at both fronts
-  g.mat('paint', '#7d3526', { rough: -0.12 });
+  g.mat('paint', p.beam || '#7d3526', { rough: -0.12 });
   g.box(-0.12, H - 0.37, -hw, 0.12, H - 0.33, hw, { bevel: 0.012 });
   g.box(-0.022, H - 0.33, -hw, 0.022, H, hw, { faces: 'xX' });
   g.box(-0.1, H - 0.05, -hw, 0.1, H - 0.02, hw, { faces: 'yxX' });
   // rivets along the flange edges
-  g.mat('cast', '#5e2a20');
+  g.mat('cast', p.rivet || '#5e2a20');
   for (let z = -hw + 0.5; z < hw - 0.3; z += 0.5) for (const sx of [-1, 1]) g.box(sx * 0.09 - 0.012, H - 0.385, z - 0.012, sx * 0.09 + 0.012, H - 0.37, z + 0.012);
   if (p.beamOnly) return { tier: 's', cast: false };
   // ceiling panels, cream, riveted, and a shallow stringer down the middle
-  g.mat('panel', '#b5aa92'); g.box(0, H, -hw, L, H + 0.02, hw, { faces: 'y' });
-  g.mat('paint', '#8e8572'); g.box(0, H - 0.06, -0.08, L, H, 0.08, { faces: 'yzZ' });
+  g.mat('panel', p.ceil || '#b5aa92'); g.box(0, H, -hw, L, H + 0.02, hw, { faces: 'y' });
+  g.mat('paint', p.stringer || '#8e8572'); g.box(0, H - 0.06, -0.08, L, H, 0.08, { faces: 'yzZ' });
   // the air duct: galvanised, with joint flanges and straps
   const dv = hw - 1.0, dy = H - 0.19, R = 0.15;
   g.mat('brushed', '#aca89e'); g.tube([[0, dy, dv], [L, dy, dv]], R, { segs: 14, caps: false });
@@ -244,14 +248,24 @@ defineProp('streets.knitting', (g, p) => {
 // Returns the bay lines.
 export function shell(s, st, a0, a1, o = {}) {
   const g = s.g, hw = st.hw, H = st.H, n = o.n || Math.max(1, Math.round((a1 - a0) / 6)), L = (a1 - a0) / n;
-  const lines = [];
+  const lines = [], SL = LOOK.street;
+  // the drum's or the region's street (src/world/look.js) fills in whatever the caller left open
+  o = Object.assign({}, o);
+  if (SL.cloth !== null && SL.cloth !== undefined) o.cloth = SL.cloth;
+  if (SL.bunting !== null && SL.bunting !== undefined) o.bunting = SL.bunting;
+  if (SL.festive !== null && SL.festive !== undefined) o.festive = SL.festive;
+  if (SL.baffles === false) o.simple = true;
+  if (SL.field && SL.field.length) o.field = SL.field[(o.seed || 0) % SL.field.length];
+  if (SL.runner && SL.runner.length) o.runnerTint = SL.runner[(o.seed || 0) % SL.runner.length];
+  if (SL.band) o.band = SL.band;
+  const bayLook = SL.beam === '#7d3526' && SL.ceiling === '#b5aa92' ? null : { beam: SL.beam, rivet: SL.rivet, ceil: SL.ceiling, stringer: SL.stringer };
   const rng = new Rng(hashStr('shell' + a0 + ',' + a1 + (o.seed || '')));
   // corbels under the beam ends, only where they land on a plain front (never across somebody's sign)
   const corbels = (a) => {
     for (const sg of [-1, 1]) {
       if (o.corbel && !o.corbel(a, sg)) continue;
       const v0 = sg > 0 ? hw - 0.24 : -hw, v1 = sg > 0 ? hw : -hw + 0.24;
-      g.mat('paint', '#7d3526', { rough: -0.12 }); st.box(g, a - 0.16, v0, a + 0.16, v1, H - 0.82, H - 0.37, { bevel: 0.02 });
+      g.mat('paint', SL.beam, { rough: -0.12 }); st.box(g, a - 0.16, v0, a + 0.16, v1, H - 0.82, H - 0.37, { bevel: 0.02 });
       g.mat('cast', '#3b3631'); st.box(g, a - 0.17, v0 - 0.01, a + 0.17, v1 + 0.01, H - 0.86, H - 0.82, { bevel: 0.01 });
     }
     s.flush({ tier: 's' });
@@ -262,13 +276,13 @@ export function shell(s, st, a0, a1, o = {}) {
     floorBay(s, st, b0, b1, i, o);
     // the ceiling services for this bay (with the beam at b0); the very first beam can be left off
     const first = i === 0 && o.startBeam === false;
-    if (!first) { prop(s, 'streets.bay', ...st.pt(b0, 0, 0), st.propYaw, { L: +L.toFixed(3), W: hw * 2, H, hatch: i % 3 === 1 }, { tier: 's', cast: false }); corbels(b0); }
-    else { g.mat('panel', '#b5aa92'); st.box(g, b0, -hw, b1, hw, H, H + 0.02, { faces: 'y' }); s.flush({ tier: 's' }); }
+    if (!first) { prop(s, 'streets.bay', ...st.pt(b0, 0, 0), st.propYaw, Object.assign({ L: +L.toFixed(3), W: hw * 2, H, hatch: i % 3 === 1 }, bayLook), { tier: 's', cast: false }); corbels(b0); }
+    else { g.mat('panel', SL.ceiling); st.box(g, b0, -hw, b1, hw, H, H + 0.02, { faces: 'y' }); s.flush({ tier: 's' }); }
     // felt baffles across the middle of the bay, or cloth on Thread Street
     if (!o.simple && !o.cloth && !(o.noBaffle && o.noBaffle.indexOf(i) >= 0)) {
       const vb0 = -(hw - 2.1), vb1 = hw - 1.45;
       g.mat('felt', FELT[(i + (o.seed || 0)) % FELT.length]); st.box(g, bm - 0.03, vb0, bm + 0.03, vb1, H - 0.5, H - 0.02, { bevel: 0.01 });
-      g.mat('cast', '#b08a45'); st.tube(g, [[bm, H - 0.5, vb0 - 0.02], [bm, H - 0.5, vb1 + 0.02]], 0.011, { segs: 5 });
+      g.mat('cast', SL.brass); st.tube(g, [[bm, H - 0.5, vb0 - 0.02], [bm, H - 0.5, vb1 + 0.02]], 0.011, { segs: 5 });
       g.mat('cast', '#2f2c28'); for (const v of [vb0 + 0.2, vb1 - 0.2]) st.box(g, bm - 0.008, v - 0.008, bm + 0.008, v + 0.008, H - 0.02, H);
       s.flush({ tier: 's' });
     }
@@ -276,16 +290,17 @@ export function shell(s, st, a0, a1, o = {}) {
     const lampHere = !(o.skipLamp && o.skipLamp.indexOf(i) >= 0) && (!first);
     if (lampHere) {
       const drop = 0.62, p = st.pt(b0, H - 0.37, 0);
-      prop(s, 'streets.lamp', p[0], p[1], p[2], 0, { drop }, { tier: 's', cast: false });
-      s.light({ at: st.pt(b0, H - 0.37 - drop + 0.06, 0), type: 'spot', dir: [0, -1, 0], cone: [82, 34], color: warm(o.K || 2850), power: o.power || 15, range: o.range || 7, shadow: true, radius: 0.14, clip: o.clip, lamp: true });
+      prop(s, 'streets.lamp', p[0], p[1], p[2], 0, SL.shade === '#2f5146' ? { drop } : { drop, shade: SL.shade }, { tier: 's', cast: false });
+      s.light({ at: st.pt(b0, H - 0.37 - drop + 0.06, 0), type: 'spot', dir: [0, -1, 0], cone: [82, 34], color: warm(o.K || SL.K), power: o.power || SL.power, range: o.range || SL.range, shadow: true, radius: 0.14, clip: o.clip, lamp: true });
     }
-    if (o.festive && i % 2 === 0) lanternString(s, st, b0 + L * 0.28, i, o.clip, rng);
+    // lanterns: on festive streets, or on every street of a look whose street says lanterns: true (false: never)
+    if ((SL.lanterns === true || (o.festive && SL.lanterns !== false)) && i % 2 === 0) lanternString(s, st, b0 + L * 0.28, i, o.clip, rng);
     if (o.festive && o.bunting !== false) flags(s, st, b0 + 0.35, b1 - 0.35, i % 2 ? 1 : -1, H - 0.55, rng);
     if (o.cloth) clothLine(s, st, bm, i, rng);
   }
-  if (o.endBeam !== false) { prop(s, 'streets.bay', ...st.pt(a1, 0, 0), st.propYaw, { L: 0, W: hw * 2, H, beamOnly: true }, { tier: 's', cast: false }); corbels(a1); }
+  if (o.endBeam !== false) { prop(s, 'streets.bay', ...st.pt(a1, 0, 0), st.propYaw, Object.assign({ L: 0, W: hw * 2, H, beamOnly: true }, bayLook), { tier: 's', cast: false }); corbels(a1); }
   // one walkable floor and one ceiling for the whole run
-  st.solid(s, a0, -hw, a1, hw, -0.5, 0, { surf: 'tile' });
+  st.solid(s, a0, -hw, a1, hw, -0.5, 0, { surf: LOOK.street.surf || 'tile' });
   st.solid(s, a0, -hw, a1, hw, H, H + 0.6, { surf: 'stone' });
   return lines;
 }
@@ -295,12 +310,12 @@ export function shell(s, st, a0, a1, o = {}) {
 function floorBay(s, st, b0, b1, i, o) {
   const g = s.g, hw = st.hw, rw = o.runner || 0.85;
   const bd = 0.42;
-  g.mat('hex', '#58625b'); st.box(g, b0, -hw, b1, -hw + bd, -0.02, 0, { faces: 'Y' }); st.box(g, b0, hw - bd, b1, hw, -0.02, 0, { faces: 'Y' });
-  g.mat('terrazzo', o.field || '#bfae8e'); st.box(g, b0, -hw + bd, b1, -rw - 0.035, -0.02, 0, { faces: 'Y' }); st.box(g, b0, rw + 0.035, b1, hw - bd, -0.02, 0, { faces: 'Y' });
-  g.mat('cast', '#b8914a', { rough: -0.2 }); st.box(g, b0, -rw - 0.035, b1, -rw, -0.02, 0, { faces: 'Y' }); st.box(g, b0, rw, b1, rw + 0.035, -0.02, 0, { faces: 'Y' });
-  g.mat('pattern', o.runnerTint || '#b2603f'); st.box(g, b0, -rw, b1, rw, -0.02, 0, { faces: 'Y' });
+  g.mat('hex', LOOK.street.border); st.box(g, b0, -hw, b1, -hw + bd, -0.02, 0, { faces: 'Y' }); st.box(g, b0, hw - bd, b1, hw, -0.02, 0, { faces: 'Y' });
+  g.mat(LOOK.street.floor || 'terrazzo', o.field || '#bfae8e'); st.box(g, b0, -hw + bd, b1, -rw - 0.035, -0.02, 0, { faces: 'Y' }); st.box(g, b0, rw + 0.035, b1, hw - bd, -0.02, 0, { faces: 'Y' });
+  g.mat('cast', LOOK.street.brass, { rough: -0.2 }); st.box(g, b0, -rw - 0.035, b1, -rw, -0.02, 0, { faces: 'Y' }); st.box(g, b0, rw, b1, rw + 0.035, -0.02, 0, { faces: 'Y' });
+  g.mat(LOOK.street.runnerMat || 'pattern', o.runnerTint || '#b2603f'); st.box(g, b0, -rw, b1, rw, -0.02, 0, { faces: 'Y' });
   // feet have worn the middle of the runner paler and matt
-  g.mat('pattern', mixHex(o.runnerTint || '#b2603f', '#e6d3b8', 0.3), { rough: 0.15 }); st.box(g, b0, -rw * 0.45, b1, rw * 0.45, 0, 0.004, { faces: 'Y' });
+  g.mat(LOOK.street.runnerMat || 'pattern', mixHex(o.runnerTint || '#b2603f', '#e6d3b8', 0.3), { rough: 0.15 }); st.box(g, b0, -rw * 0.45, b1, rw * 0.45, 0, 0.004, { faces: 'Y' });
   // the band under the beam, with brass ends
   g.mat('mosaic', o.band || '#3f6f6a'); st.box(g, b0 - 0.2, -hw + bd, b0 + 0.2, -rw - 0.035, 0, 0.004, { faces: 'YaA' }); st.box(g, b0 - 0.2, rw + 0.035, b0 + 0.2, hw - bd, 0, 0.004, { faces: 'YaA' });
   s.flush({ tier: 's' });
@@ -319,7 +334,7 @@ function lanternString(s, st, a, i, clip, rng) {
   const g = s.g, hw = st.hw, H = st.H, y = H - 0.42, sag = 0.34, n = st.hw > 3.5 ? 5 : 4;
   const P = (t) => [a, y - sag * 4 * t * (1 - t), -hw + 0.25 + (2 * hw - 0.5) * t];
   const line = []; for (let k = 0; k <= 12; k++) line.push(P(k / 12));
-  g.mat('weave', '#d8cdb8'); st.tube(g, line, 0.005, { segs: 4, caps: false }); s.flush({ tier: 's', cast: false });
+  g.mat('weave', LOOK.street.cord); st.tube(g, line, 0.005, { segs: 4, caps: false }); s.flush({ tier: 's', cast: false });
   for (let k = 0; k < n; k++) {
     const t = (k + 0.5) / n, q = P(t), c = LANTERN[(i * 3 + k) % LANTERN.length];
     const pp = st.pt(q[0], q[1], q[2]);
@@ -335,8 +350,8 @@ function flags(s, st, a0, a1, sg, y, rng) {
   const len = Math.hypot(B[0] - A[0], B[2] - A[2]), n = Math.round(len / 0.36), sag = 0.32;
   const P = (t) => [A[0] + (B[0] - A[0]) * t, A[1] - sag * 4 * t * (1 - t), A[2] + (B[2] - A[2]) * t];
   const line = []; for (let k = 0; k <= 14; k++) line.push(P(k / 14));
-  g.mat('weave', '#d8cdb8'); st.tube(g, line, 0.004, { segs: 4, caps: false });
-  const cols = ['#c9552e', '#e7b547', '#2f6f73', '#e9e2d0', '#8a2f3c', '#6b8f4e', '#33407a'];
+  g.mat('weave', LOOK.street.cord); st.tube(g, line, 0.004, { segs: 4, caps: false });
+  const cols = FLAGS;
   for (let k = 0; k < n; k++) {
     const t0 = (k + 0.12) / n, t1 = (k + 0.88) / n, p0 = P(t0), p1 = P(t1), pm = P((t0 + t1) / 2);
     g.mat('weave', cols[(k + Math.floor(a0)) % cols.length], { sway: 0.8 });
@@ -370,7 +385,8 @@ function clothLine(s, st, a, i, rng) {
 // A soft bounce light for a run of street, so the walls between the pools are not black.
 export function streetGlow(s, st, a0, a1, o = {}) {
   const b = st.bx(a0, -st.hw - 0.3, a1, st.hw + 0.3, -0.1, st.H + 0.1);
-  s.ambient({ box: b, sky: o.sky || '#ffd9a8', ground: o.ground || '#b88c64', power: o.power === undefined ? 0.17 : o.power, lamp: true, soft: 1.5, spec: 0.4 });
+  const SL = LOOK.street;
+  s.ambient({ box: b, sky: o.sky || SL.glowSky, ground: o.ground || SL.glowGround, power: o.power === undefined ? SL.glow : o.power, lamp: true, soft: 1.5, spec: 0.4 });
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -454,7 +470,7 @@ function houseDoor(s, sd, p0, fin, o) {
 }
 
 const DOOR_LINES = [
-  'Nobody answers. Half the street is at the hall.',
+  ifKeeps('halls', 'Nobody answers. Half the street is at the hall.', 'Nobody answers. Half the street is out.'),
   "A voice through the door: \"If it's about the felt, it's on the line.\"",
   'Nobody answers. Three pairs of small shoes on the mat, all wet from the baths.',
   'Somebody calls down the stair: "Back at six. Have you eaten?"',
@@ -464,7 +480,7 @@ const DOOR_LINES = [
 export function knockLine(game, name) {
   const h = game.clock ? game.clock.hours : 12;
   if (h >= 23 || h < 6.5) return 'You think better of it. It is the lamp-night, and the fanlight is dark.';
-  if (h >= 11.5 && h < 14.5) return 'Nobody answers. It is lunch, and everyone is at the long table.';
+  if (h >= 11.5 && h < 14.5) return ifKeeps('halls', 'Nobody answers. It is lunch, and everyone is at the long table.', 'Nobody answers. It is lunch, and everyone is at a table somewhere else.');
   return DOOR_LINES[(hashStr(name || 'x') + Math.floor(h)) % DOOR_LINES.length];
 }
 
@@ -756,7 +772,7 @@ export function publicClock(s, st, a, v, yc, o = {}) {
   W.dynamics.push({ scope: s, t: 0, update(dt) { this.t += dt; if (this.t > 0.5) { this.t = 0; upd(); } } });
   const ip = st.pt(a, 1.6, v);
   s.interact({ x: ip[0], y: 2.2, z: ip[2], radius: 2.2, prompt: 'Read the clock', wide: true,
-    onUse(g2) { const l = g2.clock && g2.clock.label ? g2.clock.label() : ''; note(g2, o.text ? o.text(l) : 'The street clock says ' + l + '. Somebody on Ladle Row winds it on the Quiet, by hand, every year.'); } });
+    onUse(g2) { const l = g2.clock && g2.clock.label ? g2.clock.label() : ''; note(g2, o.text ? o.text(l) : pickLine('The street clock says ' + l + '. Somebody on Ladle Row winds it on the Quiet, by hand, every year.', 'The street clock says ' + l + '. Somebody on the street winds it by hand, once a year, and argues with it the rest.')); } });
 }
 
 // A noticeboard on a front: a framed cork board with notices pinned on it.
@@ -848,7 +864,7 @@ export function sweeperNiche(s, sd, a0, a1, fin, o = {}) {
   const c = sd.pt((n0 + n1) / 2, 0.04, D / 2);
   prop(s, 'streets.sweeper', c[0], c[1], c[2], sd.yaw, {});
   lamp(s, 'spot', ...sd.pt((n0 + n1) / 2, nh, D / 2 - 0.1), { power: 0.35, K: 3400, clip: sd.st.bx(n0 - 0.05, sd.v(-0.3), n1 + 0.05, sd.v(D + 0.1), -0.1, nh + 0.1), cone: [60, 30] });
-  sign(s, { kind: 'plate', text: 'SWEEPER · DECK 16', lines: ['charging · please do not sit on it'] }, ...sd.pt(n1 + 0.4, 1.45, -0.006), { face: sd.face, w: 0.34, h: 0.15 });
+  sign(s, { kind: 'plate', text: 'SWEEPER · DECK ' + (o.deck || 16), lines: ['charging · please do not sit on it'] }, ...sd.pt(n1 + 0.4, 1.45, -0.006), { face: sd.face, w: 0.34, h: 0.15 });
   const ip = sd.pt((n0 + n1) / 2, 0.8, -0.3);
   s.interact({ x: ip[0], y: ip[1], z: ip[2], radius: 1.5, prompt: 'Look at the sweeper',
     onUse(game) { note(game, o.text || 'A street sweeper, docked and charging. It goes out at two in the morning and comes back with other people\'s buttons in its bin.'); } });
@@ -881,11 +897,12 @@ export function stitch(s, st, aRange, band, maxD) {
   let k = 0;
   for (const n of nav.nodes) {
     if (n.owner === s || n.links.length > 1 || Math.abs(n.y) > 0.6) continue;
-    const a = st.X ? n.x : n.z, v = st.X ? n.z : n.x;
+    const c0 = st.c0 || 0;
+    const a = st.X ? n.x : n.z, v = (st.X ? n.z : n.x) - c0;
     if (a < aRange[0] - 0.5 || a > aRange[1] + 0.5 || Math.abs(v) < band[0] || Math.abs(v) > band[1]) continue;
     if (n.links.some((l) => l.to.owner === s)) continue;
     let best = null, bd = 1e9;
-    for (const m of mine) { const mv = st.X ? m.z : m.x; if (Math.abs(mv) > 0.5 && Math.sign(mv) !== Math.sign(v)) continue; const d = Math.hypot(m.x - n.x, m.z - n.z); if (d < bd) { bd = d; best = m; } }
+    for (const m of mine) { const mv = (st.X ? m.z : m.x) - c0; if (Math.abs(mv) > 0.5 && Math.sign(mv) !== Math.sign(v)) continue; const d = Math.hypot(m.x - n.x, m.z - n.z); if (d < bd) { bd = d; best = m; } }
     if (best && bd < (maxD || 4)) { nav.link(n, best, 1.4); k++; }
   }
   return k;

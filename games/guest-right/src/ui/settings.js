@@ -4,6 +4,7 @@
 import { h, btn, clamp, isKey, focusEl } from './dom.js';
 import { icon } from './icons.js';
 import { openScreen } from './stack.js';
+import { WORDS } from '../core/content.js';
 
 const pct = (v) => Math.round(v * 100) + '%';
 
@@ -24,7 +25,7 @@ export const SETTING_ROWS = [
   { key: 'volAmbience', label: 'The drum around you', type: 'slider', def: 0.8, min: 0, max: 1, step: 0.05, fmt: pct },
   { sec: 'Words and time' },
   { key: 'subtitles', label: 'Subtitles', hint: 'Overheard lines, and the size of all spoken text', type: 'seg', def: 'small', opts: [['off', 'Off'], ['small', 'Small'], ['large', 'Large']] },
-  { key: 'daySpeed', label: 'Length of a day', hint: 'Minutes of real time for one day in Chervil', type: 'seg', def: 48, opts: [[24, '24 min'], [48, '48'], [72, '72'], [96, '96']] },
+  { key: 'daySpeed', label: 'Length of a day', hint: WORDS.daySpeedHint, type: 'seg', def: 48, opts: [[24, '24 min'], [48, '48'], [72, '72'], [96, '96']] },
 ];
 
 // A horizontal slider. Returns { el, ctl, set(v), get() }. el includes the value readout.

@@ -4,6 +4,7 @@ import { h, btn, deferred, isKey, focusEl, fmt2 } from './dom.js';
 import { iconEl } from './icons.js';
 import { openScreen } from './stack.js';
 import { openSettings, sheetHead, rowNav } from './settings.js';
+import { WORDS, pickLine } from '../core/content.js';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
@@ -28,13 +29,13 @@ const HELP_NOTES = [
 
 export const DEFAULT_CREDITS = [
   { title: 'Guest-Right' },
-  'Three nights in Chervil',
+  WORDS.title,
   '',
   { h: 'Made in code' },
   'Every street, lamp, voice and tune',
   '',
   { h: 'Set in' },
-  'The Kerr swarm, Herb Row',
+  'The Kerr swarm, ' + WORDS.row,
   '',
   { h: 'Type' },
   'Cormorant Garamond, Barlow, Barlow Condensed and Caveat',
@@ -44,7 +45,7 @@ export const DEFAULT_CREDITS = [
   'three.js',
   '',
   { h: 'With thanks' },
-  'To every hall that sets a place for a stranger',
+  pickLine('To every hall that sets a place for a stranger', 'To every drum that makes room for a stranger'),
 ];
 
 // A vertical list of big tracked buttons, driven by keys or pointer.
@@ -141,6 +142,7 @@ export function createScreens(ctx) {
     const items = [{ id: 'new', label: 'Begin' }];
     if (o.canContinue) items.push({ id: 'continue', label: 'Continue', sub: o.continueSub || '' });
     if (chapters.length) items.push({ id: 'chapters', label: 'Chapters' });
+    if (o.travel) items.push({ id: 'travel', label: 'Other drums', sub: o.travelSub || '' });
     items.push({ id: 'settings', label: 'Settings' });
     items.push({ id: 'credits', label: 'Credits' });
     let handle = null;
@@ -148,14 +150,15 @@ export function createScreens(ctx) {
       if (it.id === 'new') handle.close({ action: 'new' });
       else if (it.id === 'continue') handle.close({ action: 'continue' });
       else if (it.id === 'chapters') openChapters(handle, (c) => handle.close({ action: 'chapter', chapter: c.id }));
+      else if (it.id === 'travel') handle.close({ action: 'travel' });
       else if (it.id === 'settings') openSettings(ctx, handle);
       else if (it.id === 'credits') credits(o.credits || DEFAULT_CREDITS, handle);
     });
     const panel = h('div', 'gr-ts', [
       h('div', 'gr-ts-in', [
-        h('div', 'gr-ts-k', o.kicker || 'An open drum on Herb Row'),
+        h('div', 'gr-ts-k', o.kicker || WORDS.kicker),
         h('h1', 'gr-ts-t', o.title || 'Guest-Right'),
-        h('div', 'gr-ts-s', o.sub || 'Three nights in Chervil'),
+        h('div', 'gr-ts-s', o.sub || WORDS.title),
         h('div', 'gr-ts-rule'),
         list.el,
       ]),
@@ -237,7 +240,7 @@ export function createScreens(ctx) {
     const panel = h('div', 'gr-confirm gr-panel gr-rise', [
       h('div', 'gr-kicker', 'Leave to title'),
       h('div', 'gr-menu-title', 'Leave the drum for now'),
-      h('div', 'gr-menu-note', 'Chervil will keep turning without you.'),
+      h('div', 'gr-menu-note', WORDS.leaveNote),
       h('div', 'gr-hour-acts', [go, stay]),
     ]);
     handle = openScreen(ctx, {

@@ -1,6 +1,6 @@
 # Drum transport: getting around inside a drum
 
-*Design proposal from a working session, Oct 2026. Travel inside one nation drum (habitat-design.md, raft-habitat.md): between decks, around and along them, up to the Hollow, and down to the station rings, where raft-transport.md's glide cars take over. It replaces raft-habitat.md's sketch (lifts at ~5 m/s, avenue trams at 8 m/s). Energy is in W per person, time-averaged, against the 0.02 kW line for "lifts & in-drum trams" in energy-budget.md and daily-life.md (0.01 kW before the 3 km drum). The names (the Lattice, cabs, line decks, loops, cross-lines, collectors) are proposals. Revised Oct 2026: sized for a few journeys per person per day (Capacity). Cabs now carry one party each, so they're smaller and run in platoons, and the energy figures are revised. Revised again Oct 2026 for the 3 km nation drum (~200 M people), which is now the baseline; a 2 km drum's figures are given where they help. Revised Oct 29, 2026 after a consistency audit. Revised 2 Nov 2026 (radiation decisions, Jeff): glide cars carry ~13 t of water a seat (raft-transport.md).*
+*Design proposal from a working session, Oct 2026. Travel inside one nation drum (habitat-design.md, raft-habitat.md): between decks, around and along them, up to the Hollow, and down to the station rings, where raft-transport.md's glide cars take over. It replaces raft-habitat.md's sketch (lifts at ~5 m/s, avenue trams at 8 m/s). Energy is in W per person, time-averaged, against the 0.02 kW line for "lifts & in-drum trams" in energy-budget.md and daily-life.md (0.01 kW before the 3 km drum). The names (the Lattice, cabs, line decks, loops, cross-lines, collectors) are proposals. Revised Oct 2026: sized for a few journeys per person per day (Capacity). Cabs now carry one party each, so they're smaller and run in platoons, and the energy figures are revised. Revised again Oct 2026 for the 3 km nation drum (~200 M people), which is now the baseline; a 2 km drum's figures are given where they help. Revised Oct 29, 2026 after a consistency audit. Revised 2 Nov 2026 (radiation decisions, Jeff): glide cars carry ~13 t of water a seat (raft-transport.md). Revised 2 Dec 2026 (Jeff's decision; raft-habitat.md § Open height): the drum is 4.1 km long. Trips along the axis are ~9% longer, a few seconds on an average ride; the cores keep their number and stand ~110 m apart along the axis. Times and energy are scaled from the 3.75 km run, not re-run.*
 
 ## Summary
 - **Inside a drum, speed is limited by riders, not by power.** Riding from the Keel up to mid-drum stores ~0.45 MJ in a rider's height (a 660 m climb on Earth), and the ride back down returns it. What's actually spent is drag, conversion losses and the cabs' own lights: **~7–12 W per person** depending on the day, inside the 20 W the budget allows.
@@ -22,9 +22,9 @@
 - **Riding is cheaper than walking.** A kilometre on foot burns ~30 kcal of food that took ~0.1 kWh to make. A cab spends ~10 Wh per rider-km.
 
 ## Setting
-- **The drum** (habitat-design.md, raft-habitat.md): rim 3 km at 1 g, 3.75 km long, 376 decks every 4 m down to 1.5 km (0.5 g), ~200 M people. It turns once every 110 s, so its decks move at 86–172 m/s.
+- **The drum** (habitat-design.md, raft-habitat.md): rim 3 km at 1 g, 4.1 km long, 376 decks every 4 m down to 1.5 km (0.5 g), ~200 M people. It turns once every 110 s, so its decks move at 86–172 m/s.
 - **The air** is heliox at ~101 kPa, 0.40 kg/m³, a third the density of Earth's. Pressure rises ~4.4 kPa from the Hollow floor to the rim, at most ~4 Pa per metre (a third of Earth's rate), so fast lifts don't hurt ears.
-- **Distances.** Between two random points the mean separation is ~480 m radially, ~3.6 km around and ~1.25 km along the axis. Crossing the drum is like crossing a city centre, except that it has 376 floors.
+- **Distances.** Between two random points the mean separation is ~480 m radially, ~3.6 km around and ~1.4 km along the axis. Crossing the drum is like crossing a city centre, except that it has 376 floors.
 - **The three directions behave differently in a spinning drum:**
   - **Along the axis,** nothing changes. Speed is limited only by acceleration and drag.
   - **Radially,** Coriolis pushes riders sideways at 2ωv: 0.06 g at 5 m/s, 0.23 g at 20 m/s. Moving out releases centrifugal potential energy and moving in stores it: 6.4 kJ/kg from the Keel to mid-drum, 11.0 to the Hollow floor.
@@ -46,7 +46,7 @@
   - Cabs control their own pressure, as Earth's fastest lifts do. A ride from the Keel to the Hollow floor spans ~4.4 kPa.
 
 ### Lift cores
-- **As raft-habitat.md:** a core every ~100 m, running through all 376 decks; ~5,200 cores of ~38,000 people each.
+- **As raft-habitat.md:** a core every ~100 m round the drum and ~110 m along it, running through all 376 decks; ~5,200 cores of ~38,000 people each.
 - **Ten channels per core.** In each direction, two express channels and three collectors.
   - **Express channels** carry platoons of up to 10 cabs at 20 m/s and never stop between line decks, the Keel and the Hollow.
   - **Collectors** run beside them. Every lobby's berths open off them, and cabs speed up and slow down there, between berths, express platoons and line decks.
@@ -74,7 +74,7 @@
 - **Where loops make riders light** (antispinward on the high line decks, down to 0.3 g), 0.15 g of braking would feel like a 27° lean. There cabs accelerate and brake at half rate, and the cabin pitches part of the way.
 
 ### The Keel
-- **Every core runs down to the rim deck.** There, cabs leave the shaft and sidestep along the axis to the nearest station ring (raft-habitat.md: ~9 along the drum). The sidestep is at most ~210 m, ~17 s on average.
+- **Every core runs down to the rim deck.** There, cabs leave the shaft and sidestep along the axis to the nearest station ring (raft-habitat.md: ~9 along the drum). The sidestep is at most ~230 m, ~18 s on average.
 - **Each station ring is a station four decks deep** round the whole drum: glide trains along the rim deck, cab berths on the three decks above (see Capacity).
 - **Departures:** riders cross from cab to glide car, which passes out through the jacket and moat to a quay cradle (raft-transport.md).
 - **Arrivals:** the quay's cradles can carry an arriving car round to the platform nearest most of its riders' homes before bringing it in.
@@ -83,6 +83,7 @@
 ### The Hollow and the Spindle
 - **One core in four rises through the Hollow's floor as a pavilion,** ~1,300 in all, about one per 3 ha of park. No vehicles run on the floor itself.
 - **Spindle lifts** climb the terraced end walls to the axis, 1.5 km in a little over 2 minutes at 12 m/s, and arrive in the flying halls at the Spindle's ends, clear of the sunline (raft-habitat.md). In the last ~400 m the Coriolis push outweighs what's left of the spin's pull, so the cabin swings until "down" points sideways. In the last ~50 m, braking takes over and "down" swings toward the axis, then fades to nothing.
+  - The lifts set how many fly the Long Flight (raft-habitat.md § Flying). Full six-seat platoons carry ~13 riders a second a channel. ~35 channels at each end wall (about four ten-channel cores) carry ~13 M up the front wall and down the back through the night; turning the full Spindle (~2.9 M under its 150 m net) over every 27-minute Length would take ~140, fourteen cores a wall.
 
 ### Streets
 - Avenues and streets on every deck are for walking and cycling. Avenue trams are no longer needed for range; some decks may keep slow trolleys for short hops.
@@ -99,8 +100,8 @@
 | Mid-drum (deck 201) to the Hollow floor | 2.5 | 4.0 | 4.0 |
 | Mid-drum to the far side of the same deck | 6.4 | 17 | 17 |
 | Low deck to a High deck, a quarter turn round and 1 km along | 6.2 | 28 | 18 |
-| Deck 16 to deck 375, opposite side, end to end | 9.3 | 82 | 35 |
-| **Random pairs: mean / 90th percentile / worst** | **6.2 / 7.8 / ~12** | **30 / 49 / ~84** | **20 / 31 / ~52** |
+| Deck 16 to deck 375, opposite side, end to end | 9.5 | 83 | 36 |
+| **Random pairs: mean / 90th percentile / worst** | **6.3 / 7.9 / ~12** | **30 / 49 / ~85** | **20 / 32 / ~53** |
 
 - **Everywhere in the drum is within about 12 minutes of everywhere else.** In a 2 km drum it was about 9.
 - **The network and the speed each roughly halve the time.** The same Lattice at the sketch's speeds (5 m/s radially, 8 m/s horizontally) averages ~14 minutes, against the sketch's 30. At 20 and 30 m/s it averages ~6.
@@ -171,7 +172,7 @@ Per rider, planning case: 1% of the energy moved is lost per trip, as in raft-tr
 | Big day: three round trips each, the Glide full (1.8 at stations, 5.1 inside) | 11.5 |
 | For comparison: a 2 km drum's design day (4 at stations, 2 inside), there / here | 4.1 / 6.2 |
 
-- **A design day uses ~0.64 MJ per person: ~7.4 W.** With 3% losses it's ~9.4 W; with 0.3%, ~6.7. energy-budget.md's line is 20 W, raised from 10 for the 3 km drum and paid for by its ~8 W lower cryocooling.
+- **A design day uses ~0.64 MJ per person: ~7.4 W.** With 3% losses it's ~9.4 W; with 0.3%, ~6.7. energy-budget.md's line is 20 W, raised from 10 for the 3 km drum and paid for by its ~7 W lower cryocooling. (Run at 3.75 km. At 4.1 km the mean trip is ~2% longer, ~0.2 W.)
 - **Why it costs more than in a 2 km drum.** The Glide is free and cabs aren't. A 2 km raft's Glide takes everyone out and back each day, and a 3 km raft's ~45%, so more trips stay inside, and those are ~1.5× as long. A 2 km drum's design day would cost ~6.2 W here.
 - **Real trips are shorter.** If destinations fall off over ~2 km (a mean trip of ~3 km instead of ~5), a design day costs ~4.9 W and a big day ~7.5; over ~1 km, ~3.7 and ~5.6.
 - **Lifting is nearly free.** The climb is stored, not spent. A ride from an average flat to the Keel releases ~410 kJ per rider (~1.9 MJ with the rider's share of the cab), and the ride home takes it back. At 1% per trip, ~19 kJ is lost.
@@ -319,7 +320,7 @@ Each of the nine rings, at the peak of a design (or big) day:
 | Line decks (fifteen, two decks deep) | ~8 m² |
 | Station rings | ~0.03 m² |
 | **Floor in all** | **~11 m², of raft-habitat.md's 25 m² for streets and lobbies** |
-| Guideway: ~78,000 km of shaft, ~47,000 km of tube | ~47 kg |
+| Guideway: ~78,000 km of shaft, ~48,000 km of tube | ~48 kg |
 | Cabs | ~9–14 kg |
 | **Metal in all** | **~60 kg, ~2.5% of habitat-design.md's 2.5 t of floors and services** |
 
@@ -350,7 +351,7 @@ Each of the nine rings, at the peak of a design (or big) day:
 ## Knock-on changes
 - **raft-habitat.md:** "Getting around inside" summarizes this doc. Its drum-size table runs this model at each radius: trips inside, the next drum, reach, and the innermost deck to the rim. Gimballed cabs run radially at about a seventh of rim speed: ~10 m/s in a town drum, ~20 in a 2 km drum, ~45 in a world drum, and 20 (rather than the 25 the rule allows) in the 3 km nation drum. Oct 2026: its energy line is ~7–12 W, and its capacity line notes two pairs of loops per row.
 - **habitat-design.md:** a lift with a fixed floor at 5 m/s pushes riders sideways by ~0.06 g; gimballed cabs turn the push into a lean.
-- **energy-budget.md, daily-life.md:** their line for lifts and in-drum trams is now 20 W per person, paid for by the 3 km drum's lower cryocooling (~17 W against ~25).
+- **energy-budget.md, daily-life.md:** their line for lifts and in-drum trams is now 20 W per person, paid for by the 3 km drum's lower cryocooling (~18 W against ~25).
 - **raft-transport.md:** fixed-floor lifts would be capped at ~6 m/s. With cabs, its next drum is ~8½ minutes door to door, its reach formula's cab rides and quays take ~5.6 minutes, and ~1.6 × 10¹⁰ people live within 20 minutes. Its Glide capacity sets the Lattice's design peak, with nine lane levels per drum, and each station ring needs ~60 locks through the jacket.
 - **daily-life.md:** its commute to the next drum is ~8½ minutes.
 - **ashgrove.md:** uses the Lattice, with this doc's timings (deck 77 to the rim in ~30 s, to deck 361 in ~71 s).
@@ -359,16 +360,18 @@ Each of the nine rings, at the peak of a design (or big) day:
 ## Open questions
 - How much tilt riders accept, and how much compensation (~75% here) is best for people raised in a spinning drum.
 - Real trip lengths, which set how many loops and cross-lines each line deck needs, and the energy bill. Built for random destinations, the line decks would mostly run under half full, and with destinations within ~2 km cabs would need ~5 W per person on a design day, not ~7.4.
-- How much of a 200 M drum's life stays inside it. The Glide carries ~45% of residents out and back each day; more lane levels (closer than ~420 m) would send more out, and spare the cabs.
+- How much of a 200 M drum's life stays inside it. The Glide carries ~45% of residents out and back each day; more lane levels (closer than ~455 m) would send more out, and spare the cabs.
 - How peaky days are. Everything here is sized for peaks 1.5× the average hour; an Earth-style rush would need more of the Glide, not more of the Lattice.
 - How glide trains pass the jacket and moat: ~60 locks per ring if each takes a minute per train. Berths and hatches are settled (element-cycles.md § The outside ledger); the locks through 50 m of hydrogen and the moat aren't drawn.
 - Platoon safety: between platoons this doc keeps room to stop short of where the platoon ahead is. Following closer, on the assumption that a platoon can't stop faster than its own brakes, would roughly double what a tube carries.
 - Whether arriving riders share cabs by neighbourhood, which would cut the cab traffic at the station rings by about a quarter.
 - How much air leaks into the Lattice's helium at its berths, and what freezing it out costs (sorrel.md has the plant).
 - World drums: radial cabs at ~45 m/s need pressure-controlled cabins, since pressure differs 16% across their decks.
+- How many Spindle lifts each end wall carries, and how its berths load a full platoon of flyers: ~35 channels a wall fly ~13 M on Long Flight night, ~140 would fly ~50 M (raft-habitat.md § Flying).
 
 ## Method
-- Drum: R = 3,000 m, ω = 0.0572 rad/s, L = 3,750 m; deck n at r = 3,000 − 4(n − 1) m. Residents in proportion to floor (2πrL) on decks 16–375; destinations in proportion to floor on decks 1–376. The 2 km figures use the same model with R = 2,000 m, L = 2,500 m, decks 11–250 and 1–251; town and world drums in raft-habitat.md use it with radial cabs at 10 and 45 m/s.
+- Drum: R = 3,000 m, ω = 0.0572 rad/s, L = 4,100 m (the trip model was run at 3,750 m); deck n at r = 3,000 − 4(n − 1) m.
+- The longer drum (2 Dec 2026), scaled from that run: axial separations × 1.093 (mean 1.25 → 1.37 km), which at 30 m/s adds ~4 s to the mean trip and ~12 s to an end-to-end one (~45 s by tram, ~70 s by bike); cores 100 → 111 m apart along the axis (walks ~1 s longer); cross-lines 141 × 2 tubes × 15 line decks × 4.1 km ≈ 17,300 km (15,900 at 3.75 km), ~0.7 kg a person; station rings 456 m apart. Residents in proportion to floor (2πrL) on decks 16–375; destinations in proportion to floor on decks 1–376. The 2 km figures use the same model with R = 2,000 m, L = 2,500 m, decks 11–250 and 1–251; town and world drums in raft-habitat.md use it with radial cabs at 10 and 45 m/s.
 - Heliox (21 kPa O₂ + 80 kPa He at 300 K): ρ = 0.398 kg/m³, sound 635 m/s. Helium at 101 kPa: 0.162 kg/m³. Pressure gradient ρω²r.
 - Coriolis tilt: tan θ = 2ωv ÷ (ω²r ± radial acceleration). While cruising at the innermost deck (r = R/2), a tilt θ allows v = tan θ × rim speed ÷ 4; 30° gives 0.144 × rim speed, and ~35° at the start of braking, in any drum size. Residual sideways push with 75% tilt: 0.25 × 2ωv = 0.058 g at 20 m/s (0.071 g in a 2 km drum).
 - Weight on a loop: (ωr ± u)² ÷ r. Limits: u_spin = √(1.2 g r) − ωr, u_anti = ωr − √(0.3 g r).

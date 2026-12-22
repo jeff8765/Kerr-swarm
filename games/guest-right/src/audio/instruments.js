@@ -1,7 +1,8 @@
 // Music instruments, all synthesised with built-in Web Audio nodes and cached
 // JS-rendered buffers. Tuned for heliox: bright, clean attacks, glassy winds.
 //
-// createInstruments(eng, outs) -> { flute, pluck, strum, pad, drum, bell, choir(cfg), drone() }
+// createInstruments(eng, outs, timbre) -> { flute, pluck, strum, pad, drum, bell, choir(cfg), drone() }
+// timbre: a drum's choice of wave for the flute and the pad ({ flute: 'reed', pad: 'saw' }; see waveTable in audio.js)
 // outs: { flute, pluck, pad, drum, bell, choir, drone } AudioNodes (a cue's submixes).
 
 import { ks, mtof, clamp, samples, white, Biquad, normalize, fade, dcBlock, TAU } from './dsp.js';
@@ -105,9 +106,10 @@ const VOWELS = {
 
 // ---------------------------------------------------------------- instruments
 
-export function createInstruments(eng, outs) {
+export function createInstruments(eng, outs, timbre) {
   const ctx = eng.ctx;
   const rnd = eng.rnd;
+  const fluteWave = (timbre && timbre.flute) || 'flute', padWave = (timbre && timbre.pad) || 'warm';
 
   function stopAll(nodes, t) { for (const n of nodes) { try { n.stop(t); } catch (e) { /* not started */ } } }
 
@@ -119,7 +121,7 @@ export function createInstruments(eng, outs) {
     const att = Math.min(x.att || (0.06 + 0.05 * rnd()), d * 0.5);
     const rel = x.rel || 0.16;
     const osc = ctx.createOscillator();
-    osc.setPeriodicWave(eng.wave('flute'));
+    osc.setPeriodicWave(eng.wave(fluteWave));
     osc.frequency.setValueAtTime(f * 0.993, t);
     osc.frequency.setTargetAtTime(f, t, 0.025);
     const env = ctx.createGain();
@@ -200,7 +202,7 @@ export function createInstruments(eng, outs) {
     env.gain.linearRampToValueAtTime(level, t + att);
     env.gain.setTargetAtTime(0, t + Math.max(att, d), rel / 3);
     const end = t + Math.max(att, d) + rel * 3;
-    const wave = eng.wave('warm');
+    const wave = eng.wave(padWave);
     for (const m of notes) {
       const f = mtof(m);
       for (let k = 0; k < 2; k++) {

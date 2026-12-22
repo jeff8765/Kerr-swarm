@@ -1,6 +1,6 @@
 # World bible site
 
-A static website built from `docs/`. The markdown is the only content: the site adds navigation, search and links, and is rebuilt on every push to `main` by `.github/workflows/pages.yml`, then published with GitHub Pages at https://jeff87654.github.io/Kerr-swarm/.
+A static website built from `docs/`. The markdown is the only content: the site adds navigation, search and links, and is rebuilt on every push to `main` by `.github/workflows/pages.yml`, then published with GitHub Pages at https://jeff8765.github.io/Kerr-swarm/.
 
 ## What the build adds
 
@@ -10,6 +10,7 @@ A static website built from `docs/`. The markdown is the only content: the site 
 - **Search** over every section, in the browser, from `search.json`.
 - **Diagrams.** Images in `docs/diagrams/` referenced from a doc (`![alt](diagrams/x.svg "caption")`) are inlined so they follow the site's light or dark theme, and gathered on a Diagrams page.
 - **The games.** `games/three-nights/` is built into `three-nights/`, `games/round-the-clock/` into `round-the-clock/` and `games/guest-right/` into `guest-right/`, each linked from the home page and sidebar (see their READMEs: [Three Nights Anywhere](../games/three-nights/README.md), [Round the Clock](../games/round-the-clock/README.md), [Guest-Right](../games/guest-right/README.md)).
+- **A Card from Every Row.** `games/every-row/` (an endless flight through the drums, nothing to steer) is built into `every-row/` and linked under Explore and on the home page (see [its README](../games/every-row/README.md)).
 - **Doc notes.** A doc's opening italic paragraph (sources and revisions) folds into an "About this doc" box.
 
 ## Editing

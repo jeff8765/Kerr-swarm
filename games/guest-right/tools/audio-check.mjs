@@ -19,7 +19,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 
 const browser = await puppeteer.launch({
   executablePath: CHROME,
-  headless: true,
+  headless: true, protocolTimeout: 1200000,     // a busy machine renders slowly
   args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'],
 });
 let code = 1;

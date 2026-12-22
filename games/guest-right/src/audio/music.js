@@ -6,8 +6,9 @@
 //     out: a GainNode (stereo); params: the live musicParam map. done(now) is true once a cue that ends has finished.
 
 import { createInstruments, musicWarmJobs } from './instruments.js';
-import { makeComposer } from './score.js';
+import { makeComposer, setTheme } from './score.js';
 import { rng, clamp, smoothstep } from './dsp.js';
+import { musicStyle, mapPitch, unmapPitch } from './drumsound.js';
 
 export const CUES = {
   title: { positional: false, tempo: 72, mode: 'D Dorian', form: 'drone intro, then weighted sections: flute theme, pluck theme with flute descant, B tune, breathing pads and bells' },
@@ -84,13 +85,41 @@ export function warmMusic(eng) {
   setTimeout(run, 50);
 }
 
+// A drum's own tune (PROFILE.sound.music.theme), written in its own mode and key: moved into the score's D Dorian
+// once, so that every cue that quotes the theme quotes the drum's, and the style below moves it back.
+let themeSrc = null;
+function useTheme(st) {
+  const src = st.theme;
+  if (src === themeSrc) return;
+  themeSrc = src;
+  if (!src) { setTheme(null); return; }
+  const notes = src.map((n) => [n[0] === null || n[0] === undefined ? null : unmapPitch(+n[0], st), +n[1] || 1]);
+  let sum = 0, k = 0; for (const n of notes) if (n[0] !== null) { sum += n[0]; k++; }
+  const oct = k ? 12 * Math.round((77 - sum / k) / 12) : 0;
+  setTheme(notes.map((n) => [n[0] === null ? null : n[0] + oct, n[1]]), st.themeChords);
+}
+
+// a section in the drum's mode, key and tempo
+function restyle(s, st, k) {
+  for (let i = 0; i < s.ev.length; i++) {
+    const e = s.ev[i];
+    if (e.i !== 'drum' && e.i !== 'vowel') e.m = Array.isArray(e.m) ? e.m.map((m) => mapPitch(m, st)) : mapPitch(e.m, st);
+    if (k !== 1) { e.t /= k; e.d /= k; }
+  }
+}
+
 export function createCue(eng, id, out, params) {
   const ctx = eng.ctx;
   warmMusic(eng);
+  const st = musicStyle();
+  useTheme(st);
   const P = params || {};
   const rnd = rng(Math.floor(eng.rnd() * 4294967295) + 1);
+  // tempo: a factor on the cue's own, or a range a cue picks from when it starts
+  const tk = st.tempo[0] === st.tempo[1] ? st.tempo[0] : st.tempo[0] + (st.tempo[1] - st.tempo[0]) * rnd();
   const comp = makeComposer(id, rnd, P);
   const mix = Object.assign({}, MIX.base, MIX[id] || {});
+  if (st.mix) for (const k in st.mix) if (mix[k] !== undefined) mix[k] *= Math.max(0, +st.mix[k] || 0);
 
   // submixes: level -> layer (param driven) -> pan -> out
   const subs = {}, layer = {};
@@ -108,7 +137,7 @@ export function createCue(eng, id, out, params) {
     else l.connect(out);
     subs[k] = g; layer[k] = l;
   }
-  const ins = createInstruments(eng, subs);
+  const ins = createInstruments(eng, subs, st.timbre);
   let choir = null, drone = null;
 
   function applyLayers(t, tc) {
@@ -158,6 +187,7 @@ export function createCue(eng, id, out, params) {
       let guard = 0;
       while (!ended && cursor < horizon + 0.5 && guard++ < 8) {
         const s = comp.next();
+        if (st.active) restyle(s, st, tk);
         s.ev.sort((a, b) => a.t - b.t);
         for (let k = 0; k < s.ev.length; k++) {
           const e = s.ev[k];
@@ -168,8 +198,8 @@ export function createCue(eng, id, out, params) {
           while (j > qi && queue[j - 1].t > e.t) { queue[j] = queue[j - 1]; j--; }
           queue[j] = e;
         }
-        cursor += Math.max(0.25, s.beats * s.spb);
-        if (s.end) { ended = true; endAt = cursor + (s.tail || 0); }
+        cursor += Math.max(0.25, s.beats * s.spb) / tk;
+        if (s.end) { ended = true; endAt = cursor + (s.tail || 0) / tk; }
       }
       while (qi < queue.length && queue[qi].t < horizon) {
         const e = queue[qi++];

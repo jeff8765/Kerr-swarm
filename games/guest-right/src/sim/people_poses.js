@@ -151,6 +151,18 @@ function sitFloor(p, o) {
 export const POSES = {
   stand(p, o, dt) { stand(p, o, dt); carry(p, o); },
   walk,
+  // gliding (skates, a slide on a polished floor): a low crouch, one leg pushing out to the side and back while the
+  // other carries, arms swinging slowly across; the stroke keeps its own slow time, not the speed's
+  glide(p, o, dt) {
+    neutral(p, o);
+    const t = p.t * (0.62 + 0.08 * p.r1) + p.r2, f = t % 1, side = Math.floor(t) % 2 ? 1 : -1;
+    const push = Math.sin(Math.PI * Math.min(1, f / 0.55)), back = f < 0.55 ? push : 0;
+    legs(o, side, 0.42, 0.06, 0.08, 0.62, -0.18);                                          // the carrying leg, bent
+    legs(o, -side, -0.18 * back + 0.3 * (1 - back), 0.08 + 0.34 * back, 0.25 * back, 0.25 + 0.3 * (1 - back), 0.15 * back);
+    o[CH.SB] = 0.32 + 0.04 * (p.r3 || 0); o[CH.HP] = -0.22; o[CH.PR] = 0.06 * side * push; o[CH.ST] = -0.1 * side * push;
+    hang(o, 1, o[CH.SB], 0.5 * side * push, 0.1); hang(o, -1, o[CH.SB], -0.5 * side * push, 0.1);
+    o[CH.RY] = -0.06;
+  },
   queue(p, o, dt) { stand(p, o, dt, p.body.L.habit === 'fold' ? 'fold' : p.body.L.habit === 'hips' ? 'hang' : p.body.L.habit); o[CH.SB] += 0.03; carry(p, o); },
   sit(p, o, dt) {
     seatBase(p, o, p.seatH, { lean: -0.06 });

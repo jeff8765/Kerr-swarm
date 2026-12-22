@@ -2,7 +2,7 @@
 
 A browser game set on the raft Merrow. You are on your wander year: pick a home drum on Herb Row, then cross the raft on guest-right, three nights a drum, and send cards home.
 
-Play it on the world-bible site at **https://jeff87654.github.io/Kerr-swarm/three-nights/**. There is also a claude.ai artifact version, where Claude can answer for the locals you meet and draft your cards. On the site those two features are hidden and everything else works.
+Play it on the world-bible site at **https://jeff8765.github.io/Kerr-swarm/three-nights/**. There is also a claude.ai artifact version, where Claude can answer for the locals you meet and draft your cards. On the site those two features are hidden and everything else works.
 
 ## What's in it
 

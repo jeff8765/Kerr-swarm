@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 434" role="img" aria-labelledby="market-table-title market-table-desc" class="kdiagram"><title id="market-table-title">A week at the market table</title><desc id="market-table-desc">Average watts per person as daily Garden produce rises from 100 to 200 grams. 5% Garden with extras rises from 310 to 328 watts. 3% Garden rises from 288 to 319 watts. 5% Garden rises from 275 to 293 watts. The percentages are electricity-to-food efficiencies. The extras double four Vat specialties and include half an orchard apple and one 200 g cultivated steak each week. All three menus stay within 330 watts.</desc><style>
+.k-bg{fill:var(--dg-bg,#f7f8fb)}
+.k-t{fill:var(--ink,#171b27);font-family:var(--font-body,"Atkinson Hyperlegible",system-ui,sans-serif);font-size:13px}
+.k-tm{fill:var(--muted,#596076);font-family:var(--font-body,"Atkinson Hyperlegible",system-ui,sans-serif);font-size:12px}
+.k-th{fill:var(--ink,#171b27);font-family:var(--font-body,"Atkinson Hyperlegible",system-ui,sans-serif);font-size:14px;font-weight:700}
+.k-ttl{fill:var(--ink,#171b27);font-family:var(--font-display,Georgia,serif);font-size:24px}
+.k-lead{stroke:var(--muted,#596076);stroke-width:1;fill:none}
+.k-line{stroke:var(--line,#c9cdd8);fill:none}
+.k-faint{fill:var(--dg-faint,#e6e8ef)}
+.k-ink{fill:var(--ink,#171b27)}
+.k-sink{stroke:var(--ink,#171b27);fill:none}
+.k-acc{fill:var(--accent,#9a6200)}
+.k-sacc{stroke:var(--accent,#9a6200);fill:none}
+.k-hot{stroke:var(--dg-hot,#f59f00)}
+.k-warm{stroke:var(--dg-warm,#e8590c)}
+.k-cool{stroke:var(--dg-cool,#b02a1a)}
+.k-cold{stroke:var(--dg-cold,#5c2b2b)}
+.k-fhot{fill:var(--dg-hot,#f59f00)}
+.k-water{fill:var(--dg-water,#1c7ed6)}
+.k-swater{stroke:var(--dg-water,#1c7ed6);fill:none}
+.k-h2{fill:var(--dg-hydrogen,#99e9f2)}
+.k-xray{stroke:var(--dg-xray,#7048e8);fill:none}
+.k-fxray{fill:var(--dg-xray,#7048e8)}
+.k-sky{fill:var(--dg-sky,#fff4d6)}
+.k-deck{fill:var(--dg-deck,#dfe3ec)}
+.k-deck2{fill:var(--dg-deck2,#cfd5e2)}
+.k-raft{stroke:var(--dg-raft,#3b4256)}
+.k-fraft{fill:var(--dg-raft,#3b4256)}
+@media (prefers-color-scheme: dark){
+.k-bg{fill:var(--dg-bg,#10131c)}
+.k-t{fill:var(--ink,#e7e9f0);font-family:var(--font-body,"Atkinson Hyperlegible",system-ui,sans-serif);font-size:13px}
+.k-tm{fill:var(--muted,#9ca3b8);font-family:var(--font-body,"Atkinson Hyperlegible",system-ui,sans-serif);font-size:12px}
+.k-th{fill:var(--ink,#e7e9f0);font-family:var(--font-body,"Atkinson Hyperlegible",system-ui,sans-serif);font-size:14px;font-weight:700}
+.k-ttl{fill:var(--ink,#e7e9f0);font-family:var(--font-display,Georgia,serif);font-size:24px}
+.k-lead{stroke:var(--muted,#9ca3b8);stroke-width:1;fill:none}
+.k-line{stroke:var(--line,#30364a);fill:none}
+.k-faint{fill:var(--dg-faint,#1b2030)}
+.k-ink{fill:var(--ink,#e7e9f0)}
+.k-sink{stroke:var(--ink,#e7e9f0);fill:none}
+.k-acc{fill:var(--accent,#e7b75f)}
+.k-sacc{stroke:var(--accent,#e7b75f);fill:none}
+.k-hot{stroke:var(--dg-hot,#ffd43b)}
+.k-warm{stroke:var(--dg-warm,#ff922b)}
+.k-cool{stroke:var(--dg-cool,#e03131)}
+.k-cold{stroke:var(--dg-cold,#7d3434)}
+.k-fhot{fill:var(--dg-hot,#ffd43b)}
+.k-water{fill:var(--dg-water,#4dabf7)}
+.k-swater{stroke:var(--dg-water,#4dabf7);fill:none}
+.k-h2{fill:var(--dg-hydrogen,#0b7285)}
+.k-xray{stroke:var(--dg-xray,#9775fa);fill:none}
+.k-fxray{fill:var(--dg-xray,#9775fa)}
+.k-sky{fill:var(--dg-sky,#3a3013)}
+.k-deck{fill:var(--dg-deck,#232a3c)}
+.k-deck2{fill:var(--dg-deck2,#2b3349)}
+.k-raft{stroke:var(--dg-raft,#aab2c8)}
+.k-fraft{fill:var(--dg-raft,#aab2c8)}
+}</style><rect class="k-bg" x="0" y="0" width="440" height="434" rx="10"/><style>figure.diagram svg[aria-labelledby~="market-table-title"]{min-width:0;max-width:40rem}</style><text class="k-ttl" x="18.0" y="32.0" text-anchor="start">A week at the market table</text><text class="k-t" x="18.0" y="53.0" text-anchor="start">Average power per person for food, kitchens, air and water.</text><text class="k-th" x="73.0" y="78.0" text-anchor="start">330 W budget</text><path class="k-sink" stroke-width="1.5" d="M73,86.0 H367"/><path class="k-line" d="M73,191.0 H367"/><text class="k-tm" x="62.0" y="195.0" text-anchor="end">300 W</text><path class="k-line" d="M73,296.0 H367"/><text class="k-tm" x="62.0" y="300.0" text-anchor="end">270 W</text><path class="k-sacc" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 5" d="M73,155.5 L367,94.2"/><circle class="k-acc" cx="73" cy="155.5" r="4"/><text class="k-th" x="62.0" y="160.5" text-anchor="end">310 W</text><circle class="k-acc" cx="367" cy="94.2" r="4"/><text class="k-th" x="378.0" y="99.2" text-anchor="start">328 W</text><g transform="translate(220.0,124.9) rotate(-11.8)"><text class="k-th" x="0.0" y="19.0" text-anchor="middle">5% Garden with extras</text></g><path class="k-xray" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6" d="M73,231.4 L367,124.0"/><circle class="k-fxray" cx="73" cy="231.4" r="4"/><text class="k-th" x="62.0" y="236.4" text-anchor="end">288 W</text><circle class="k-fxray" cx="367" cy="124.0" r="4"/><text class="k-th" x="378.0" y="129.0" text-anchor="start">319 W</text><g transform="translate(220.0,177.7) rotate(-20.1)"><rect class="k-bg" x="-50" y="5" width="100" height="21"/><text class="k-th" x="0.0" y="19.0" text-anchor="middle">3% Garden</text></g><path class="k-swater" stroke-width="3" stroke-linecap="round" stroke-dasharray="none" d="M73,277.5 L367,216.2"/><circle class="k-water" cx="73" cy="277.5" r="4"/><text class="k-th" x="62.0" y="282.5" text-anchor="end">275 W</text><circle class="k-water" cx="367" cy="216.2" r="4"/><text class="k-th" x="378.0" y="221.2" text-anchor="start">293 W</text><g transform="translate(220.0,246.8) rotate(-11.8)"><text class="k-th" x="0.0" y="19.0" text-anchor="middle">5% Garden</text></g><path class="k-lead" d="M73,296.0 v5"/><text class="k-th" x="73.0" y="319.0" text-anchor="middle">100 g</text><path class="k-lead" d="M220.0,296.0 v5"/><text class="k-th" x="220.0" y="319.0" text-anchor="middle">150 g</text><path class="k-lead" d="M367,296.0 v5"/><text class="k-th" x="367.0" y="319.0" text-anchor="middle">200 g</text><text class="k-t" x="220.0" y="340.0" text-anchor="middle">Fresh Garden produce per person per day</text><path class="k-line" d="M18,356 H422"/><text class="k-th" x="18.0" y="378.0" text-anchor="start">What 35 extra watts buy each week</text><text class="k-t" x="18.0" y="397.0" text-anchor="start">Double portions of four Vat specialties, half an orchard</text><text class="k-t" x="18.0" y="416.0" text-anchor="start">apple and a 200 g cultivated steak at 2,220 kcal a day.</text></svg>

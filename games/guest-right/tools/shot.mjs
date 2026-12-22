@@ -50,7 +50,8 @@ try {
     console.log('gpu: ' + gpu);
     await new Promise((r) => setTimeout(r, wait * 1000));
     for (const s of shots.length ? shots : ['out/shot.png']) {
-      const [out, secs, js] = s.split('|');
+      const i1 = s.indexOf('|'), i2 = i1 < 0 ? -1 : s.indexOf('|', i1 + 1);      // only the first two bars split: the javascript may hold more
+      const out = i1 < 0 ? s : s.slice(0, i1), secs = i1 < 0 ? '' : s.slice(i1 + 1, i2 < 0 ? undefined : i2), js = i2 < 0 ? '' : s.slice(i2 + 1);
       if (js) { try { await page.evaluate(js); } catch (e) { errors.push('[eval] ' + e.message); } }
       if (secs) await new Promise((r) => setTimeout(r, parseFloat(secs) * 1000));
       const fps = await page.evaluate(() => new Promise((res) => { let n = 0; const t = performance.now(); const f = () => { n++; if (performance.now() - t < 1000) requestAnimationFrame(f); else res(n); }; requestAnimationFrame(f); }));
@@ -61,7 +62,10 @@ try {
     }
   } else { code = 1; try { await page.screenshot({ path: 'out/failed.png' }); } catch (e) { /* ignore */ } }
   const uniq = [...new Set(errors)];
-  if (uniq.length) console.log(uniq.slice(0, 60).join('\n'));
+  // the first 60 lines by default; --lines N for more; --grep TEXT prints every line holding TEXT whatever the cap
+  const cap = parseInt(get('--lines', '60'), 10) || 60, want = get('--grep', '');
+  if (uniq.length) console.log(uniq.slice(0, cap).join('\n'));
+  if (want) { const more = uniq.slice(cap).filter((l) => l.includes(want)); if (more.length) console.log(more.join('\n')); }
   const keep = parseFloat(get('--keep', '0')); if (keep) await new Promise((r) => setTimeout(r, keep * 1000));
 } finally { await browser.close(); }
 process.exit(code);

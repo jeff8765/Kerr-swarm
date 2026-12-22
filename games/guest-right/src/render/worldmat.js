@@ -83,6 +83,9 @@ uniform float uLamps;       // 0..1 home and street lamps
 uniform float uNight;       // 0..1 night-only signs
 uniform vec2 uFade;         // detail fade (start, end) in metres from the camera; end <= 0 disables
 uniform float uFrame;
+#ifdef VERT_KERB
+uniform vec4 uKerb;          // a kerb along a cut-out edge: colour factor, and the alpha below which it shows
+#endif
 in vec3 vNormal;
 in vec3 vPos;
 in vec2 vUv;
@@ -130,6 +133,9 @@ void main() {
     alb *= 1.25 * (0.9 + 0.2 * mv);
   }
   alb *= vColor.rgb;
+#ifdef VERT_KERB
+  if (vColor.a < uKerb.w) alb *= uKerb.rgb;
+#endif
   float rough = n.z;
   bool sway = mod(floor(flags / 4.0), 2.0) > 0.5;
   if (!sway) rough = clamp(rough + (vMat.w - 128.0) / 255.0, 0.03, 1.0);

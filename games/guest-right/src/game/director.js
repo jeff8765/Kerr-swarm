@@ -2,6 +2,11 @@
 // The cues themselves are composed in src/audio/music.js. A place may still start one itself (the studio's model dawn,
 // the Long Flight): the director stands back until that place stops it.
 import { clamp } from '../core/util.js';
+import { PROFILE } from '../core/profile.js';
+
+// Most cues belong to Chervil's hand-built places and its three days (Wick Court, the Third, the festival green, Oona's
+// dawn, the Booking Day feast): only a hand-built drum hears them. Any drum hears the arrival off the glide.
+const HAND = !!PROFILE.handBuilt;
 
 export function setupDirector(game) {
   const audio = game.audio;
@@ -33,9 +38,10 @@ export function setupDirector(game) {
     const c = game.clock, d = c.day, h = c.hours, p = game.player, fr = p.frame ? p.frame.id : '', place = game.zone ? game.zone.place : null;
     if (fr === 'spindle' || fr === 'cab') return null;
     // Oona's dawn, wherever the Hollow can be seen
-    if (d === 3 && h >= 5.97 && h < 7.35 && (fr === 'hollow' || fr.indexOf('terrace') === 0 || fr === 'hub')) return { id: 'dawn', o: { vol: 0.8, fade: 4 }, dawn: true };
+    if (HAND && d === 3 && h >= 5.97 && h < 7.35 && (fr === 'hollow' || fr.indexOf('terrace') === 0 || fr === 'hub')) return { id: 'dawn', o: { vol: 0.8, fade: 4 }, dawn: true };
     // the first walk off the glide
     if (d === 1 && game.time < arrivalUntil && fr === 'station') return { id: 'arrival', o: { vol: 0.62, fade: 2.5 } };
+    if (!HAND) return null;
     // the feast
     if (d === 3 && h >= 12.95 && h < 15.6 && (place === 'hall' || place === 'kitchen')) return { id: 'feast', o: { vol: 0.42, fade: 3 } };
     // reels on the Third, every evening and all Booking Day afternoon

@@ -4,10 +4,12 @@
 import * as THREE from 'three';
 import { createPartMeshes, makeLook, makeBody, solve, shiftBones, emitParts, emitOne, CH, BONE, NBONES, bonePoint, eulerYXZ } from './people_rig.js';
 import { poseTarget, emitItems, ITEM_COL } from './people_poses.js';
-import { indexWorld, MAGNETS, castPlan, findSpot, crowdPoints, takeSpot, releaseSpot, poseForSpot, stayFor, nowMin, planRoute, activeMagnet, spotFree, isMeal, wantsFor, pickKey } from './people_mind.js';
-import { CAST } from '../content/cast.js';
-import { CHATTER } from '../content/chatter.js';
-import { PLACES } from '../content/places.js';
+import { indexWorld, indexScope, indexSpots, unindexScope, refreshFrame, MAGNETS, castPlan, findSpot, crowdPoints, takeSpot, releaseSpot, poseForSpot, stayFor, nowMin, planRoute, activeMagnet, spotFree, isMeal, wantsFor, pickKey, activeEvent, findEventSpot, emptyNow, emptied } from './people_mind.js';
+import { CAST, CHATTER, PLACES } from '../core/content.js';
+import { PROFILE } from '../core/profile.js';
+import { parseKey, cellAt } from '../core/layout.js';
+import { quarterOf } from '../city/regions.js';
+import { cellInfo } from '../city/city.js';
 import { flatToRender } from '../core/drum.js';
 import { Rng, clamp, lerp, damp, wrapPi, hashStr, hexLin } from '../core/util.js';
 
@@ -30,19 +32,23 @@ export function createPeople(game) {
     pm.mesh.userData.hidden = true;
   }
   const M = {
-    game, meshes, origin, frames: null, people: [], byId: new Map(), cast: new Map(), density: 1, magnets: MAGNETS, rng: new Rng(hashStr('chervil')),
-    frameId: null, lastNow: 0, grid: new Map(), nextId: 1, cleared: false, spotCount: -1, tickList: [],
+    game, meshes, origin, frames: null, people: [], byId: new Map(), cast: new Map(), density: 1, magnets: MAGNETS, rng: new Rng(hashStr(PROFILE.id || 'chervil')),
+    frameId: null, lastNow: 0, grid: new Map(), nextId: 1, cleared: false, spotCount: -1, tickList: [], dirty: new Set(), fill: [],
   };
   const stats = { people: 0, present: 0, drawn: 0, lod0: 0, lod1: 0, lod2: 0, parts: 0, tris: 0, ms: 0, msMind: 0, msPose: 0, msDraw: 0, walkers: 0 };
 
   // ------------------------------------------------------------------ people
-  function newPerson(fi, kind, seed, spec, castId) {
-    const L = makeLook(seed, spec);
+  // region: the region of the city a person is made in (src/city/regions.js): they dress as its people do
+  function newPerson(fi, kind, seed, spec, castId, region) {
+    const L = makeLook(seed, spec, region || null);
     const body = makeBody(L, meshes.byName);
     const rng = new Rng((seed ^ 0x9e3779b9) >>> 0);
     const p = {
       id: castId || 'p' + (M.nextId++), kind, castId: castId || null, name: castId ? CAST[castId].name : null, fi, frame: fi ? fi.frame : null, body, rng,
       x: 0, y: 0, z: 0, yaw: rng.f(-3, 3), vx: 0, vz: 0, spd: 0, g: 1, state: 'away', backAt: 0, route: null, ri: 0, goal: null, spot: null, cat: null, until: 0, spotT: 0,
+      // a region may live by hours of its own (region.people.shift: hours added to the clock for what its people want:
+      // 12 for a quarter that sleeps by day), and only some of them need (shiftShare, a chance from 0 to 1)
+      shift: region && region.people && region.people.shift && !castId && rng.next() < (region.people.shiftShare === undefined ? 1 : region.people.shiftShare) ? region.people.shift : 0,
       cur: new Float32Array(CH.N), tgt: new Float32Array(CH.N), bones: new Float64Array(NBONES * 12), items: [], carry: null,
       t: rng.f(0, 100), phase: rng.next(), r1: rng.next(), r2: rng.next(), r3: rng.next(),
       lookYaw: 0, lookPitch: 0, lookT: 0, lookCD: 0, glance: 0, talking: 0, talkT: rng.f(1, 6), lookAt: null,
@@ -80,6 +86,8 @@ export function createPeople(game) {
   const clockNow = () => nowMin(game);
   const hourNow = () => game.clock.hours;
   const dayNow = () => game.clock.day;                 // day 4 and after: no festival, an ordinary day
+  // the hour by a person's own clock: a region's people may keep other hours (region.people.shift)
+  const hourOf = (p) => (p.shift ? (hourNow() + p.shift + 48) % 24 : hourNow());
 
   // ------------------------------------------------------------------ what the player can see
   const eye = { x: 0, y: 0, z: 0 };
@@ -112,18 +120,25 @@ export function createPeople(game) {
     if (p.kind === 'cast') { thinkCast(p); return; }
     if (p.kind === 'crowd' && p.pin) { const s = findSpot(M, p, null, p.pin); if (s && goToSpot(p, s, 'magnet')) return; p.state = 'idle'; p.idleT = 5; p.pose = 'stand'; return; }
     const fi = p.fi, hour = hourNow(), day = dayNow();
-    const mag = activeMagnet(fi, day, hour, M.magnets);
-    const Wt = wantsFor(p, hour, day, fi, mag);
+    const mag = activeMagnet(fi, day, hour, M.magnets), ev = lotEvents(fi, p, hour, day);
+    const Wt = wantsFor(p, p.shift ? (hour + p.shift + 48) % 24 : hour, day, fi, mag, ev);
     for (let tries = 0; tries < 4; tries++) {
       const cat = pickKey(M.rng, Wt);
       if (cat === 'away') { goAway(p); return; }
       if (cat === 'wander') { wander(p); return; }
       if (cat === 'sweep') { wander(p); if (p.state === 'walk') { p.carry = 'broom'; p.hurry = 0.42; } return; }
-      const s = cat === 'magnet' ? findSpot(M, p, null, mag.place) : findSpot(M, p, cat, null);
-      if (s && goToSpot(p, s, cat)) return;
+      const s = cat === 'magnet' ? findSpot(M, p, null, mag.place) : cat === 'event' ? findEventSpot(M, p, ev) : findSpot(M, p, cat, null);
+      if (s && goToSpot(p, s, cat === 'event' ? 'magnet' : cat)) return;
       Wt[cat] = 0;
     }
     wander(p);
+  }
+  // lots' events (Scope.event): which zones stand empty now, and the event p is most wanted at (null when there are none)
+  function lotEvents(fi, p, hour, day) {
+    if (!W.crowdEvents.length) { fi.empty = null; return null; }
+    let dn = null; try { dn = game.clock.dayName ? game.clock.dayName() : null; } catch (e) { dn = null; }
+    fi.empty = emptyNow(W, fi, hour, day, dn);
+    return activeEvent(M, fi, p, hour, day, dn);
   }
   function thinkCast(p) {
     const plan = castPlan(p.castId, dayNow(), hourNow());
@@ -144,7 +159,7 @@ export function createPeople(game) {
       for (const s of fi.spots) {
         if (s.pp.place !== place || !spotFree(s, p) || s.pp.blocked) continue;
         let sc = s.who === p.castId ? 100 : (s.type === 'counter' || s.type === 'work') ? 20 : s.type === 'chat' || s.type === 'sit' ? 8 : s.type === 'bed' ? 0 : 4;
-        if (s.type === 'bed' && !(hourNow() >= 23 || hourNow() < 6.5)) continue;
+        if (s.type === 'bed') { const hb = (hourNow() + (p.shift || 0) + 48) % 24; if (!(hb >= 23 || hb < 6.5)) continue; }
         if (s.type === 'play' && !p.body.L.child) continue;
         sc += Math.random();
         if (sc > bs) { bs = sc; best = { fi, s }; }
@@ -169,18 +184,61 @@ export function createPeople(game) {
     return true;
   }
   function occupy(p, s, cat, place) {
-    const hour = hourNow(), day = dayNow();
+    const hour = hourOf(p), day = dayNow();
     releaseSpot(p); takeSpot(p, s);
-    p.cat = cat; p.state = 'spot'; p.route = null; p.goal = null; p.spotT = p.t; p.ball = null; p.circle = null;
+    p.cat = cat; p.state = 'spot'; p.route = null; p.goal = null; p.spotT = p.t; p.ball = null; p.circle = null; p.orbit = null;
     if (place) { p.x = s.x; p.z = s.z; p.y = s.pp.floor; p.yaw = s.pp.face; p.snap = 0; } else p.snap = 1;
     p.vx = p.vz = 0; p.spd = 0;
     p.pose = poseForSpot(p, s, hour, day);
-    const stay = cat === 'cast' || cat === 'work' && p.kind === 'cast' ? 60 + Math.random() * 60 : stayFor(p, s, cat, hour);
+    const stay = cat === 'cast' || cat === 'work' && p.kind === 'cast' ? 60 + Math.random() * 60 : s.orbit && s.orbit.stay ? s.orbit.stay * (0.6 + 0.8 * Math.random()) : stayFor(p, s, cat, hour);
     p.until = clockNow() + (place ? stay * (0.25 + 0.75 * Math.random()) : stay);
     p.minReal = 10 + Math.random() * 10;
     if (p.carry !== 'cane') p.carry = null;
     if (p.pose === 'play') setupPlay(p, s);
     if (p.pose === 'dance') { p.circle = { cx: s.x + Math.sin(s.pp.face) * 1.2, cz: s.z + Math.cos(s.pp.face) * 1.2, r: 1.2, a: Math.atan2(s.x - (s.x + Math.sin(s.pp.face) * 1.2), s.z - (s.z + Math.cos(s.pp.face) * 1.2)), w: 0.35 }; }
+  }
+  // Orbits (Scope.spot's o.orbit): { cx, cz, rx, rz } an ellipse (rx along x), or path: [[x, z], ...] a closed loop;
+  // speed (m/s, default 1.3), dir (1: the angle from +z toward +x grows; -1 the other way), lane (each person keeps
+  // a lane up to this far either side, default 0.5), pose (default 'glide'; 'walk' or 'run' for feet), hours ([from,
+  // to], or a list of them) / days: when it goes round (otherwise the spot is an ordinary one), stay (minutes on it,
+  // instead of the spot type's)
+  function orbitOn(o) {
+    if (!o.hours && !o.days) return true;
+    const h = hourNow(), inR = (r) => r[0] <= r[1] ? h >= r[0] && h < r[1] : h >= r[0] || h < r[1];
+    if (o.hours && !(Array.isArray(o.hours[0]) ? o.hours.some(inR) : inR(o.hours))) return false;
+    if (!o.days) return true;
+    let dn = null; try { dn = game.clock.dayName ? game.clock.dayName() : null; } catch (e) { dn = null; }
+    const d = dayNow(); return o.days.some((x) => x === d || x === dn);
+  }
+  function orbitPath(o) {
+    if (o._len) return o;
+    const P = o.path, cum = [0]; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; cum.push(cum[i] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+    o._cum = cum; o._len = cum[P.length] || 1; return o;
+  }
+  function moveOrbit(p, s, dt) {
+    const o = s.orbit, dir = o.dir === -1 ? -1 : 1;
+    let st = p.orbit;
+    if (!st || st.s !== s) {
+      st = p.orbit = { s, lane: (o.lane === undefined ? 0.5 : o.lane) * (p.r1 * 2 - 1), sp: (o.speed || 1.3) * (0.85 + 0.3 * p.r2), a: 0, d: 0 };
+      if (o.path) { orbitPath(o); let bd = 1e9; for (let i = 0; i < o.path.length; i++) { const q = o.path[i], d = Math.hypot(q[0] - p.x, q[1] - p.z); if (d < bd) { bd = d; st.d = o._cum[i]; } } }
+      else st.a = Math.atan2((p.x - o.cx) / (o.rx || 1), (p.z - o.cz) / (o.rz || 1));
+    }
+    let x, z;
+    if (o.path) {
+      const P = o.path, L = o._len; st.d = ((st.d + dir * st.sp * dt) % L + L) % L;
+      let i = 0; while (i < P.length - 1 && o._cum[i + 1] <= st.d) i++;
+      const a = P[i], b = P[(i + 1) % P.length], seg = o._cum[i + 1] - o._cum[i] || 1, t = (st.d - o._cum[i]) / seg;
+      const nx = (b[1] - a[1]) / seg, nz = -(b[0] - a[0]) / seg;                    // the lane lies off to one side
+      x = a[0] + (b[0] - a[0]) * t + nx * st.lane; z = a[1] + (b[1] - a[1]) * t + nz * st.lane;
+    } else {
+      const rx = Math.max(0.3, o.rx + st.lane), rz = Math.max(0.3, o.rz + st.lane);
+      st.a += dir * st.sp * dt / Math.max(0.1, Math.hypot(rx * Math.cos(st.a), rz * Math.sin(st.a)));
+      x = o.cx + Math.sin(st.a) * rx; z = o.cz + Math.cos(st.a) * rz;
+    }
+    const vx = x - p.x, vz = z - p.z;
+    if (vx * vx + vz * vz > 1e-8) p.yaw = Math.atan2(vx, vz);
+    p.x = x; p.z = z; p.y = s.pp.floor; p.snap = 0; p.spd = st.sp;
+    if (!p.directed) p.override = o.pose || 'glide';
   }
   function setupPlay(p, s) {
     if (p.tag === 'run') p.circle = { cx: s.x, cz: s.z, r: 1.6 + p.r1 * 1.2, a: p.r2 * TAU, w: (2.2 + p.r3) / (1.6 + p.r1 * 1.2) * (p.r1 > 0.5 ? 1 : -1) };
@@ -194,7 +252,7 @@ export function createPeople(game) {
   }
   function leaveSpot(p) {
     if (p.ball) { const b = p.ball; if (b.holder) b.holder.ball = null; if (b.to) b.to.ball = null; }
-    p.circle = null; p.override = p.directed ? p.override : null; p.talking = 0;
+    p.circle = null; p.orbit = null; p.override = p.directed ? p.override : null; p.talking = 0;
     releaseSpot(p);
   }
   function goAway(p, toFi) {
@@ -216,7 +274,7 @@ export function createPeople(game) {
     leaveSpot(p);
     p.state = 'away'; p.route = null;
     if (toFi && toFi !== p.fi) { moveToFrame(p, toFi); p.backAt = clockNow() + 2; return; }
-    const h = hourNow();
+    const h = hourOf(p);                               // (by their own clock: a day-sleeper's night is by day)
     const night = h >= 23 || h < 6.4;
     p.backAt = clockNow() + (night ? (((6.5 - (h < 12 ? h : h - 24)) * 60) + Math.random() * 90) : 15 + Math.random() * 120);
     if (p.kind === 'crowd') p.backAt = clockNow() + 1e6;
@@ -347,6 +405,9 @@ export function createPeople(game) {
       else if (p.spd > 0.1) p.yaw = Math.atan2(vx, vz);
       if (p.pose === 'play') { p.override = 'walk'; }
     }
+    // a spot that goes round (s.orbit): skaters, a promenade, ringers walking a circle, runners on a track
+    if (s.orbit && orbitOn(s.orbit)) moveOrbit(p, s, dt);
+    else if (p.orbit) { p.orbit = null; p.override = p.directed ? p.override : null; p.snap = 1; }
     if (p.ball && p.ball.holder === p) {
       const b = p.ball, o = b.to;
       if (o.state !== 'spot' || o.ball !== b) { p.ball = null; p.tag = 'hop'; }
@@ -368,7 +429,7 @@ export function createPeople(game) {
     // time to go?
     if (p.directed) return;
     const pose = p.pose;
-    if (pose === 'eat' && !isMeal(hourNow()) && now < p.until - 10) p.until = now + 5 + Math.random() * 10;
+    if (pose === 'eat' && !isMeal(hourOf(p)) && now < p.until - 10) p.until = now + 5 + Math.random() * 10;
     if (s.pp.blocked) { leaveSpot(p); think(p); return; }
     if (now >= p.until && p.t - p.spotT > p.minReal) { if (p.kind === 'crowd' && p.pin) { p.until = now + 30; return; } leaveSpot(p); think(p); }
   }
@@ -424,12 +485,20 @@ export function createPeople(game) {
   // ------------------------------------------------------------------ settling a frame (start, arrival in a frame, a jump in time)
   function targetCount(fi) {
     let spots = 0; for (const s of fi.spots) if (!s.who && s.pp.cat !== 'bed') spots++;
-    return Math.round(clamp((spots * 0.72 + fi.pathLen / 7.5) * M.density, 0, 900));
+    // each city block that is loaded brings its own people, up to what the machine can carry
+    return Math.round(clamp((spots * 0.72 + fi.pathLen / 7.5) * M.density, 0, Math.min(1500, 900 + 200 * (fi.managed || 0))));
+  }
+  // In a frame of the city, the region of one of its spots chosen by a seed: whoever is made for the frame as a whole
+  // (not by a block as it loads) lives somewhere in it, and keeps that region's hours and dress.
+  function regionIn(fi, seed) {
+    if (!fi.frame || !fi.frame.city || fi.frame.layer === undefined || !fi.spots.length) return null;
+    const s = fi.spots[(seed >>> 0) % fi.spots.length]; const c = cellAt(fi.frame.layer, s.x, s.z);
+    try { return quarterOf(c.L, c.i, c.j).region || null; } catch (e) { return null; }
   }
   function populate(fi) {
     const want = M.cleared ? 0 : targetCount(fi);
     let anon = fi.people.filter((p) => p.kind === 'anon');
-    while (anon.length < want) { const p = newPerson(fi, 'anon', hashStr(fi.id + ':' + M.nextId) ^ (M.nextId * 2654435761), null, null); anon.push(p); }
+    while (anon.length < want) { const seed = hashStr(fi.id + ':' + M.nextId) ^ (M.nextId * 2654435761); const p = newPerson(fi, 'anon', seed, null, null, regionIn(fi, seed ^ 0x2c1b3c6d)); anon.push(p); }
     if (anon.length > want) {
       anon.sort((a, b) => (a.state === 'away' ? 0 : 1) - (b.state === 'away' ? 0 : 1) || (seenBy(a) ? 1 : 0) - (seenBy(b) ? 1 : 0));
       for (let i = 0; i < anon.length - want; i++) removePerson(anon[i]);
@@ -438,34 +507,42 @@ export function createPeople(game) {
   function settle(fi) {
     const now = clockNow(), hour = hourNow(), day = dayNow();
     for (const p of fi.people) { leaveSpot(p); p.route = null; p.goal = null; }
-    for (const p of fi.people.slice()) {
-      if (p.directed) continue;
+    for (const p of fi.people.slice()) settleOne(p, fi, now, hour, day, null);
+  }
+  // Put one person somewhere sensible for the hour. only: { spots, nodes } keeps them to one scope (a block that has just loaded).
+  function settleOne(p, fi, now, hour, day, only) {
+    {
+      if (p.directed) return;
       if (p.kind === 'cast') {
         const plan = castPlan(p.castId, day, hour);
         const tg = plan && (castTarget(p, plan.place) || (plan.alt && castTarget(p, plan.alt)));
-        if (!tg) { p.state = 'away'; p.backAt = now + 30; continue; }
+        if (!tg) { p.state = 'away'; p.backAt = now + 30; return; }
         if (tg.fi !== p.fi) { moveToFrame(p, tg.fi); }
-        occupy(p, tg.s, plan.kind === 'work' ? 'work' : 'cast', true); snapPose(p); continue;
+        occupy(p, tg.s, plan.kind === 'work' ? 'work' : 'cast', true); snapPose(p); return;
       }
-      if (p.kind === 'crowd') { const s = findSpot(M, p, null, p.pin); if (s) { occupy(p, s, 'magnet', true); snapPose(p); } continue; }
-      const mag = activeMagnet(fi, day, hour, M.magnets);
-      const Wt = wantsFor(p, hour, day, fi, mag);
+      if (p.kind === 'crowd') { const s = findSpot(M, p, null, p.pin); if (s) { occupy(p, s, 'magnet', true); snapPose(p); } return; }
+      const mag = only ? null : activeMagnet(fi, day, hour, M.magnets), ev = lotEvents(fi, p, hour, day);
+      const Wt = wantsFor(p, p.shift ? (hour + p.shift + 48) % 24 : hour, day, fi, mag, ev);
       let tot = 0; for (const k in Wt) tot += Wt[k];
-      if (M.rng.next() < Wt.away / (tot || 1)) { p.state = 'away'; p.backAt = now + Math.random() * (hour >= 23 || hour < 6.4 ? 400 : 60); continue; }
+      const ownH = p.shift ? (hour + p.shift + 48) % 24 : hour;
+      if (M.rng.next() < Wt.away / (tot || 1)) { p.state = 'away'; p.backAt = now + Math.random() * (ownH >= 23 || ownH < 6.4 ? 400 : 60); return; }
       Wt.away = 0;
       let placed = false;
       for (let tries = 0; tries < 4 && !placed; tries++) {
         const cat = pickKey(M.rng, Wt);
-        if (cat === 'wander') { placeOnPath(p); placed = true; break; }
-        const s = cat === 'magnet' ? findSpot(M, p, null, mag.place) : findSpot(M, p, cat, null);
-        if (s && !(seenAt(fi, s.x, s.z) && Math.hypot(s.x - eye.x, s.z - eye.z) < 2.5)) { occupy(p, s, cat, true); snapPose(p); placed = true; }
+        if (cat === 'wander') { placeOnPath(p, only && only.nodes); placed = true; break; }
+        let s = null;
+        if (cat === 'event') s = findEventSpot(M, p, ev);
+        else if (only) { for (let k = 0; k < 10 && !s; k++) { const q = only.spots[(Math.random() * only.spots.length) | 0]; if (q && q.pp && q.pp.cat === cat && spotFree(q, p) && !q.pp.blocked && !emptied(fi, q) && !(cat === 'play' && !p.body.L.child)) s = q; } }
+        else s = cat === 'magnet' ? findSpot(M, p, null, mag.place) : findSpot(M, p, cat, null);
+        if (s && !(seenAt(fi, s.x, s.z) && Math.hypot(s.x - eye.x, s.z - eye.z) < 2.5)) { occupy(p, s, cat === 'event' ? 'magnet' : cat, true); snapPose(p); placed = true; }
         else Wt[cat] = 0;
       }
-      if (!placed) placeOnPath(p);
+      if (!placed) placeOnPath(p, only && only.nodes);
     }
   }
-  function placeOnPath(p) {
-    const nodes = p.fi.nav.nodes;
+  function placeOnPath(p, among) {
+    const nodes = among && among.length ? among : p.fi.nav.nodes;
     if (!nodes.length) { p.state = 'away'; p.backAt = clockNow() + 30; return; }
     for (let i = 0; i < 8; i++) {
       const n = nodes[(Math.random() * nodes.length) | 0]; if (!n.links.length || privateNode(n)) continue;
@@ -482,26 +559,31 @@ export function createPeople(game) {
   // ------------------------------------------------------------------ setting up
   function init() {
     M.frames = indexWorld(game);
-    M.spotCount = W.spots.length;
+    M.spotCount = W.spots.length - W.managedSpots;
     for (const fi of M.frames.values()) populate(fi);
     // the named cast
+    castIn(null);
+    for (const fi of M.frames.values()) settle(fi);
+    M.frameId = player.frame ? player.frame.id : null;
+    M.ready = true;
+    console.log('[people] ' + M.people.length + ' people in ' + M.frames.size + ' frames (' + [...M.frames.values()].map((f) => f.id + ' ' + f.people.length + ' / ' + f.spots.length + ' spots / ' + Math.round(f.pathLen) + ' m of walkway').join(', ') + ')');
+  }
+  // Named people who are not here yet and whose place now is: `only` limits the search to one frame (a scope just added).
+  function castIn(only) {
     for (const id in CAST) {
-      const c = CAST[id]; if (c.offstage) continue;
+      const c = CAST[id]; if (c.offstage || M.cast.has(id)) continue;
       const spec = Object.assign({}, c.look, { age: c.age, voice: c.voice });
       if (c.look && c.look.apron && !c.look.garment) spec.garment = c.age > 70 ? 'long' : 'short';
       // the cast start in the frame of their first place that exists
       let fi = null;
-      for (const pl of [c.work, c.home, 'court']) { if (!pl) continue; for (const f of M.frames.values()) if (f.places.has(pl)) { fi = f; break; } if (fi) break; }
+      for (const pl of (only ? [c.work, c.home] : [c.work, c.home, 'court'])) { if (!pl) continue; for (const f of M.frames.values()) if ((!only || f === only) && f.places.has(pl)) { fi = f; break; } if (fi) break; }
       if (!fi && game.params && game.params.peoplecast && player.frame) fi = M.frames.get(player.frame.id) || null;     // testing: everyone, wherever we are
       if (!fi) continue;
       const p = newPerson(fi, 'cast', hashStr(id), spec, id);
       M.cast.set(id, p);
       addTalk(p);
+      if (only) { p.x = only.cx || 0; p.z = only.cz || 0; p.y = 0; settleOne(p, fi, clockNow(), hourNow(), dayNow(), null); }
     }
-    for (const fi of M.frames.values()) settle(fi);
-    M.frameId = player.frame ? player.frame.id : null;
-    M.ready = true;
-    console.log('[people] ' + M.people.length + ' people in ' + M.frames.size + ' frames (' + [...M.frames.values()].map((f) => f.id + ' ' + f.people.length + ' / ' + f.spots.length + ' spots / ' + Math.round(f.pathLen) + ' m of walkway').join(', ') + ')');
   }
   function addTalk(p) {
     const id = p.castId, c = CAST[id];
@@ -533,7 +615,13 @@ export function createPeople(game) {
   function chatterFor(a, b) {
     const zn = W.zoneAt(a.frame, a.x, a.y + 1, a.z);
     const keys = new Set(); if (zn) { if (zn.place) keys.add(zn.place); if (zn.id) keys.add(zn.id); const P = zn.place && PLACES[zn.place]; if (P && P.area) keys.add(P.area); }
-    keys.add(a.frame.id === 'station' ? 'station' : a.frame.id === 'hollow' ? 'hollow' : 'candlewick');
+    // where talk comes from: the place's own area if it has one; otherwise the frame's (Candlewick is one block of its frame;
+    // the rest of the indoor city is 'city'; a landmark is known by its region's id)
+    const P0 = zn && zn.place && PLACES[zn.place];
+    if (!(P0 && P0.area)) keys.add(a.frame.id === 'station' ? 'station' : a.frame.id === 'hollow' ? 'hollow' : PROFILE.handBuilt && a.frame.id === 'candlewick' && Math.abs(a.x) < 106 && Math.abs(a.z) < 105 ? 'candlewick' : a.frame.city || a.frame.id === 'candlewick' ? 'city' : a.frame.id);
+    // a block of the city is also known by its region (its id and its tags), so a drum's quarters do not all say the same things
+    if (zn && zn.cell) { const ck = parseKey(zn.cell), rg = cellInfo(ck.L, ck.i, ck.j).region; if (rg && rg.id) { keys.add(rg.id); for (const t of rg.tags || []) keys.add(t); } }
+    const rid = game.regions && game.regions.ofFrame ? game.regions.ofFrame(a.frame.id) : null; if (rid) keys.add(rid);
     const day = 'day' + dayNow(), part = game.clock.part();
     const kids = a.body.L.child || (b && b.body.L.child), elders = a.body.L.elder || (b && b.body.L.elder);
     const pool = [];
@@ -554,13 +642,13 @@ export function createPeople(game) {
       for (const ln of e.lines) {
         const two = Array.isArray(ln); if (two && !b) continue;
         const key = two ? ln[0] : ln; if (chat.recent.indexOf(key) >= 0 || key === chat.last) continue;
-        pool.push({ ln, w: 1 + score });
+        pool.push({ ln, w: 1 + score, g: e.group });
       }
     }
     if (!pool.length) return null;
     let sum = 0; for (const q of pool) sum += q.w; let u = Math.random() * sum;
-    for (const q of pool) { u -= q.w; if (u <= 0) return q.ln; }
-    return pool[pool.length - 1].ln;
+    for (const q of pool) { u -= q.w; if (u <= 0) return q; }
+    return pool[pool.length - 1];
   }
   function anchorFor(p) {
     if (p.anchorFn) return p.anchorFn;
@@ -598,7 +686,7 @@ export function createPeople(game) {
       if (ln.t >= ln.dur || ln.p.state === 'away' || ln.p.frame !== player.frame) {
         bubbleOff(ln.p); ln.p.talking = 0; ln.p.chatLock = false;
         if (a.queue.length && a.queue[0].p.state !== 'away') { const nx = a.queue.shift(); a.gap = 0.35; a.pending = nx; a.cur = { t: -1, dur: 0, text: '', p: ln.p, ci: 0 }; }
-        else { if (a.listener) a.listener.chatLock = false; c.active = null; c.next = 5 + Math.random() * 9; }
+        else { if (a.listener) a.listener.chatLock = false; for (const q of a.queue) q.p.chatLock = false; c.active = null; c.next = 5 + Math.random() * 9; }
       }
       if (a.pending) { a.gap -= dt; if (a.gap <= 0) { const nx = a.pending; a.pending = null; a.cur = sayLine(nx.p, nx.text, nx.dur); a.cur.listener = nx.listener; } }
       return;
@@ -618,11 +706,21 @@ export function createPeople(game) {
     let b = null;
     if (a.spot) for (const o of a.spot.pp.nbr) if (o.taken && o.taken !== a && o.taken.state === 'spot' && !o.taken.talkingToPlayer) { b = o.taken; break; }
     if (!b) for (const o of cands) if (o !== a && Math.hypot(o.x - a.x, o.z - a.z) < 2.6) { b = o; break; }
-    const ln = chatterFor(a, b); if (!ln) { c.next = 8; return; }
+    const pick = chatterFor(a, b); if (!pick) { c.next = 8; return; }
+    const ln = pick.ln;
     const durOf = (t) => 1.7 + t.length / 13;
     chat.last = Array.isArray(ln) ? ln[0] : ln; chat.recent.push(chat.last); if (chat.recent.length > 18) chat.recent.shift();
     const act = { queue: [], listener: b, gap: 0, pending: null };
-    if (Array.isArray(ln)) { act.cur = sayLine(a, ln[0], durOf(ln[0])); act.cur.listener = b; act.queue.push({ p: b, text: ln[1], dur: durOf(ln[1]), listener: a }); if (b) b.chatLock = true; }
+    if (Array.isArray(ln) && ln.length > 2) {
+      // a group: three or four lines spoken round a table or a ring (up to the entry's `group` speakers, else one a line,
+      // at most four); with fewer people near, the ones there take the lines in turn, down to a pair
+      const want = Math.max(2, Math.min(4, pick.g || ln.length, ln.length)), who = [a, b];
+      const free = (o) => o && o !== a && who.indexOf(o) < 0 && o.state === 'spot' && !o.talkingToPlayer && !o.chatLock;
+      if (a.spot) for (const o of a.spot.pp.nbr) if (who.length < want && free(o.taken)) who.push(o.taken);
+      for (const o of cands) if (who.length < want && free(o) && Math.hypot(o.x - a.x, o.z - a.z) < 3.2) who.push(o);
+      act.cur = sayLine(a, ln[0], durOf(ln[0])); act.cur.listener = b;
+      for (let k = 1; k < ln.length; k++) { const p = who[k % who.length]; act.queue.push({ p, text: ln[k], dur: durOf(ln[k]), listener: who[(k - 1) % who.length] }); p.chatLock = true; }
+    } else if (Array.isArray(ln)) { act.cur = sayLine(a, ln[0], durOf(ln[0])); act.cur.listener = b; act.queue.push({ p: b, text: ln[1], dur: durOf(ln[1]), listener: a }); if (b) b.chatLock = true; }
     else { act.cur = sayLine(a, ln, durOf(ln)); act.cur.listener = b; }
     c.active = act;
   }
@@ -665,9 +763,21 @@ export function createPeople(game) {
   }
   function update1(dt) {
     const t0 = performance.now();
+    M.thinks = 0; M.thinkBy = t0 + 3.5;              // see tick(): at most a few milliseconds a frame go on choosing where to go next
     if (!player.frame) return;
     if (!M.ready) init();
-    if (W.spots.length !== M.spotCount) { reindex(); }
+    if (W.spots.length - W.managedSpots !== M.spotCount) { reindex(); }
+    if (M.dirty.size) {
+      const log = game.params && game.params.citylog;
+      for (const f of M.dirty) {
+        if (M.frames.get(f.id) !== f) continue;
+        const a = log ? performance.now() : 0; refreshFrame(game, f); const b = log ? performance.now() : 0;
+        if (!M.fill.some((j) => j.fi === f)) populate(f);
+        if (log) console.log('[city] people, after a scope went from ' + f.id + ': walkways ' + (b - a).toFixed(0) + ' ms, people ' + (performance.now() - b).toFixed(0) + ' ms');
+      }
+      M.dirty.clear();
+    }
+    if (M.fill.length) fillSome();
     player.eyePos(eye);
     frameNo++;
     // the player's seat is nobody else's
@@ -719,10 +829,16 @@ export function createPeople(game) {
   function tick(p, dt, now) {
     if (p.idleLookP === undefined) p.idleLookP = 0;
     switch (p.state) {
-      case 'away': if (now >= p.backAt) { if (p.kind === 'cast') { thinkCast(p); if (p.state === 'away') p.backAt = now + 10; else if (p.state === 'walk') { /* came in */ } } else arrive(p); } return;
+      case 'away': if (now >= p.backAt) { if (p.kind === 'cast') { thinkCast(p); if (p.state === 'away') p.backAt = now + 10; else if (p.state === 'walk') { /* came in */ } } else if (M.thinks < 2 || performance.now() < M.thinkBy) { M.thinks++; arrive(p); } } return;      // (within the frame's budget for making up minds)
       case 'walk': walkStep(p, dt, p.near); if (p.near) look(p, dt); return;
       case 'spot': atSpot(p, dt, p.near, now); if (p.near) look(p, dt); return;
-      case 'idle': p.spd = 0; p.idleT -= dt; if (p.faceYaw !== null) p.yaw += wrapPi(p.faceYaw - p.yaw) * (1 - Math.exp(-dt * 4)); if (p.near) look(p, dt); if (p.idleT <= 0) { if (p.goal && p.goal.kind === 'away') { arrived(p); } else think(p); } return;
+      case 'idle': p.spd = 0; p.idleT -= dt; if (p.faceYaw !== null) p.yaw += wrapPi(p.faceYaw - p.yaw) * (1 - Math.exp(-dt * 4)); if (p.near) look(p, dt);
+        if (p.idleT <= 0) {
+          if (p.goal && p.goal.kind === 'away') arrived(p);
+          else if (p.kind === 'cast' || M.thinks < 2 || performance.now() < M.thinkBy) { M.thinks++; think(p); }
+          else p.idleT = 0.08 + Math.random() * 0.3;            // enough minds made up for one frame: this one waits a moment
+        }
+        return;
       default: think(p);
     }
   }
@@ -739,12 +855,63 @@ export function createPeople(game) {
     // places were (re)built: keep everyone, but re-read the world
     const old = M.frames;
     for (const p of M.people) { leaveSpot(p); }
-    M.frames = indexWorld(game); M.spotCount = W.spots.length;
+    M.frames = indexWorld(game); M.spotCount = W.spots.length - W.managedSpots; M.dirty.clear(); M.fill.length = 0;
     for (const p of M.people) { const fi = M.frames.get(p.frame ? p.frame.id : ''); p.fi = fi || null; }
     for (const fi of M.frames.values()) fi.people = M.people.filter((p) => p.fi === fi);
     for (const p of M.people.slice()) if (!p.fi) removePerson(p);
     for (const fi of M.frames.values()) { populate(fi); settle(fi); }
     void old;
+  }
+  // A scope that manages itself (a city block) has finished building: read it in, and people it, without disturbing anyone else.
+  function addScope(scope) {
+    scope.live = true;
+    if (!M.ready || !M.frames) return;
+    const r = indexScope(game, M.frames, scope);
+    let cx = 0, cz = 0; for (const n of r.nodes) { cx += n.x; cz += n.z; } if (r.nodes.length) { cx /= r.nodes.length; cz /= r.nodes.length; }
+    // its spots are read in, and then its people come, a few a frame (see fillSome): nothing stops while a block is peopled
+    M.fill.push({ fi: r.fi, scope, r, cx, cz, left: -1 });
+  }
+  function fillSome() {
+    const job = M.fill[0], fi = job.fi;
+    if (M.frames.get(fi.id) !== fi || !job.scope.live || !job.scope.active || M.cleared) { M.fill.shift(); return; }
+    if (job.left < 0) {
+      if (!indexSpots(game, job.r, 36)) return;
+      if (!PROFILE.handBuilt) { try { fi.cx = job.cx; fi.cz = job.cz; castIn(fi); } catch (e) { console.error('[people] cast: ' + (e && e.stack ? e.stack : e)); } }
+      let anon0 = 0; for (const p of fi.people) if (p.kind === 'anon') anon0++;
+      job.left = job.r.spots.length || job.r.nodes.length ? Math.max(0, targetCount(fi) - anon0) : 0;
+    }
+    const want = targetCount(fi); let anon = 0; for (const p of fi.people) if (p.kind === 'anon') anon++;
+    const now = clockNow(), hour = hourNow(), day = dayNow();
+    if (job.region === undefined) { job.region = null; if (fi.frame && fi.frame.city) { const c = cellAt(fi.frame.layer, job.cx, job.cz); job.region = quarterOf(c.L, c.i, c.j).region || null; } }
+    for (let n = 0; n < 6 && anon < want && job.left > 0; n++) {
+      const p = newPerson(fi, 'anon', hashStr(fi.id + ':' + M.nextId) ^ (M.nextId * 2654435761), null, null, job.region);
+      p.x = job.cx; p.z = job.cz; p.y = 0; settleOne(p, fi, now, hour, day, job.r); anon++; job.left--;
+    }
+    if (anon >= want || job.left <= 0) M.fill.shift();
+  }
+  // ...and is about to go: nobody may be left standing in it, or walking toward it.
+  function removeScope(scope) {
+    scope.live = false;
+    if (!M.ready || !M.frames) return;
+    const fi = M.frames.get(scope.frame.id); if (!fi) return;
+    // the scope's own zones: only somebody standing in one of them can be inside it (asking the world which zone every
+    // person in the frame is in costs tens of milliseconds)
+    const own = W.zones.filter((zn) => zn.scope === scope);
+    const within = (p) => { const y = p.y + 0.6; for (const zn of own) if ((zn.allRound || (p.x >= zn.x0 && p.x <= zn.x1)) && y >= zn.y0 && y <= zn.y1 && p.z >= zn.z0 && p.z <= zn.z1) return true; return false; };
+    for (const p of fi.people.slice()) {
+      const sp = p.spot, inSpot = !!sp && (sp.scope === scope || !!(sp.pp && sp.pp.zone && sp.pp.zone.scope === scope));
+      const onPath = !!p.route && p.route.some((w) => w.node && w.node.owner === scope);
+      let inside = false; if (p.state !== 'away' && within(p)) { const zn = W.zoneAt(fi.frame, p.x, p.y + 0.6, p.z); inside = !!zn && zn.scope === scope; }
+      if (!inSpot && !onPath && !inside) continue;
+      if (p.kind === 'anon' && !p.directed && (inside || inSpot)) { removePerson(p); continue; }
+      // a named person whose place is going (a landmark being let go) goes with it, and is made again when it comes back
+      if (p.kind === 'cast' && !PROFILE.handBuilt && (inside || inSpot)) { M.cast.delete(p.castId); removePerson(p); continue; }
+      leaveSpot(p); p.route = null; p.goal = null; p.state = 'idle'; p.idleT = 0.5 + Math.random() * 4; p.pose = 'stand';
+    }
+    unindexScope(game, M.frames, scope);
+    // a crowd called to a place that has just gone (spawnCrowd) goes with it
+    for (const p of fi.people.slice()) if (p.kind === 'crowd' && p.pin && !fi.places.has(p.pin)) removePerson(p);
+    M.dirty.add(fi);
   }
 
   // ------------------------------------------------------------------ drawing
@@ -789,7 +956,7 @@ export function createPeople(game) {
       const tq1 = performance.now(); prof.l0 = (prof.l0 || 0) * 0.95 + (tq1 - tq0) * 0.05;
       for (const p of near1) {
         const was = p.lod; p.lod = 1; p.adt += dt;
-        const key = p.override || (p.tmpUntil > p.t ? p.tmpPose : null) || p.pose, moving = p.state === 'walk' || p.circle !== null || p.pose === 'dance';
+        const key = p.override || (p.tmpUntil > p.t ? p.tmpPose : null) || p.pose, moving = p.state === 'walk' || p.circle !== null || !!p.orbit || p.pose === 'dance';
         const due = was > 1 || key !== p.poseKey || ((frameNo + p.slot) % (moving ? (p.dist < 50 ? 4 : 8) : 36)) === 0;
         if (due) { p.poseKey = key; animate(p, p.adt, was > 1 || !moving); p.adt = 0; } else shiftBones(p);
         emitParts(list, p.bones, p.body.l1, false, origin, stats);
@@ -884,7 +1051,7 @@ export function createPeople(game) {
     return api;
   }
   const people = {
-    update,
+    update, addScope, removeScope, reindex() { if (M.ready) reindex(); },
     byId(id) { if (!M.ready && player.frame) init(); const p = M.cast.get(id) || M.people.find((q) => q.id === id); return p ? handle(p) : null; },
     count() { let n = 0; for (const p of M.people) if (p.state !== 'away') n++; return n; },
     setDensity(k) { M.density = clamp(+k || 0, 0, 2); M.cleared = false; if (M.ready) for (const fi of M.frames.values()) { const before = fi.people.length; populate(fi); if (fi.people.length > before) { for (const p of fi.people) if (p.state === 'away' && p.backAt === 0) p.backAt = clockNow() + Math.random() * 6; } } },

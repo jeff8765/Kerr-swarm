@@ -9,6 +9,7 @@ import { door, doorFrame } from '../world/doors.js';
 import { SIGNS } from '../content/signs.js';
 import { Rng, hashStr, shadeHex, smoothstep } from '../core/util.js';
 import { PAL, VAULT, vaultY, vaultBand, movable, rotX, signK, drawCar, carSolids, CAR } from './station_parts.js';
+import { departuresBoard } from './station_kit.js';
 
 const XE = 112;                                   // the hall runs x[-72, 72]; simplified platform carries on to +-112
 const ZN = -22, ZS = 12, ZBAR = -12.1, ZP0 = -19.0, ZP1 = -12.6, ZA = -12.75;
@@ -467,6 +468,8 @@ export const place = {
     prop(s, 'platform.fountain', 68.6, 0, ZS - 0.7, 0, {}); prop(s, 'platform.bin', -45.6, 0, ZS - 0.6, 0, {});
     signK(s, SIGNS['platform.plate'], -33.0, 2.4, ZS - 0.32, { face: 'z', w: 1.1, h: 0.48, k: 3.5 });
     signK(s, SIGNS['platform.plate'], 70.0, 2.4, ZS - 0.32, { face: 'z', w: 1.1, h: 0.48, k: 3.5 });
+    // the board of the whole Glide (the same board every drum's station has): opens the board of sixteen drums
+    departuresBoard(s, game, -32.2, 1.75, ZS - 1.9, { face: 'z', w: 1.9, h: 1.1, frame: PAL.tealDark, stand: true, prompt: 'Read the Glide board', radius: 2.2 });
     for (const x of [-64, -56, -48, 48, 56, 64, -96, -80, 80, 96]) lamp(s, 'sconce', x, 3.4, ZS - 0.9, { face: 'z', clip: CLIP, K: 2700, power: Math.abs(x) > 72 ? 1.1 : 1.6 });
     // the beam front: letters, banners and the soffit lights over the openings
     signK(s, { kind: 'letters', text: 'Station Ring 2', palette: ['#f3e6c8'] }, 0, 6.05, ZS - 0.33, { face: 'z', w: 8.4, h: 1.2, glow: 1.6, k: 3 });

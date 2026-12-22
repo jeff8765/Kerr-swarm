@@ -299,16 +299,16 @@ export function crowdSize(param) { return 2 * Math.pow(200, clamp(param, 0, 1));
 
 export function murmur(eng, out, opts) {
   const I = new Inst(eng, out);
-  const ctx = I.ctx, rnd = eng.rnd;
+  const ctx = I.ctx, rnd = eng.rnd, pp = opts.pitch || 1;     // pitch: a drum's voices, higher or lower
   const near = [];
   for (let k = 0; k < CROWD.length; k++) {
     const g = I.gain(0, I.pan((rnd() - 0.5) * 1.4, out));
-    I.loopBuf(talker(eng, CROWD[k][0], CROWD[k][1]), g, 0.92 + rnd() * 0.16);
+    I.loopBuf(talker(eng, CROWD[k][0], CROWD[k][1]), g, (0.92 + rnd() * 0.16) * pp);
     near.push(g);
   }
   const dg = I.gain(0, out);
   const dd = I.gain(1, dg);
-  I.loopBuf(dense(eng), dd, 0.97 + rnd() * 0.06);
+  I.loopBuf(dense(eng), dd, (0.97 + rnd() * 0.06) * pp);
   I.drift(dd.gain, 0.8, 1.15, 2, 6, 1.5);
   let n = 2;
   const apply = (param, t, tc) => {

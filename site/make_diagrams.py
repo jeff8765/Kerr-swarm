@@ -232,8 +232,8 @@ def drum_section():
     Districts, The sunline and the Spindle, How a drum sits in its cell). Radial and
     axial distances to scale except the jacket and moat."""
     W, H = 1000, 760
-    s = 140  # px per km
-    L, R = 3.75, 3.0
+    s = 128  # px per km
+    L, R = 4.1, 3.0
     x0, ax = 215, 610  # front cap x, axis y
     xr = x0 + L * s
     top = ax - R * s
@@ -244,7 +244,7 @@ def drum_section():
     b = ['<defs><marker id="ds-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
          'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="k-ink"/></marker></defs>']
     b.append(text(28, 42, "A nation drum, cut along its axis", "k-ttl"))
-    b.append(text(28, 64, "Top half; the bottom half mirrors it. 3 km radius, 3.75 km long, ~200 M people. To scale except the jacket and moat.", "k-tm"))
+    b.append(text(28, 64, "Top half; the bottom half mirrors it. 3 km radius, 4.1 km long, ~200 M people. To scale except the jacket and moat.", "k-tm"))
     bands = [
         (2.944, 3.0, "k-deck2", "The Keel", "decks 1–15 · ~1 g · no homes", "food plant, water, reserves"),
         (2.552, 2.944, "k-deck", "Low decks", "16–113 · 0.98–0.85 g · ~67 M", "families, schools, visitors"),
@@ -288,15 +288,15 @@ def drum_section():
     b.append(f'<rect class="k-water" x="{x0-jt-mt}" y="{top-jt-mt:.1f}" width="{mt}" height="{R*s+jt+mt:.1f}"/>')
     b.append(f'<rect class="k-sink" x="{x0}" y="{top:.1f}" width="{L*s:.1f}" height="{R*s:.1f}" stroke-width="1.5"/>')
     qy = top - jt - mt
-    for i in range(9):  # quays and station rings: nine lane levels ~420 m apart
-        xx = x0 + (0.195 + i * 0.42) * s
+    for i in range(9):  # quays and station rings: nine lane levels ~455 m apart
+        xx = x0 + (0.228 + i * 0.456) * s
         b.append(f'<rect class="k-ink" x="{xx-3:.1f}" y="{qy-7:.1f}" width="6" height="7"/>')
     b.append(f'<rect class="k-ink" x="{x0-jt-mt-18}" y="{ax-9}" width="18" height="9"/>')
     b.append(f'<rect class="k-ink" x="{xr+jt}" y="{ax-9}" width="18" height="9"/>')
 
     # top labels
     b.append(leader(x0 - jt - mt + 3, top - 12, x0 - 60, 112, [("Moat", "k-th"), "0.5 m of water over the", "sides and front cap"], anchor="end"))
-    b.append(leader(x0 + (0.195 + 3 * 0.42) * s, qy - 8, x0 + 1.0 * s, 112, [("Quays and station rings", "k-th"), "nine glide lanes leave from the rim"]))
+    b.append(leader(x0 + (0.228 + 3 * 0.456) * s, qy - 8, x0 + 1.0 * s, 112, [("Quays and station rings", "k-th"), "nine glide lanes leave from the rim"]))
     b.append(leader(xr + jt / 2, top - 8, xr + 40, 112, [("Hydrogen jacket", "k-th"), "50 m at 20 K, drawn thick"]))
     # inside labels
     b.append(lines(x0 + 1.25 * s, y(1.05), [("The Hollow", "k-th"), "park and civic heart, 3 km across;", "0.5 g floor, weightless at the axis"], dy=16))
@@ -307,12 +307,12 @@ def drum_section():
     b.append(lines(28, y(2.0), [("Front", "k-th"), "faces the Lantern", "and its X-rays"], dy=16))
     b.append(f'<path class="k-sink" stroke-width="1.5" d="M30,{y(1.55):.1f} L{x0-40},{y(1.55):.1f}" marker-end="url(#ds-arr)"/>')
     b.append(f'<path class="k-sacc" stroke-width="2.5" d="M30,{ax-4} L{x0-jt-mt-24},{ax-4}" marker-end="url(#ds-arr)"/>')
-    b.append(lines(28, ax + 24, [("Power in", "k-th"), "at the front axle,", "~160 GW of the cell's", "~340 GW"], dy=16))
+    b.append(lines(28, ax + 24, [("Power in", "k-th"), "at the front axle,", "~160 GW of the cell's", "~400 GW"], dy=16))
     b.append(f'<path class="k-swater" stroke-width="2.5" d="M{xr+jt+22},{ax-4} L{W-40},{ax-4}" marker-end="url(#ds-arr)"/>')
     b.append(lines(xr + 40, ax + 24, [("Heat out", "k-th"), "at the back axle, as", "ammonia to the raft's", "radiator panels"], dy=16))
     # district key on the right
     KX = xr + 46
-    ky = [top - 4, top + 52, y(2.17) - 12, y(1.65) - 12]
+    ky = [top - 6, top + 46, y(2.17) - 2, y(1.65) - 8]
     for (lo, hi, cls, name, sub, what), yy in zip(bands, ky):
         mid = y((lo + hi) / 2)
         b.append(f'<path class="k-lead" d="M{xr+jt+2},{mid:.1f} L{KX-8},{yy+10:.1f}"/>')
@@ -335,13 +335,13 @@ def raft_cell():
     W, H = 1000, 430
     s = 15.0  # px per km
     top = 186
-    depth = 3.75 * s
+    depth = 4.1 * s
     bot = top + depth
     left, right = 40, W - 40
     centres = [180, 180 + 24.5 * s, 180 + 49 * s]
     b = []
     b.append(text(28, 42, "A raft in section", "k-ttl"))
-    b.append(text(28, 64, "A slice through one row of nation drums. To scale: drums 24.5 km apart, 6 km across, 3.75 km tall.", "k-tm"))
+    b.append(text(28, 64, "A slice through one row of nation drums. To scale: drums 24.5 km apart, 6 km across, 4.1 km tall.", "k-tm"))
     # Lantern side
     b.append(text(left, 96, "From the Lantern, 85–130° across the sky: microwaves (dotted) and a leak of hard X-rays (violet)", "k-tm"))
     for i in range(12):
@@ -356,7 +356,7 @@ def raft_cell():
         xx = left + i * 40
         b.append(f'<path class="k-line" d="M{xx},{top} L{xx+20},{bot} L{xx+40},{top}" stroke-width="0.8"/>')
     for i in range(9):
-        yy = top + (0.195 + i * 0.42) * s
+        yy = top + (0.228 + i * 0.456) * s
         b.append(f'<line class="k-line" x1="{left}" y1="{yy:.1f}" x2="{right}" y2="{yy:.1f}" stroke-width="0.8" stroke-dasharray="6 4"/>')
     for i in range(int((right - left) / 10)):
         xx = left + i * 10
@@ -382,10 +382,10 @@ def raft_cell():
     b.append(leader(c0 + 135, top + 20, 310, ly, [("Data halls", "k-th"), "in water-walled vaults: the", "X-rays kill bare chips in hours"]))
     b.append(leader(c0 + 255, top + 38, 540, ly, [("The Yards", "k-th"), "industry and recycling,", "~58 GW a cell"]))
     b.append(leader(c2 - 70, bot + 6, 750, ly, [("Back: radiators", "k-th"), "~3 m² a person; this, not the", "rectennas, sets the raft's size"]))
-    b.append(leader(c1 - 70, top + (0.195 + 0.42 * 6) * s, 760, 128, [("Glide lanes", "k-th"), "nine levels, dashed"]))
-    b.append(text(left, H - 24, "Between the layers lies the mid-raft, 3.75 km deep: truss, power lines, glide lanes, tubes, data halls and Yards, all in the X-ray flood.", "k-tm"))
+    b.append(leader(c1 - 70, top + (0.228 + 0.456 * 6) * s, 760, 128, [("Glide lanes", "k-th"), "nine levels, dashed"]))
+    b.append(text(left, H - 24, "Between the layers lies the mid-raft, 4.1 km deep: truss, power lines, glide lanes, tubes, data halls and Yards, all in the X-ray flood.", "k-tm"))
     svg("raft-cell", W, H, "A raft in section",
-        "Side section of a raft: rectennas in front facing the Lantern, radiators behind, and the 3.75 km mid-raft "
+        "Side section of a raft: rectennas in front facing the Lantern, radiators behind, and the 4.1 km mid-raft "
         "between them, where nation drums stand 24.5 km apart among glide lanes, data halls and Yards.", b)
 
 
@@ -474,10 +474,70 @@ def glide():
         "columns; a car let go at one drum's rim coasts 24.5 km to the next in 140 seconds.", b)
 
 
+# ---------------------------------------------------------------------------
+def market_table():
+    """Power for the seven dinners in market-table.md. At fixed intake, extra
+    Garden produce displaces staples in proportion to its nutrient content."""
+    W, H = 440, 434
+    left, right = 73, W - 73
+    # models/food_table.py: power() at 100 and 200 g a day.
+    menus = [
+        ("5% Garden with extras", 310.137, 327.646, "k-sacc", "k-acc", "9 5"),
+        ("3% Garden", 288.469, 319.155, "k-xray", "k-fxray", "1 6"),
+        ("5% Garden", 275.291, 292.800, "k-swater", "k-water", "none"),
+    ]
+
+    def y(watts):
+        return 86 + (330 - watts) * 3.5
+
+    # The site normally gives wide cross-sections a horizontal scroll on phones.
+    # This compact plot can fit in the column, including its endpoint labels.
+    b = ['<style>figure.diagram svg[aria-labelledby~="market-table-title"]'
+         '{min-width:0;max-width:40rem}</style>']
+    b.append(text(18, 32, "A week at the market table", "k-ttl"))
+    b.append(text(18, 53, "Average power per person for food, kitchens, air and water."))
+    b.append(text(left, 78, "330 W budget", "k-th"))
+    b.append(f'<path class="k-sink" stroke-width="1.5" d="M{left},{y(330)} H{right}"/>')
+    for watts in (300, 270):
+        b.append(f'<path class="k-line" d="M{left},{y(watts)} H{right}"/>')
+        b.append(text(left - 11, y(watts) + 4, f"{watts} W", "k-tm", "end"))
+    for name, low, high, stroke, fill, dash in menus:
+        b.append(f'<path class="{stroke}" stroke-width="3" stroke-linecap="round" '
+                 f'stroke-dasharray="{dash}" d="M{left},{y(low):.1f} L{right},{y(high):.1f}"/>')
+        for x, watts, dx, anchor in [(left, low, -11, "end"), (right, high, 11, "start")]:
+            b.append(f'<circle class="{fill}" cx="{x}" cy="{y(watts):.1f}" r="4"/>')
+            b.append(text(x + dx, y(watts) + 5, f"{watts:.0f} W", "k-th", anchor))
+        # Direct labels keep the three comparisons legible in monochrome.
+        angle = math.degrees(math.atan2(y(high) - y(low), right - left))
+        centre = y((low + high) / 2)
+        b.append(f'<g transform="translate({W/2},{centre:.1f}) rotate({angle:.1f})">')
+        if abs(centre + 14 - y(300)) < 15:
+            b.append('<rect class="k-bg" x="-50" y="5" width="100" height="21"/>')
+        b.append(text(0, 19, name, "k-th", "middle"))
+        b.append('</g>')
+    for x, grams in [(left, 100), (W / 2, 150), (right, 200)]:
+        b.append(f'<path class="k-lead" d="M{x},{y(270)} v5"/>')
+        b.append(text(x, 319, f"{grams} g", "k-th", "middle"))
+    b.append(text(W / 2, 340, "Fresh Garden produce per person per day", "k-t", "middle"))
+    b.append(f'<path class="k-line" d="M18,356 H{W-18}"/>')
+    b.append(lines(18, 378, [
+        ("What 35 extra watts buy each week", "k-th"),
+        "Double portions of four Vat specialties, half an orchard",
+        "apple and a 200 g cultivated steak at 2,220 kcal a day.",
+    ], dy=19))
+    svg("market-table", W, H, "A week at the market table",
+        "Average watts per person as daily Garden produce rises from 100 to 200 grams. "
+        + " ".join(f"{label} rises from {low:.0f} to {high:.0f} watts." for label, low, high, *_ in menus)
+        + " The percentages are electricity-to-food efficiencies. The extras double four Vat specialties "
+        "and include half an orchard apple and one 200 g cultivated steak each week. "
+        "All three menus stay within 330 watts.", b)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     lantern_shade()
     drum_section()
     raft_cell()
     glide()
+    market_table()
     print("wrote", sorted(p.name for p in OUT.glob("*.svg")))

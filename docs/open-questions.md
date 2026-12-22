@@ -14,10 +14,10 @@
 
 | | Questions |
 |---|---|
-| Open | 98 |
-| Deliberately open (story space) | 22 |
-| Answered elsewhere, with a pointer left in the doc | 35 |
-| Docs with questions still open | 24 |
+| Open | 119 |
+| Deliberately open (story space) | 28 |
+| Answered elsewhere, with a pointer left in the doc | 36 |
+| Docs with questions still open | 27 |
 
 ## The questions by theme
 Each links to its doc's own list, which is the source. Answered questions are left out here; their pointers stay in the docs.
@@ -46,12 +46,18 @@ Each links to its doc's own list, which is the source. Answered questions are le
 
 ### Habitats and materials
 - [habitat-design.md](habitat-design.md#open-questions): How lean interiors are: contents per m² dominates the budget.
-- [habitat-design.md](habitat-design.md#open-questions): How the inside third of the water (~0.14 t a person) is split between the Hollow's lake (raft-habitat.md), trim tanks and the reserve that can thicken the moat.
+- [habitat-design.md](habitat-design.md#open-questions): How the inside ~30% of the water (~0.12 t a person) is split between the Hollow's lake (raft-habitat.md), trim tanks and the reserve that can thicken the moat.
+- [habitat-design.md](habitat-design.md#open-questions): How much spin margin a nation drum needs: at 4.1 km its ratio is ~1.17 with the thicker front cap, against ~1.24 at 3.75 km.
 - [raft-habitat.md](raft-habitat.md#open-questions): The back-cap rotary joint: ~160 GW of heat in two loops, ~240 m³/s of ammonia, turning at 0.55 rpm.
 - [raft-habitat.md](raft-habitat.md#open-questions): How the hull's heat really splits between the room loop and the hot loop. Planning takes 0.45 / 0.35 kW; if the rooms take 0.55 kW, the hull needs ~2.1 m² rather than ~1.95.
 - [raft-habitat.md](raft-habitat.md#open-questions): How much gravity children need.
+- [raft-habitat.md](raft-habitat.md#open-questions): Where the play sets go in a drum that raises its children low for their bones (ashgrove.md) when its light decks make the better playground. *(deliberately open)*
 - [raft-habitat.md](raft-habitat.md#open-questions): How big the Hollow's lake is: its share of the drum's inside water (habitat-design.md § The moat).
+- [raft-habitat.md](raft-habitat.md#open-questions): How drums lay out their open height: a court in every block, a few great halls, tall streets or none, and who decides. *(deliberately open)*
 - [raft-habitat.md](raft-habitat.md#open-questions): How much of daily life stays inside a drum of 200 M. Cabs are sized for random destinations, the worst case.
+- [raft-habitat.md](raft-habitat.md#open-questions): How many Spindle lift channels each end wall gets: ~35 fly ~13 M on Long Flight night, ~140 would fly ~50 M (drum-transport.md).
+- [raft-habitat.md](raft-habitat.md#open-questions): How a drum splits its flyers by direction along the axis: by side, by distance from the axis, or by the hour. *(deliberately open)*
+- [raft-habitat.md](raft-habitat.md#open-questions): How much a full Spindle slows its own air, and what ~6–7 m/s of shear at the net does to the net and the flyers beside it. Flying's figure is a rough estimate; it needs a flow model.
 - [element-cycles.md](element-cycles.md#open-questions): **Ammonia or propylene** in the exposed panels: ammonia must lose under ~5 × 10⁻⁸ a year, since its nitrogen comes only from the living stars; propylene's losses cost only energy, but it needs ~4× the liquid flow. Both need radiolysis traps; radiolysis itself doesn't decide it (re-fixing ammonia's lost nitrogen costs ~0.03 W a person at most).
 - [element-cycles.md](element-cycles.md#open-questions): **Whether leaked gas comes back** (swept up by rafts) or boils out of the Shade (Compton-heated).
 - [element-cycles.md](element-cycles.md#open-questions): **The Shade's debris,** which sets puncture rates for the moat, panels, shields and cabins.
@@ -65,13 +71,14 @@ Each links to its doc's own list, which is the source. Answered questions are le
 ### Getting around
 - [drum-transport.md](drum-transport.md#open-questions): How much tilt riders accept, and how much compensation (~75% here) is best for people raised in a spinning drum.
 - [drum-transport.md](drum-transport.md#open-questions): Real trip lengths, which set how many loops and cross-lines each line deck needs, and the energy bill. Built for random destinations, the line decks would mostly run under half full, and with destinations within ~2 km cabs would need ~5 W per person on a design day, not ~7.4.
-- [drum-transport.md](drum-transport.md#open-questions): How much of a 200 M drum's life stays inside it. The Glide carries ~45% of residents out and back each day; more lane levels (closer than ~420 m) would send more out, and spare the cabs.
+- [drum-transport.md](drum-transport.md#open-questions): How much of a 200 M drum's life stays inside it. The Glide carries ~45% of residents out and back each day; more lane levels (closer than ~455 m) would send more out, and spare the cabs.
 - [drum-transport.md](drum-transport.md#open-questions): How peaky days are. Everything here is sized for peaks 1.5× the average hour; an Earth-style rush would need more of the Glide, not more of the Lattice.
 - [drum-transport.md](drum-transport.md#open-questions): How glide trains pass the jacket and moat: ~60 locks per ring if each takes a minute per train. Berths and hatches are settled (element-cycles.md § The outside ledger); the locks through 50 m of hydrogen and the moat aren't drawn.
 - [drum-transport.md](drum-transport.md#open-questions): Platoon safety: between platoons this doc keeps room to stop short of where the platoon ahead is. Following closer, on the assumption that a platoon can't stop faster than its own brakes, would roughly double what a tube carries.
 - [drum-transport.md](drum-transport.md#open-questions): Whether arriving riders share cabs by neighbourhood, which would cut the cab traffic at the station rings by about a quarter.
 - [drum-transport.md](drum-transport.md#open-questions): How much air leaks into the Lattice's helium at its berths, and what freezing it out costs (sorrel.md has the plant).
 - [drum-transport.md](drum-transport.md#open-questions): World drums: radial cabs at ~45 m/s need pressure-controlled cabins, since pressure differs 16% across their decks.
+- [drum-transport.md](drum-transport.md#open-questions): How many Spindle lifts each end wall carries, and how its berths load a full platoon of flyers: ~35 channels a wall fly ~13 M on Long Flight night, ~140 would fly ~50 M (raft-habitat.md § Flying).
 - [raft-transport.md](raft-transport.md#open-questions): Whether glide catches can be made gentle enough for everyone: a 1 g onset over a second or two, now for ~13,000 t trains.
 - [raft-transport.md](raft-transport.md#open-questions): Cycler speeds: cheap slow lines against a deep reserve for the Dark.
 - [raft-transport.md](raft-transport.md#open-questions): How districts of different drum sizes connect, since they can't glide to each other (raft-habitat.md § Life inside: a raft picks one size to glide).
@@ -93,6 +100,14 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [economy.md](economy.md#open-questions): What else the Shade sells the frontier besides beam, and the price of a kilogram of metal in kWh at the catch (The frontier).
 - [economy.md](economy.md#open-questions): In free drums, what a household owes that can't pay the posted price for a child born outside its allowance: hours, Hollow time, or nothing (Children).
 - [economy.md](economy.md#open-questions): Who audits a house's box over the ninety years between a member's first payment and last draw, in a drum that forbids interest (Houses).
+- [work.md](work.md#open-questions): How much of a wallet people spend on each other once compute can keep them company. The planning quarter is a taste, not a derivation; at a twentieth, work shrinks to posts and the placeless.
+- [work.md](work.md#open-questions): Whether Chervil's dear hour can hold for anything but its posts and halls (One market, a metro wide).
+- [work.md](work.md#open-questions): Who may buy a shopfront: residents only, as a borough's burgesses were, or anyone in the metro.
+- [work.md](work.md#open-questions): Whether a keeper may live over the shop or leave it by will, in a free drum, where that is nearly a home to pass on (Shopfronts).
+- [work.md](work.md#open-questions): How much a fitted drum's placeless really work, with a wallet for life and no door to earn. Planning takes full time.
+- [work.md](work.md#open-questions): How drums fill their posts (by lot, election, examination or purchase), and how they keep offices from settling on a few families.
+- [work.md](work.md#open-questions): Whether Sorrel's hand rule asks drill days of every adult or only of its crews.
+- [work.md](work.md#open-questions): What the raft's own service looks like: its crews, who books its beam and who it answers to (governance.md § The raft and the orbit family). *(deliberately open)*
 - [governance.md](governance.md#open-questions): Glow-sail yields with real skin temperatures. If the interior spreads heat toward the belt, the belt runs warmer and is harder to starve.
 - [governance.md](governance.md#open-questions): How fast a sail field deploys, and whether that fits inside a raft's ~55-day reserve.
 - [governance.md](governance.md#open-questions): Whether orbit families become polities, and how families treat each other. *(deliberately open)*
@@ -133,6 +148,10 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [open-drums.md](open-drums.md#open-questions): How a Margin is shared out after a raft-wide Dark: to the drum's own households, to refugees, or to neighbours. *(deliberately open)*
 - [open-drums.md](open-drums.md#open-questions): What the Lantern's beam-by-share rule makes of a drum's unused shares over very long times.
 - [open-drums.md](open-drums.md#open-questions): How a block gives its leave (by turn, by need, by lot or by a vote), and whether a block ever comes to count its own (families.md § How leave is given).
+- [open-drums.md](open-drums.md#open-questions): Who flies the Long Flight. The Spindle's lifts take about one resident in fifteen through the night, up to one in four if a drum builds for it (raft-habitat.md § Flying), so a block's place on it comes round by turn, goes to a share of each block every year, or is the court's to give. *(deliberately open)*
+- [unrestricted-drums.md](unrestricted-drums.md#open-questions): Which neighbours keep taking Cowslip's certificates if it ever misses a payment, and who keeps the apprentices?
+- [unrestricted-drums.md](unrestricted-drums.md#open-questions): How often a drum abolishes the allowance and how many restore it before they need a Count.
+- [unrestricted-drums.md](unrestricted-drums.md#open-questions): Whether Osier could have done it with its rings shut. *(deliberately open)*
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Glide catches and the frail.** Hedda doesn't glide. Is there a gentler catch lane, or do the old and the ill simply stay home? (raft-transport.md)
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Spirits across the quay.** Sorrel's cheap gin, carried over in visitors' bags, may be part of what keeps Lovage's methanol deaths as low as they are. *(deliberately open)*
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Hollow time by age** gives Sorrel's elders several times an equal share: economy.md's "allotted by age or service" column at work. How much do Low-deck families mind? *(deliberately open)*
@@ -142,8 +161,16 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [third-chair.md](third-chair.md#questions-it-raises): **The other sixteen.** Nell is elected to a house, marries late and is never drawn. What the same life looks like for a third chair whose parents cut, in a block that knows it. *(deliberately open)*
 - [third-chair.md](third-chair.md#questions-it-raises): **The quarter by Ring 7.** What Mugwort does when its line outside is a tenth of its births. *(deliberately open)*
 - [sorrel.md](sorrel.md#open-questions): **A gentler catch** for the frail (ashgrove.md): still open.
-- [sorrel.md](sorrel.md#open-questions): **Night flying** has wardens with red lamps at the Spindle's 75 m edge, since a flyer who drifts off the axis falls for minutes and lands at ~85 m/s. Should the netting run the whole length?
 - [sorrel.md](sorrel.md#open-questions): **How the Hours began:** a founders' custom, but nobody in the atlas says why animals. *(deliberately open)*
+- [merrow-rows.md](merrow-rows.md#open-questions): **Ochre and Spelt are still one thing each.** The flight shows Ochre as crews and grinders and Spelt as bakers. Each needs a place its famous trade leaves out, and a number for what share of the drum works in that trade. The same goes for the four rows Marit passed without a card.
+- [merrow-rows.md](merrow-rows.md#open-questions): **How much of Sloe is outside the hush?** The Din is one street. Nothing says whether there are others, or how many of Sloe's 200 M talk at home.
+- [merrow-rows.md](merrow-rows.md#open-questions): **How deep is Squall's lake?** wander-year.md's five seconds between crests is the deep-water figure for a 20 m wave, which needs ~10 m of water. Over Swell Street's glass the lake is 2.5 m deep, where the same wave runs at ~3.2 m/s, about six seconds apart, and a 1.6 m swell is close to breaking. Either the lake deepens away from the street, at ~14 Mt of water against the ~8 Mt of raft-habitat.md's example lake, or the swell is slower and lower than the cards say.
+- [merrow-rows.md](merrow-rows.md#open-questions): **Who votes on the swell?** The count board passes 112 M votes by mid-afternoon, which is most of Squall's adults. Whether children vote, and from what age, is open.
+- [merrow-rows.md](merrow-rows.md#open-questions): **Crosswise before they can read.** By day the flying halls give each child of a Kittiwake year an hour or two in all (Method). This doc proposes that most lessons are on cords in swing schools. The other answer is that Kittiwake gives the Spindle's core to classes on some nights.
+- [merrow-rows.md](merrow-rows.md#open-questions): **Who holds Ochre's High decks?** If back-crew service comes first for flats that house ~30 M, either Ochre has a great many crews or most of its High decks go some other way.
+- [merrow-rows.md](merrow-rows.md#open-questions): **Carillon's Windows.** Seven galleries need nine rounds a day to show every eight-year-old the sky. Whether Carillon does that, keeps more galleries out of the flight's sight, or does not send every child is open.
+- [merrow-rows.md](merrow-rows.md#open-questions): **Night rates.** The wash house's 0.24 kWh by day and 0.16 from one till five is the first hourly price in the docs. economy.md gives only the direction. Whether a drum posts steps like these or a price that moves all day is open.
+- [merrow-rows.md](merrow-rows.md#open-questions): **Rings on the longer drum.** sorrel.md still gives a Ring as 417 m, a ninth of 3.75 km. On the 4.1 km drum it is ~456 m.
 - [eating-out.md](eating-out.md#open-questions): Restaurants on rafts with dearer or cheaper hours: how far does a cook's wage change a drum's food culture? *(deliberately open)*
 - [eating-out.md](eating-out.md#open-questions): Whether other rows of Merrow have guides of their own, and how the Row's guide is judged. *(deliberately open)*
 
@@ -184,7 +211,8 @@ Each is a proposal, not canon, with its numbers shown and its formulas in Method
 
 ### P6. Net the whole Spindle at night (sorrel.md)
 - **The fall is slower than sorrel.md says, and still lethal.** Its ~85 m/s is the vacuum figure. In the Hollow's heliox (~0.4 kg/m³) drag holds a drifting flyer to ~30–40 m/s at the floor, after about three minutes.
-- **There's time to catch them.** Felt weight passes 0.1 g about 300 m out, ~75 s after the drift begins. A light net ~150 m from the axis (0.05 g, still climbable) covers the full 3.75 km in ~3.5 km², ~100–200 t at 30–50 g/m², rolled out for the lamp-night and stowed by day.
+- **There's time to catch them.** Felt weight passes 0.1 g about 300 m out, ~75 s after the drift begins. A light net ~150 m from the axis (0.05 g, still climbable) covers the full 4.1 km in ~3.9 km², ~120–190 t at 30–50 g/m², rolled out for the lamp-night and stowed by day.
+- **Adopted 26 Nov 2026** (Jeff), in raft-habitat.md § Flying: the net hangs at 150 m whenever the middle is open, and the band beyond 75 m is flown anti, which holds ~2.9 M at once against ~720,000 inside 75 m.
 
 ### P7. Sails deploy in days (governance.md)
 - **The film is big but easy to lay.** Outside the belt a person needs 3–22 m² of sail and 4–20 m² of radiator, ~1,400–8,000 km² of film for a drum of 200 M against its 600 km² cell. A hundred booms each laying a 10 m strip at 5 m/s (~18 km² an hour) lay it in ~3–19 days.

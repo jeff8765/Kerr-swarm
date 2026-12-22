@@ -1,0 +1,446 @@
+// Dulse's word lists for the generated city (shapes as in src/content/city.js). From content/drums/dulse.md, sections 3,
+// 4, 5 and 10; where a list had to be longer than the design gives, the rest is written in its idiom: seaweeds and the
+// shore the founders brought as words, rope and strand, kitchens and windows. None of Chervil's lists is reused.
+//
+// Rules kept:
+//   - BLOCK_FIRST (101) and BLOCK_WHOLE (61) are primes, so the generator can step through them by address.
+//   - Every BLOCK_LAST begins with b, c, f, g, h or k, and no BLOCK_FIRST ends in one of those letters
+//     (Laverbank, Slokehythe, Twistknot, Bowlcombe, Misogill, Furbelowhope).
+//   - The given and family names leave out the named people of the three nights (Abelone, Mags Oduya, Pascale Nwankwo,
+//     Wim and Tove Castellanos, Lio Haraldsen) and every name in Chervil's lists.
+
+// Block names, first halves: the design's 40, then sixty-one more.
+export const BLOCK_FIRST = [
+  'Laver', 'Kombu', 'Tangle', 'Sloke', 'Frond', 'Stipe', 'Oarweed', 'Carrageen', 'Furbelow', 'Ribbon', 'Agar', 'Saltpan', 'Kelp', 'Strand',
+  'Hawser', 'Coir', 'Marram', 'Shingle', 'Pebble', 'Samphire', 'Barley', 'Miso', 'Steam', 'Simmer', 'Glaze', 'Celadon', 'Bowl', 'Dipper',
+  'Skimmer', 'Rail', 'Twist', 'Plait', 'Loop', 'Ravel', 'Tether', 'Bollard', 'Capstan', 'Jute', 'Sisal', 'Nori',
+  'Gutweed', 'Wireweed', 'Sealace', 'Channel', 'Spiral', 'Lamina', 'Blade', 'Sugar', 'Wakame', 'Arame', 'Hijiki', 'Mozuku', 'Funori',
+  'Tosaka', 'Mekabu', 'Lettuce', 'Sandbar', 'Spindrift', 'Foreshore', 'Strandline', 'Driftwood', 'Rockpool', 'Groyne', 'Jetty', 'Slipway',
+  'Neap', 'Tideway', 'Fathom', 'Shoal', 'Skerry', 'Dune', 'Machair', 'Cordage', 'Lanyard', 'Halyard', 'Grommet', 'Hemp', 'Manila', 'Yarn',
+  'Strop', 'Becket', 'Cringle', 'Sennit', 'Painter', 'Tiller', 'Steamer', 'Mullion', 'Transom', 'Lintel', 'Casement', 'Pane', 'Shutter',
+  'Dresser', 'Teacup', 'Saucepan', 'Stockpot', 'Hotpot', 'Griddle', 'Strainer', 'Tumbler', 'Carafe',
+];
+// Second halves: the design's 20.
+export const BLOCK_LAST = [
+  'bank', 'bield', 'bight', 'brae', 'burn', 'cairn', 'cleugh', 'coil', 'combe', 'cote', 'fall', 'ford', 'gate', 'gill', 'hank', 'holm',
+  'hook', 'hope', 'hythe', 'knot',
+];
+// Whole names: the design's 31, then thirty more.
+export const BLOCK_WHOLE = [
+  'Holdfast', 'Sugarwrack', 'the Long Pull', 'Breakfast at Six', 'Third Rail', 'Steep Pot', 'Forty Rounds', 'Salt Shelf', 'Windowfall',
+  'One Each', 'Second Bowl', 'Gold Apron', 'the Kettles', 'Toast Standing', 'Sixty Windows', 'Found Bed', 'Look Anti', "Cutter's Rest",
+  'Plumb Cord', 'the Coil', 'Loose End', 'Both Ends', 'Wide Sill', 'Damp Cloth', 'Rested Dough', 'Furbelow End', 'Dry Year', 'Lamp at Five',
+  'Ninety Pegs', 'Odd Bowls', 'the Pass',
+  'the Kettle Wall', 'Sixty Degrees', 'Lid On', 'Gold in the Crack', 'Spoonful Back', "the Cook's Card", 'Nine Stamps', 'Wave Once',
+  'Two Kays', 'Steam Lean', 'Look Spin', 'the Swing Hour', 'Toast Side', 'Five Turns', 'Wet Slate', 'Green Glass', 'the Cut', 'Crooked Bins',
+  'Rice Ball', 'Broth First', 'Cup Rack', 'Second Pull', 'the Pegs', 'Floured Step', 'Mended Bowl', 'Peg Ash', 'Hot Tap', 'Tray Up',
+  'Noodle Board', 'Pass Bell',
+];
+// Avenues run spinward, streets along the axis. An avenue is STREET_FIRST + AVENUE_LAST (Peg Loop), a street STREET_FIRST
+// + STREET_LAST (Drip Haul). Noodle Street, in Swing, keeps its canon name and is the one "Street" in Dulse.
+export const AVENUE_LAST = ['Loop', 'Bend', 'Wind', 'Wheel', 'Coil', 'Hoop', 'Girdle', 'Band', 'Lap', 'Round'];
+export const STREET_LAST = ['Ropewalk', 'Line', 'Draw', 'Haul', 'Tow', 'Drove', 'Causey', 'Rake', 'Lode', 'Spit'];
+// First words for both: the design's 30, then seventy-one more.
+export const STREET_FIRST = [
+  'Holdfast', 'Frond', 'Stipe', 'Laver', 'Sloke', 'Tangle', 'Hawser', 'Coir', 'Marram', 'Agar', 'Oarweed', 'Samphire', 'Shingle', 'Cutter',
+  'Gantry', 'Oilskin', 'Peg', 'Hank', 'Rack', 'Drip', 'Steep', 'Skim', 'Ladder', 'Tray', 'Bowl', 'Kombu', 'Salt', 'Glass', 'Tank', 'Curtain',
+  'Wrack', 'Nori', 'Wakame', 'Arame', 'Carrageen', 'Furbelow', 'Ribbon', 'Kelp', 'Strand', 'Pebble', 'Sandbar', 'Spindrift', 'Jetty',
+  'Slipway', 'Neap', 'Shoal', 'Skerry', 'Dune', 'Groyne', 'Rockpool', 'Sealace', 'Gutweed', 'Lanyard', 'Halyard', 'Grommet', 'Hemp', 'Jute',
+  'Sisal', 'Yarn', 'Strop', 'Becket', 'Sennit', 'Bollard', 'Capstan', 'Tether', 'Plait', 'Twist', 'Ravel', 'Cord', 'Plumb', 'Bob', 'Scraper',
+  'Dough', 'Cleaver', 'Griddle', 'Stockpot', 'Saucepan', 'Teacup', 'Tumbler', 'Carafe', 'Strainer', 'Skimmer', 'Dipper', 'Rail', 'Sash',
+  'Pane', 'Sill', 'Lintel', 'Mullion', 'Transom', 'Casement', 'Shutter', 'Gallery', 'Window', 'Supper', 'Rice', 'Jook', 'Lettuce', 'Celadon',
+  'Simmer', 'Apron', 'Mooring', 'Buoy', 'Anchor', 'Keel', 'Ferry', 'Shore', 'Sand', 'Pass', 'Gauge', 'Pulley', 'Hook', 'Lift', 'Bay',
+  'Chit', 'Crate', 'Bundle',
+];
+// Family names: the design's 40 less the four the three nights' people carry, then more from everywhere, worn smooth.
+export const FAMILY = [
+  'Abernethy', 'Adeyemi', 'Aguilar', 'Albescu', 'Amadi', 'Arnesen', 'Auclair', 'Babatunde', 'Bachmann', 'Bhatt', 'Brekke', 'Bustos', 'Dalca',
+  'Diallo', 'Ekdahl', 'Ferreira', 'Gathoni', 'Iwu', 'Jurado', 'Kallio', 'Kinsella', 'Lemaire', 'Lindahl', 'Moyo', 'Paredes', 'Rautenbach',
+  'Rinaldi', 'Sakai', 'Soto', 'Tavita', 'Vesely', 'Xiong', 'Yeo', 'Zaman', 'Mwangi', 'Teixeira',
+  'Achterberg', 'Adebayo', 'Ahlgren', 'Akintola', 'Albrecht', 'Alexiou', 'Almeida', 'Ambrose', 'Anand', 'Aranda', 'Arvidsson', 'Atwood',
+  'Aune', 'Ayala', 'Bakker', 'Barbosa', 'Barrett', 'Becerra', 'Bekele', 'Belmonte', 'Berisha', 'Bjork', 'Bonnet', 'Borg', 'Botha',
+  'Boateng', 'Brennan', 'Brito', 'Campos', 'Carvalho', 'Cerny', 'Chakraborty', 'Chikwanha', 'Ciobanu', 'Coelho', 'Conti', 'Costa', 'Dagher',
+  'Danso', 'Dvorak', 'Ebner', 'Eriksen', 'Escobar', 'Evren', 'Fagerlund', 'Farouk', 'Fischer', 'Forde', 'Fuentes', 'Gakuru', 'Galvan',
+  'Gerber', 'Ghosh', 'Grady', 'Guerrero', 'Halloran', 'Hartmann', 'Hayashi', 'Hedlund', 'Hidalgo', 'Holm', 'Hughes', 'Ikeda', 'Imani',
+  'Isaksen', 'Jaramillo', 'Jensen', 'Juarez', 'Kariuki', 'Kato', 'Keller', 'Khumalo', 'Kovacs', 'Lagos', 'Lambert', 'Lindqvist', 'Lopes',
+  'Lucero', 'Mabaso', 'Madsen', 'Magnusson', 'Maras', 'Medina', 'Meier', 'Mendes', 'Molina', 'Mutua', 'Nagy', 'Nakamura', 'Navarro',
+  'Neumann', 'Nilsen', 'Njoroge', 'Nordin', 'Nunes', 'Obiora', 'Ogunleye', 'Okonkwo', 'Oliveira', 'Onyango', 'Osei', 'Pacheco', 'Papadakis',
+  'Pedersen', 'Peralta', 'Pinto', 'Quaye', 'Quintero', 'Rasmussen', 'Reyes', 'Rocha', 'Rydberg', 'Salazar', 'Sandoval', 'Schmid', 'Serrano',
+  'Simonsen', 'Solberg', 'Sorensen', 'Takeda', 'Tanaka', 'Teo', 'Torres', 'Uchenna', 'Urquhart', 'Valente', 'Vidal', 'Vogel', 'Weber',
+  'Wiklund', 'Yamamoto', 'Zhou', 'Zuniga',
+];
+// Given names: the design's 40 less the five the three nights' people carry, then more.
+export const GIVEN = [
+  'Agathe', 'Alun', 'Bjarne', 'Brigid', 'Cosmin', 'Delphine', 'Dorian', 'Edda', 'Emre', 'Fiadh', 'Ginevra', 'Hakan', 'Hester', 'Ifan', 'Jorunn',
+  'Kalinda', 'Kwabena', 'Lorna', 'Magnus', 'Nell', 'Njeri', 'Ottar', 'Quentin', 'Rosalind', 'Rune', 'Saskia', 'Seraphine', 'Tobiah', 'Una',
+  'Vilja', 'Xavi', 'Yolanda', 'Zelig', 'Bertil', 'Ngozi',
+  'Ada', 'Adebola', 'Aino', 'Alba', 'Ambrose', 'Anders', 'Annika', 'Ansel', 'Ayo', 'Beata', 'Benedikt', 'Birgit', 'Blessing', 'Bodil', 'Carys',
+  'Cillian', 'Clio', 'Corin', 'Dafydd', 'Danae', 'Dita', 'Ebba', 'Elio', 'Enzo', 'Esther', 'Ezra', 'Fabian', 'Femi', 'Flora', 'Gideon',
+  'Gwilym', 'Halla', 'Hedda', 'Hugo', 'Ines', 'Ingrid', 'Ira', 'Ishaan', 'Iver', 'Jasper', 'Jonna', 'Jude', 'Kaito', 'Kamau', 'Kerstin',
+  'Kofi', 'Lavinia', 'Lennart', 'Linnea', 'Lumi', 'Mabel', 'Malcolm', 'Maren', 'Mercy', 'Milo', 'Mirela', 'Nanna', 'Nerys', 'Noor', 'Obinna',
+  'Odette', 'Olwen', 'Osric', 'Petronella', 'Priya', 'Rafe', 'Ragna', 'Rhian', 'Roza', 'Sabine', 'Salme', 'Silas', 'Simone', 'Stellan', 'Sunita',
+  'Talia', 'Tamar', 'Teodor', 'Thea', 'Tilde', 'Tomasz', 'Ulrich', 'Vera', 'Vidar', 'Wilhelmina', 'Xenia', 'Yannick', 'Ysolde', 'Zola',
+  'Agnete', 'Bryn', 'Ciaran', 'Dagny', 'Eilidh', 'Fridtjof', 'Gaia', 'Hamish', 'Idris', 'Juno', 'Kestrel', 'Lowri', 'Morwenna', 'Nico',
+  'Aurora', 'Benedetta', 'Caius', 'Dunya', 'Eskil', 'Frida', 'Gorka', 'Halima', 'Ilan', 'Jessamy', 'Kerensa', 'Leocadia',
+];
+
+// Trades for the small shops (section 3's lots, section 5's two new shops). id and kind are fixed: shared lot modules
+// register shop.baker, .greens, .herbs, .larder, .laundry, .noodles, .tea and the craft shops by id; shop.toast and
+// shop.kelp are Dulse's own (see KEYS.md) and fall back to the plain shop until built.
+export const TRADES = [
+  { id: 'toast', kind: 'food', names: ['No Chairs', 'Standing Room', 'One Side Brown', 'The Elbow Shelf', 'Crock of the Week', 'Before the Hall', 'Slice and Go', 'Ten Past Eight'], sub: 'toast 0.1 · with vat cheese 0.2 · no chairs, by rule' },
+  { id: 'kelp', kind: 'food', names: ['Green Water', 'Frond and Sheet', 'Cut Not Pulled', 'The Window Tank', 'Broth Bricks', 'Wet Slate', "Arm's Length", 'From the Keel'], sub: 'dried sheets 0.1 · broth bricks 0.3 · kelp noodles, a hank 0.4' },
+  { id: 'baker', kind: 'food', names: ['The Lidded Loaf', 'Proved Overnight', 'Bread for the Pass', 'Black Sesame Buns', 'Sixty to a Basket', 'Steamed and Baked', 'The Morning Tray', 'Pass the Bread'], sub: 'buns steamed sixty at a time · loaves lidded' },
+  { id: 'greens', kind: 'food', names: ['What the Racks Sent', 'Rack Leeks', 'Greens Are Dear', 'From the Beds', 'The Lit Counter', 'Leaf and Root', 'Weighed Out', 'Spring Onion'], sub: 'rack greens · herbs from the wall beds, dear' },
+  { id: 'noodles', kind: 'food', names: ['Eight Folds', 'Nine Folds', 'Folded, Not Hung', 'Two Hundred and Fifty-Six', 'The Practice Bench', 'Strand and Broth', 'Pulled at Home', 'Five Hundred and Twelve'], sub: 'folded noodles · 256 or 512 to a bowl · the one-noodle bowl is upstairs' },
+  { id: 'second', kind: 'craft', names: ["Somebody Else's Bowl", 'Gone Round Twice', 'With Its Story', 'Bought Back', 'The Swap Shelf', 'Older Than You', 'Mended and Sold', 'Still Good'], sub: 'second-hand · bowls with gold in the crack' },
+  { id: 'mender', kind: 'craft', names: ['Gold in the Crack', 'The Shown Mend', 'Patch and Thread', 'Mended in Gold', 'Darned Here', 'Elbows Again', 'Second Seam', 'The Showing Stitch'], sub: 'mends that show · bowls in broth-gold glaze 0.1' },
+  { id: 'tea', kind: 'food', names: ['The Kettle Tap', 'Lid on the Cup', 'Four Times as Fast', 'Strong at Five', 'Cup and Lid', 'Tea Standing', 'The Steeped Pot', 'Barley Tea'], sub: 'tea 0.1 · barley tea · lids on, it goes cold' },
+  { id: 'laundry', kind: 'service', names: ['Night Price', 'After Ten', 'Aprons Back by Six', 'Flour Comes Out', 'Folded Overnight', 'Tea Towels', 'Wrung and Hung', 'The Washing Corner'], sub: 'the night price after ten · 0.2 a load · aprons a speciality' },
+  { id: 'toys', kind: 'craft', names: ['Toy Library', 'Lent Twice', 'Back on Sunday', 'The Toy Shelf', 'Mended Between', 'One Each', 'Counting Fronds', 'Spinning Tops'], sub: 'toys lent · mended between borrowers' },
+  { id: 'herbs', kind: 'food', names: ['From the Wall Beds', 'Coriander and Chive', 'Perilla', 'Mint Takes Over', 'Under the Lamps', 'Garlic Chives', 'A Bunch for the Pot', 'Ginger Root'], sub: 'herbs from the beds under the walls · cut from five' },
+  { id: 'tailor', kind: 'craft', names: ['Aprons Sewn', 'A Pocket for a Scraper', 'Name at the Hem', 'Rolled Sleeves', 'Borrowed Jackets', 'Straps Remade', 'Blue for Visitors', 'Oilskin Waxed'], sub: 'aprons sewn · wrist straps remade 0.4 · names stitched at the hem' },
+  { id: 'crocks', kind: 'craft', names: ['Crock Shelf', 'A Lid for Every Pot', 'Fed Daily', 'The Kiln Bay', 'Safe but Wrong', 'Glazed in Gold', 'Pickle Crocks', 'The Lid Wall'], sub: 'crocks · lids matched · seconds 0.2' },
+  { id: 'larder', kind: 'food', names: ['Three Pickles', 'Kept Kitchen', 'The Pickle Shelf', 'Miso and Salt', 'Rice by the Measure', 'The Dry Year Shelf', 'Keeps a Month', 'Chili Crisp'], sub: 'pickles · miso · rice by the measure' },
+  { id: 'chairs', kind: 'craft', names: ['Hall Chairs', 'Cane Again', 'Rush Seats', 'Four Hundred Seats', 'Bench and Chair', 'Sat On Since', 'Back for the Big Night', 'Glued and Pegged'], sub: 'hall chairs remade · cane and rush' },
+  { id: 'lamps', kind: 'craft', names: ['Pass Lamps', 'Nine Bulbs', 'Broth Gold Glass', 'Lamp at Five', 'Window Glow', 'Lamps Mended', "Lit When It's Up", 'The Lamp Bench'], sub: 'pass lamps · window lamps · mended' },
+  { id: 'dyer', kind: 'craft', names: ['Claret and Blue', "A Drum's Colours", 'Door Cloths Dyed', 'Dipped Here', 'Apron Blue', 'Oilskin Gold', 'From Home', 'The Dye Corner'], sub: "door cloths in any drum's colours" },
+  { id: 'books', kind: 'craft', names: ['Read in Four Hands', 'Recipe Cards', 'The Copying Desk', 'Letters Home', 'Kittiwake Hand Read Here', 'Lent a Fortnight', 'The Recipe Shelf', 'Pages Back'], sub: 'books lent · recipes copied · four kinds of handwriting' },
+];
+
+// What a kettle hall offers today (section 4): the cook says "Today it is <name>. <line>". No animals: meat, dairy and
+// egg are the Vats', starch and sugar the Mill's, greens and kelp the Garden's. Four of the twenty-four are noodles.
+export const HALL_DISHES = [
+  ['kelp broth with one noodle', 'Pulled on the Third last night by somebody\'s nephew. It goes round the bowl about forty times. Count if you like; everyone does once.'],
+  ['rice and three pickles', 'Mill rice steamed on the loop, and three crocks from the larder shelf. It is Thursday, and Thursday is rice.'],
+  ['toast and soft cheese', 'Vat cheese on yesterday\'s loaf, browned on one side only, which is as much power as a hall will spend on toast.'],
+  ['mycelium stew with dumplings', 'Held on the loop since six this morning. The dumplings went in at noon and have been getting fatter since.'],
+  ['mushroom and leek pie', 'Pie, for once. Cool-room mushrooms, rack leeks, and a lid of pastry under a lid of tin.'],
+  ['folded noodles in sesame', 'Nine folds, five hundred and twelve strands, cold, with a sesame-style paste and chili crisp. The kind Dulse actually eats.'],
+  ['jook with chili crisp', 'Mill rice cooked to silk overnight. Dulse says its jook is the best on any row. Dulse has not tried Sorrel\'s, and admits it.'],
+  ['tofu in ginger broth', 'Vat curd pressed this morning, warmed in a broth that has not boiled, which you can taste.'],
+  ['leek and cheese pudding', 'Yesterday\'s bread, vat milk, vat cheese and rack leeks, set on the loop. It wobbles. It is meant to.'],
+  ['three-day broth with egg ribbons', 'Vat egg stirred into stock so it sets in threads. For anyone peaky, and anyone near them.'],
+  ['dumplings folded the Landings way', 'A cook from another row showed the hall a fold forty years ago and stayed. Eat them pleat side up.'],
+  ['vat steak on rice', 'Sunday. Seared once each side, and sliced so that nobody can see who got the end.'],
+  ['greens on rice with miso', 'Whatever the racks sent up, wilted under the lid with a spoon of miso. Greens are dear; this is the hall showing off.'],
+  ['caramel custard', 'Vat egg and vat milk, set on the loop, the sugar cooked at the night price and kept. A slice is 0.4.'],
+  ['steamed buns with black sesame', 'Steamed in the kettle room\'s baskets, sixty at a time, lids lifted at the table.'],
+  ['cucumber and kelp salad', 'Cold, salty, crunchy, and a little dear. One bowl to a table; the table decides.'],
+  ['spring onion pancakes', 'Browned on a hot plate in one batch after nine, when power is cheapest, and lidded the moment they come off.'],
+  ['palm-style stew over rice', 'Red, rich, with fried jelly cubes that drink it up. The children like it more than they say.'],
+  ['potted cheese and kelp crackers', 'Green crackers from the drying room and vat cheese beaten with chives. Better than it sounds.'],
+  ['kelp noodles in cold broth', 'Pale green strands from the Keel, cut, not pulled. The pullers on this street will not eat them. Everyone else does.'],
+  ['cold glass noodles', 'The Mill table\'s own, in chili oil and black vinegar. Free, and nobody under thirty admits to liking it.'],
+  ['apple, cut crosswise', 'One for every eight, because it is somebody\'s hundredth birthday. Hold your slice up to the lamp when it comes to you.'],
+  ['the last drum\'s soup', 'Whatever the cook\'s grandmother brought off the slow line. It changes when the cook does.'],
+  ['broth and a heel of bread', 'For the second sitting when the first sitting was hungry. Nobody pays, and nobody minds.'],
+];
+// The pullroom's table (wallside): what the pullers eat after the breakfast shift and at supper.
+export const DISHES_WALLSIDE = [
+  ['rice, after the shift', 'Pullers who have pulled noodles since five do not want noodles at eleven. Rice, pickles and a cup from the two kettles.'],
+  ['broken strands in broth', 'Everything the apprentices broke last night, in kelp broth. Nothing pulled is wasted, only shortened.'],
+  ['folded noodles in sesame', 'Eight folds, because it is a weekday. The nine-fold argument is on Thursday.'],
+  ['mycelium stew with dumplings', 'On the loop since six. The head cook eats standing, calling lengths at the benches between mouthfuls.'],
+  ['jook with chili crisp', 'For the breakfast crews coming down the wall lifts at half past eleven, flour to the elbow.'],
+  ['toast and soft cheese', 'For the apprentices, who are always hungry and always late.'],
+  ['tofu in ginger broth', 'For anyone whose wrists hurt. The wrist nurse says ginger. Nobody argues with the wrist nurse.'],
+  ['caramel custard', 'For the apprentice who hung a strand to the floor from the bar today. One slice, and the room claps.'],
+];
+// The pot room's lid market shelf (own-pot): what neighbours left under lids for each other today.
+export const DISHES_OWNPOT = [
+  ['red bean soup, from flat 2-14', 'Leave one, take one, wash the lid. There is a note: "Too much again. Sorry. Not sorry."'],
+  ['a pot of rice and greens, from the Iwus', 'Still warm on the loop shelf. The slate says it needs salt, in a hand that is not the Iwus\'.'],
+  ['Sunday noodles, folded at home', 'Nine folds, from the family on the third gallery. The broken ones went to the children, who think they are the best.'],
+  ['leek and cheese pudding, half', 'Somebody made a whole one for four and two did not come home. It wobbles.'],
+  ['dumplings, forty of them', 'A naming tomorrow, practice today. Take six, the slate says. Six only.'],
+  ['mushroom and leek pie', 'Pie, for once, from somebody whose oven is mended.'],
+  ['three-day broth', 'For anyone peaky. The lid has a name on it in chalk, and the name is the pot library\'s.'],
+  ['spring onion pancakes, cold', 'Made at the night price, after ten, which is a choice.'],
+];
+// The early kettle hall (tank quarters): open at half past three for the Keel's first crews, supper at five.
+export const DISHES_TANKS = [
+  ['jook with chili crisp', 'From half past three for the cutters going down to the Stacks. Supper at five, kitchen shut half past seven.'],
+  ['broth and toast, standing', 'The cutters\' breakfast. The broth is the Stacks\' own, sent up at sixty and kept there.'],
+  ['kelp noodles in cold broth', 'Cut, not pulled, from the Keel. Nobody here minds.'],
+  ['cucumber and kelp salad', 'Fronds from the court tanks, trimmed this morning by somebody\'s child.'],
+  ['mycelium stew with dumplings', 'Supper is at five. The man at the end has had pudding by six and will tell you so.'],
+  ['potted cheese and kelp crackers', 'Green crackers from the drying room. The children eat the crackers and leave the cheese.'],
+  ['rice and three pickles', 'It is Thursday somewhere, and Thursday is rice.'],
+  ['caramel custard', 'For the night crews coming off at eight, before bed.'],
+];
+// The many-pots kettle hall (the Landings): the table in bays of twenty, each bay's dish from a different drum.
+export const DISHES_LANDINGS = [
+  ['sea lettuce broth, as Squall does it', 'Bay 4, chalked at the bay\'s end. Lidded, as everywhere.'],
+  ['night loaf and soft cheese, as Spelt', 'Bay 7. A woman from Spelt says it is wrong and eats two slices.'],
+  ['pepper broth, as Carillon', 'Bay 2. The cook says it should be hotter and the bay says it is hot enough.'],
+  ['dumplings folded the Landings way', 'Bay 1, always. A cook from another row showed the hall a fold forty years ago and stayed.'],
+  ['the last drum\'s soup', 'Whatever the cook\'s grandmother brought off the slow line. It changes when the cook does.'],
+  ['flat soup, maybe', 'Bay 9. From a recipe card nobody can read. The cook has made it three ways and asks you which.'],
+  ['folded noodles in sesame', 'Bay 12, for the newest, who still eat noodles. The older bays eat home.'],
+  ['rice and three pickles', 'Every bay on a Thursday, whatever drum it cooks. Dulse\'s rice day reaches everybody.'],
+];
+
+// One line on the lobby board: the design's twenty, then more in its voice.
+export const BLOCK_PRIDE = [
+  'Its hall has served 4,100,000 covers since the board was put up and lost 31 lids.',
+  'Its window wall has sixty windows and one curtain, drawn on Tuesdays.',
+  'Its court tanks have had their water changed 1,206 days running.',
+  'It sends 14 pullers to the walls, and 2 of them pull nine folds without a break.',
+  'Its found bed has given back 2,310 things dropped over rails, and kept one ring nobody has claimed in eleven years.',
+  'Its pot library lends 1,206 pots, and the oldest is 214 years old and still on the hob most weeks.',
+  'Its block choir came 40th of 41 on the deck, and first for volume.',
+  'Its homework room has had a tutor in it five nights a week for 97 years.',
+  'Its oldest resident is 116 and still lifts the first lid at Sunday supper.',
+  'It voted Homes, 1,610 to 1,203, and still sends the kitchens 40 aprons a year.',
+  'Its toast counter has sold 1,900,000 slices standing up, and owns no chairs.',
+  'Its block court once sat for 48 seconds and settled two rooms and a trombone.',
+  'Its tally room keeps a game of draughts in its 61st year: Her 211, Him 209.',
+  'It has kept 41 cooks who came for three nights, and 38 of them still cook.',
+  'It sent 22 wanderers out last year and had 22 back, one with a crock from Spelt.',
+  'Its laundry has run at the night price every night for 74 years.',
+  'Its pass lamp has lit 2,800,000 times, and its bulb has been changed 9 times.',
+  'Its children learn to pull a strand of 3 m at nine, and most of them stop there.',
+  'Its lidworks mended 14,000 bowls last year, at a tenth of a kay each.',
+  'Its hall cook has cooked here 52 years and eaten a terrace breakfast twice.',
+  'Its kettle wall has not gone cold since the Dry Year, and the gauge has read sixty every morning since.',
+  'It counted every lid home on 212 Sundays last year, and rang the pass bell twice for each.',
+  'Its broth tap is number 4,118 of the drum\'s, and it has never been turned off.',
+  'Its pullroom strip has a pencil line at 9.1 m that nobody has reached since it was drawn.',
+  'Its stall has served one noodle a bowl, five to eight every evening, for 63 years, and had every bowl back but nine.',
+  'It gave two breakfast chits each to 2,900 people last year, and 1,140 of them were swapped.',
+  'Its door slates have said what is cooking every night for 290 years, and nobody has rubbed one out in anger.',
+  'Its hall fund vote came out No 2,140, Yes 610, and the figures are still on the door, very civil.',
+  'It lends the aunts from the next quarter its biggest pots every Booking Day, and they vote the other way.',
+  'Its children counted the fronds in the court tanks every morning for a year and lost count in March.',
+  'Its cutters keep their corridor quiet eight till three, and the corridor keeps them.',
+  'Its plumb cords hang by 300 doors, and every one of them is straight.',
+  'Its Last-Drum kitchen has cooked 212 drums\' dishes this year and still lacks most of them.',
+  'Its certificate desk has sent letters by light to fourteen rows and had an answer from every one.',
+  'Its door cloths come from 41 drums, and the oldest is worn through and still hung.',
+  'Its Fourth Night Club has met every Thursday for 88 years, and nobody has ever left.',
+  'Its third sitting has had the cook at the table every night for 31 years.',
+  'Its volunteers\' book is open at page 9,412, and every name in it was called aunt.',
+  'Its 400 seats were all full on Booking Day, and 61 more people sat on the steps.',
+  'Its choir is not very good, and it is very loud, and the whole block comes to hear it anyway.',
+  'Its window court waves at every new couple, once, and then gets on with supper.',
+  'Its stall keeper knows 2,000 bowls by their chips and says she can tell whose kitchen each has been in.',
+  'Its homework room has sent 31 children to the Method school and one to the walls, who came back a tutor.',
+  'Its kettle hall\'s volunteers are all called aunt, including the three men and the boy.',
+  'Its court tanks grew a frond 6.1 m in three days, and the children still talk about it.',
+  'Its pass bell rang twice on 49 Sundays out of 52.',
+  'Its tally room\'s ladder has been climbed 11,000 times by one keeper, who is 81.',
+  'It has a dark window this week, and soup on the step every night.',
+  'Its pullroom bar is 3.2 m up, and 140 of its children have hung a strand to the floor from it.',
+  'Its Booking Day supper fed 1,300 at one table, in three sittings, with every lid home by midnight.',
+  'Its lid market shelf has never been empty at six o\'clock in 200 years.',
+  'Its door cloths have been washed together every spring for 60 years, and the colours have run into each other on purpose.',
+  'Its laundry has not lost an apron in 31 years. It has lost socks.',
+  'Its oldest cook pulled a strand of 14 m on the Third at 70, and has not pulled since, because she did it.',
+];
+
+// Notices on the pillars in courts and streets: [title, line, line]. {block} is the next block spinward, {avenue}
+// this block's avenue. The engine reads this list everywhere, so these are the ones true anywhere in Dulse; each
+// region's own (the design's, section 3) are in REGION_NOTICES for the builders of its lots.
+export const NOTICES = [
+  ['Breakfast is at six.', 'Every terrace kitchen, both walls.', 'Not a minute before.'],
+  ['One noodle.', 'Painted on the court board.', 'Do one thing properly.'],
+  ['Kays', 'We say keys.', 'So will you.'],
+  ['Curtains at supper', 'For 3 · Against 56 · Dark 1', 'The window court\'s vote, kept up.'],
+  ['Room to let', 'Quiet person.', 'No horns.'],
+  ['Lost something off a rail?', 'Look in the found bed.', 'Out from the wall, on the spin side.'],
+  ['Practice 6 to 7 only', 'And chalked under it:', 'It is twenty to eight.'],
+  ['Rice on Thursdays', 'In every kettle hall.', 'For the Dry Year.'],
+  ['Back at nine.', 'Water the vine.', ''],
+  ['Bowls back by Sunday', 'To the stall, please.', 'They count them.'],
+  ['Gin', 'In the halls only, after six.', '0.18 a glass.'],
+  ['Kitchens short', 'Front wall, tier 11, bays 4 and 12.', 'Cook\'s cards stamped.'],
+  ['The walls belong to the kitchens', 'The kitchens belong to all of us. So do the old.', 'Homes, next time.'],
+  ['Thursday swing', 'Seven o\'clock, both walls.', 'Look up.'],
+  ['Homework room', 'Tutors Monday to Thursday, five to seven.', '0.4 a child. Grown-ups welcome, quietly.'],
+  ['Wall lift', 'Floor 0.5 g · Third 0.34 g · Top tier 0.12 g.', 'Hold the rail.'],
+  ['Apprentices', 'The rail at sixteen, not before.', 'Your arms will wait. So will the drop.'],
+  ['Debate, the pullroom', 'One noodle or many. Abelone has been asked.', 'Abelone is not coming.'],
+  ['Kelp noodles are cut, not pulled', 'Please do not say so', 'on Noodle Street.'],
+  ['Visiting cooks', 'Lofts over bays 2, 9 and 11.', 'Bunk while you cook. Sweep before you go.'],
+  ['Wanted', 'Someone who reads Kittiwake hand.', 'It is a recipe, we think. Or a complaint.'],
+  ['Lid market, Thursdays at six', 'Bring what you cooked too much of.', 'Take what somebody else did.'],
+  ['Cooking smells', 'Before ten is cooking.', 'After ten is a choice.'],
+  ['Lids home after supper', '412 pegs.', 'Count them if you like.'],
+  ['Volunteers wanted', 'Tuesday nights at the pass.', 'Anyone who can lift a lid and remember a name.'],
+  ['Fourth Night Club', 'Thursdays.', 'Nobody has ever left.'],
+  ['Screen room', 'A table out of sight, by the hour.', 'Nobody asks why. 0.1 a sitting.'],
+  ['Parties', 'Twenty in a room for six is allowed.', 'Twenty-one is the court\'s business.'],
+  ['Toast', 'No chairs.', 'If you need to sit down, you need a hall.'],
+  ['Lidworks seconds', 'Safe but wrong.', '0.2. A bowl that leans is still a bowl.'],
+  ['The black thread', 'Leave soup on the step.', 'Do not knock.'],
+  ['Night-price laundry', 'After ten.', '0.2 a load.'],
+  ['Hollow lottery', 'This week\'s day tickets drawn Monday.', 'Swaps at the block court.'],
+  ['Pot library', 'Big pots back by Sunday.', 'Bring a spoonful of what it made.'],
+  ['Lent', 'Our long table, to {block}, for a naming.', 'Back by Sunday, with a spoonful.'],
+  ['Found', 'One hall lid, numbered, on {avenue}.', 'Back on its peg. The peg was waiting.'],
+  ['Choir practice', 'Wednesdays.', 'We are not very good. We are very loud.'],
+  ['Breakfast chits', 'Two a year a head, birthday and Booking Day.', 'Swaps at the block office.'],
+  ['Wrist clinic', 'Tuesdays and Fridays.', 'Straps fitted. Old straps remade, 0.4.'],
+  ['Thank you', 'To {block}, for the loan of a steamer.', 'Fourteen tiers. A spoonful is on its way.'],
+  ['Birthdays', 'We do not send you up the wall.', 'We bake.'],
+  ['Wave once', 'At a waving window.', 'Then get on with your supper.'],
+  ['Find the end', 'Do not bite a one-noodle bowl.', 'Find the end and eat it from there.'],
+  ['Wanted', 'A pot big enough for a naming.', 'Ninety at table. We have the chairs and the aunts.'],
+  ['To whoever leaves soup on our step', 'Thank you.', 'It needs salt.'],
+  ['Noodles', 'We came for them.', 'Some of us stayed for the toast.'],
+  ['Plumb cords', 'For your door, your shelf or your argument.', '0.3'],
+  ['Long letters read aloud', 'Sundays, the letter room.', 'Bring a cup. Some of them are long.'],
+  ['Quiet please', 'A new baby on {avenue}.', 'Lids down gently.'],
+  ['Swap', 'Our Hollow day on the ninth for yours.', 'Near the lake, if you can.'],
+  ['Mended', 'One bowl, cracked at a wedding.', 'Gold in the crack. Call for it.'],
+  ['Booking Day', 'The hall fund, the terraces, the old.', 'Vote, then eat.'],
+];
+
+// What people say about living at their weight. The Low decks hold most of the window courts and the tank quarters
+// (near the Keel); the Middle decks the long tables and the own-pot blocks; the High decks the pullers' households,
+// near the walls' lifts and the lighter tiers.
+export const BAND_LINES = {
+  low: [
+    'Nearly a full g down here. A strand hangs about four metres at this weight, if it is a good one. Mine is not.',
+    'Two kilometres down from the Third. We know where the broth starts, and we hardly ever climb up to eat it.',
+    'Window courts and tank quarters, mostly. Small rooms, small wallets, a great deal of supper in full view.',
+    'The cutters walk to the Stacks in ten minutes from here. That is why they live here.',
+    'Everything falls fast down here, so the found beds are narrow. A spoon off the top rail lands a step from the wall.',
+    'Children grow strong legs on the Low decks and then go up the wall for a birthday and feel like birds.',
+    'Station Ring Two is under our feet. The glide cars come in broth gold, and we stop noticing by about nine.',
+    'Down here the kettle halls open at half past three for the Keel. You can smell the jook from the stair.',
+    'A dropped bowl breaks properly at this weight. The lidworks are on the Low decks for a reason.',
+    'Our tanks are the clearest water in the drum. Ask anybody down here. Do not ask anybody up there.',
+    'The young take the window rooms down here because they are cheap. Four by seven. You learn to love a corner.',
+    'Full weight is good for the cutters\' arms and bad for their knees. The clinic says both, every year.',
+    'You can hear the Low decks from the stair: water, pumps, sixty suppers and somebody\'s trombone.',
+  ],
+  middle: [
+    'Most of Dulse lives on the Middle decks, and most of the long tables are here. Four hundred at a sitting.',
+    'At three quarters of a g a strand hangs over five metres. The children here learn to pull and mostly stop at three.',
+    'The own-pot quarters are thick up here. Every flat a hob, every door a slate, every Booking Day a lost vote.',
+    'The Long Shelf is on deck 199. Everybody up here has borrowed a pot from it, or will, or should have.',
+    'Halfway between the Keel and the axis. Ten minutes by cab to the Third, if your block sends you up for a birthday.',
+    'The aunts run the halls up here. Most of them are over sixty, and all of them are called aunt.',
+    'Three sittings in a long-table hall: the second for the talk, the third for the cook.',
+    'At this weight the soup stays in the bowl even when the table runs spinward. Mostly.',
+    'The middle decks voted Homes, three to two. We will ask again in four years, nicely.',
+    'Lids home after supper. Up here we count them, and a hall that counts them all rings the bell twice.',
+    'Our choirs are not very good. They are on the middle decks, so everybody hears them.',
+    'A cab from here to anywhere in Dulse is about six minutes. To the walls a little more.',
+  ],
+  high: [
+    'Half a g and the walls next door. Most pullers live up here, near the lifts, and go up the wall at half past four.',
+    'A good strand holds seven metres at this weight. The pullers practise light up here and pull heavy on the Third.',
+    'The High decks are held and inherited like anywhere else. My grandmother pulled on the front wall, and so do I.',
+    'Old pullers live up here and move up the wall as their arms go. Tier 19 at seventy, tier 22 at eighty.',
+    'Flour on the steps, aprons on the hooks, a scraper on every doorstep. That is the High decks.',
+    'The wall lifts chime all morning. You stop hearing them, then you go to the Low decks and miss them.',
+    'Fourteen seconds to the Hollow floor, and from the floor you can see the kitchens on both walls light at five.',
+    'At half a g a dropped scraper takes its time. Tie it on anyway.',
+    'Up here they argue eight folds or nine at the stair foot, every morning, with flour in their hair.',
+    'The pullrooms are full at eleven when the breakfast shifts come down, and nobody wants noodles.',
+    'Half the children up here want nothing to do with the walls. The other half are already at the benches.',
+    'The old are spread right through Dulse. Up here they are still at the rail.',
+  ],
+};
+// Chalked or pinned in a lift core's stair.
+export const STAIR_LINES = [
+  'Chalked on a landing: FOUR METRES A DECK. THE THIRD IS TWO KILOMETRES UP. TAKE THE LIFT.',
+  'Pinned to the rail: a cook\'s card, three stamps, and "Whose is this? It was on deck 14\'s landing."',
+  'A chalk tally by the door, in fives, under the words STAIRS NOT CABS, and under that, in another hand, TOAST AFTER.',
+  'A card from the hall: WALKING COSTS FOOD. THE KETTLE WALL IS FREE.',
+  'Chalked low down, at a child\'s height: A STRAND HOLDS 12 M AT THE THIRD. 4 HERE. I MEASURED.',
+  'A clinic card: one deck is four metres of climb, a little less at this weight. Three a day, it says, and keep your apron on.',
+  'Flour on the stair rail, and a note: "Pullers, please wipe. Love, the second gallery."',
+  'Pinned to the landing: "Lost, one scraper, steel, worn on the left edge. It was my grandmother\'s."',
+  'Chalked on the wall at the turn: RICE ON THURSDAYS. And under it, older: SINCE THE DRY YEAR.',
+  'A tally on the landing door, in fives, headed LIDS FOUND ON THIS STAIR. Nineteen so far.',
+  'Pinned to the rail: a breakfast chit, birthday, unused, "Swap for a Hollow day? Flat 2-06."',
+];
+// Cards on the court board: items for the block court, swaps, matters.
+export const COURT_CARDS = [
+  'Item for the court: the trombone, six to seven. Settled at forty-eight seconds. It stays.',
+  'Swap wanted: one breakfast chit for the Third, for two Hollow days with the lake.',
+  'Leave asked: a third child, for the Kallios on gallery three. The court hears it next week, out loud.',
+  'Lost: a hall lid, number 212, chipped. Found: the same lid, on the stall, with a bowl under it.',
+  'Item for the court: cooking smells after ten. Before ten is cooking. After ten is a choice.',
+  'Room offered: one, 4 by 7, to anyone who does not mind being waved at.',
+  'Matter: the court tanks want a new pump. The children want to name it.',
+  'Thanks to whoever swept the stall at nine. The stall keeper would like to know who, to thank you properly.',
+  'Item for the court: curtains at supper. For 3, Against 56, Dark 1. No change.',
+  'Wanted for a naming: ninety chairs, a pot for ninety and one aunt who knows the songs.',
+  'Matter: the kettle wall\'s third tap drips. It has dripped for nine years. It is fond of us.',
+  'Swap: our Thursday hall rota for your Tuesday one. We have a debate to go to.',
+  'Item for the court: the pegs in the court are for strands, not washing. The washing disagrees.',
+  'Found in the found bed: a spoon, a ring, two scrapers and somebody\'s letter. The letter has been put back, unread.',
+  'Leave asked: a cook from Squall to stay past three nights. She cooks. Granted before the clerk sat down.',
+  'Item for the court: the stall keeper asks for a second kettle. Granted, on condition of one bowl for the clerk.',
+  'Swap wanted: Tuesday pass for Thursday pass. Thursday is rice; I am better at rice.',
+  'Matter: the homework room wants a second tutor on Fridays. Anyone with sums and patience, 5.6 an hour, pooled.',
+  'Heat: the anti end of gallery five runs cold. A pump is on order, and soup is on its way.',
+  'Item for the court: a request to draw curtains at supper on gallery two. For 1, Against 59. Kindly refused.',
+  'Thanks to the block, from the household with the black thread. The soup was good. We will be back at the windows soon.',
+];
+
+// Each region's notices as the design gives them (section 3), for the builders of its lots and landmarks.
+export const REGION_NOTICES = {
+  windows: [
+    ['Curtains at supper', 'For 3 · Against 56 · Dark 1'], ['Room to let', 'Quiet person.', 'No horns.'],
+    ['Practice 6 to 7 only', 'It is twenty to eight'], ['Bowls back to the stall, please.', ''],
+    ['Screen room, ground gallery', 'A table out of sight, by the hour', 'Nobody asks why · 0.1 a sitting'],
+    ['Parties', 'Twenty in a room for six is allowed', 'Twenty-one is the court\'s business'],
+    ['Homework room', 'Tutors Monday to Thursday, five to seven', 'Pooled, so 0.4 a child · Grown-ups also welcome, quietly'],
+    ['Gallery four', 'Please stop waving at the new couple in 4-09', 'They have seen you · They are waving back to be polite'],
+  ],
+  wallside: [
+    ['Noodle Street', 'Practice benches free after ten', 'Bring your own dough · Take your own dough home'],
+    ['Kitchen short', 'Back wall, tier 14, bay 61', 'Two pullers for breakfast, this week · Cook\'s cards stamped'],
+    ['Railside folds this month', 'Nine-fold, no strand broken: Kallio\'s, Rinaldi\'s, Moyo\'s', 'Eight-fold: the rest of us, and we ate well'],
+    ['Wrist clinic', 'Tuesdays and Fridays', 'Straps fitted · Old straps remade, 0.4'],
+    ['To whoever pulls at two in the morning on gallery three', 'It is very good', 'Please stop'],
+    ['One noodle or many', 'A debate, the pullroom, Thursday after the swing', 'Abelone has been asked · Abelone is not coming'],
+    ['Lost', 'One scraper, steel, worn on the left edge · It was my grandmother\'s', 'She would not want it back, she would want it found'],
+    ['Apprentices', 'The rail at sixteen, not before', 'Your arms will wait. So will the drop.'],
+  ],
+  ownpot: [
+    ['Hall fund, Booking Day', 'This block: No 2,140, Yes 610', 'The drum: Yes · Good luck to it'],
+    ['Pot library', 'Big pots back by Sunday · Out 1,206 · Late 31', 'The steamer with the dent is not lost, it is at the Iwus\''],
+    ['Lid market, Thursdays at six', 'Bring what you cooked too much of', 'Take what somebody else did'],
+    ['Cooking smells', 'Before ten is cooking · After ten is a choice', 'Block court, 1,820 to 402'],
+    ['Wanted', 'A pot big enough for a naming · Ninety at table', 'We have the chairs and the aunts, we need the pot'],
+    ['To whoever leaves soup on our step on Fridays', 'Thank you · It needs salt', 'Chalked under it: It needs nothing. You need to stop salting things.'],
+    ['Curtains', 'We have them · Nobody here has voted on them', 'Nobody will'],
+  ],
+  tanks: [
+    ['Cutters asleep on this corridor, eight till three', 'Walk like it'],
+    ['The Stacks, tomorrow', 'A 1 to 26 cut · Bins checked · Cords checked', 'Cutters to the apron room by ten past four'],
+    ['Our tanks', 'Water changed 1,206 days running', 'Frond of the week: Tank 3, 6.1 m in three days'],
+    ['Lidworks seconds', 'Bowls that came out safe but wrong, 0.2 · Lids that fit nothing, free', 'Somebody\'s cup will fit one'],
+    ['Breakfast from half past three', 'Jook, broth, toast · Supper at five', 'Kitchen shut half past seven'],
+    ['To the guests who ask where the noodle is', 'Upstairs', 'About two kilometres upstairs'],
+    ['Plumb cords', 'For your door, your shelf or your argument', '0.3'],
+    ['Tank quarters league, five-a-side water polo, Low decks', 'Greenwater 9, Lowglass 4', 'Lowglass would like it known that Greenwater has a deeper pool'],
+  ],
+  landings: [
+    ['Certificate desk', 'Your home drum answers for you here · Renew by light', 'Herb Row replies in 74 seconds, Bell Row in 22, Pigment Row in 20'],
+    ['Came for three nights and still here', 'This block: 31 this year', '1,410 since the block began counting'],
+    ['Last-Drum kitchen tonight', 'Sea lettuce broth, as Squall\'s ring counter does it · Night loaf, as Spelt', 'Pepper broth, as Carillon · Everything lidded, as everywhere'],
+    ['Found', 'A recipe card for "flat soup"', 'If it is yours, come and explain it'],
+    ['Noodles', 'We came for them', 'Some of us stayed for the toast'],
+    ['Long letters read aloud', 'Sundays, the letter room', 'This week: one eleven years old, from across the Shade, for a woman who has since married the man it warns her about'],
+    ['Wanted', 'Someone who reads Kittiwake hand', 'It is a recipe, we think · Or a complaint'],
+    ['Fourth Night Club', 'For anyone who meant to leave after three · Thursdays', 'Nobody has ever left'],
+  ],
+  longtable: [
+    ['Terraces to homes for the old', 'We asked · Kitchens 61, Homes 39', 'We will ask again in four years, nicely'],
+    ['This hall', '400 seats · 1,206 covers yesterday · Three sittings', 'Noodles on Tuesdays and not otherwise'],
+    ['Volunteers wanted', 'Tuesday nights at the pass', 'Anyone who can lift a lid and remember a name'],
+    ['Lids home after supper', '412 pegs', 'Count them if you like'],
+    ['Choir practice, Wednesdays', 'We are not very good', 'We are very loud'],
+    ['Hall league, decks 210 to 215', 'Covers this month: Stretch Hall 31,206 · Full Table 30,980', 'The rest of you, please try'],
+    ['The walls belong to the kitchens', 'The kitchens belong to all of us', 'So do the old · Homes, next time'],
+    ['Birthdays', 'We do not send you up the wall', 'We bake'],
+  ],
+};

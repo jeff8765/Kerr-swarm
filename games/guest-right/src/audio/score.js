@@ -4,7 +4,10 @@
 //
 // makeComposer(id, rnd, params) -> { bpm, next() -> Sec }
 
-import { THEME, THEME_CHORDS, THEME_MAJOR_CHORDS, THEME_REHARM, BTUNE, BTUNE_CHORDS, LADLE, LADLE_CHORDS, LADLE_B, LADLE_B_CHORDS, REEL, REEL_CHORDS, REEL_B, REEL_B_CHORDS, FLIGHT, FLIGHT_BREATH, DAWN_VIOLET, DAWN_ROSE, DAWN_GOLD, SCALES, voicing, bassOf, tonesIn, beatsOf, transpose, augment, remap, TO_MAJOR, fragment, sequence, vary, choose, rpick, satb, dia } from './themes.js';
+import { THEME as THEME0, THEME_CHORDS as THEME_CHORDS0, THEME_MAJOR_CHORDS, THEME_REHARM, BTUNE, BTUNE_CHORDS, LADLE, LADLE_CHORDS, LADLE_B, LADLE_B_CHORDS, REEL, REEL_CHORDS, REEL_B, REEL_B_CHORDS, FLIGHT, FLIGHT_BREATH, DAWN_VIOLET, DAWN_ROSE, DAWN_GOLD, SCALES, voicing, bassOf, tonesIn, beatsOf, transpose, augment, remap, TO_MAJOR, fragment, sequence, vary, choose, rpick, satb, dia } from './themes.js';
+
+// The main theme and its chords: Chervil's, unless a drum gives its own (setTheme, from music.js).
+let THEME = THEME0, THEME_CHORDS = THEME_CHORDS0;
 
 export class Sec {
   constructor(bpm, bpb) { this.bpm = bpm; this.spb = 60 / bpm; this.bpb = bpb || 4; this.ev = []; this.beats = 0; this.end = false; this.tail = 0; this.tag = ''; }
@@ -680,6 +683,24 @@ function cardHome(rnd) {
     }
     return s;
   } };
+}
+
+// ---------------------------------------------------------------- a drum's own theme
+
+// notes: eight bars of four beats as [midi, beats] in D Dorian (music.js moves a drum's tune into it); chords: eight
+// chord symbols, one a bar. setTheme(null) goes back to Chervil's.
+export function setTheme(notes, chords) {
+  if (!notes) { THEME = THEME0; THEME_CHORDS = THEME_CHORDS0; }
+  else {
+    let t = fragment(notes, 0, 32);
+    const got = beatsOf(t);
+    if (got < 32) t = t.concat([[null, 32 - got]]);
+    THEME = t;
+    THEME_CHORDS = Array.isArray(chords) && chords.length >= 8 ? chords.slice(0, 8) : THEME_CHORDS0;
+  }
+  TUNES[1].a = THEME; TUNES[1].ac = THEME_CHORDS;
+  CHORALES[0] = chorale(THEME, THEME_CHORDS);
+  FEAST_TUNES[2].a = transpose(THEME, -5);
 }
 
 // ---------------------------------------------------------------- registry

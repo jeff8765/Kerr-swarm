@@ -11,7 +11,7 @@
 - **The door is the lot, set as odds.** About one in seventeen of those born outside is placed, by the same draw that gives thirds. That is half a household's chance of leave, so a child outside costs its household more than it gains, however many or few are born.
 - **Their poverty does no work.** The line is drawn in householders, not kWh, so how well a drum keeps its placeless-born moves neither its numbers nor the wish. A fitted drum has few enough to keep them like anyone: from eighteen each holds a waiting wallet, the dividend of a share that is waiting for a child (What the placeless-born live on).
 - **The default's cost is that a stop is one vote away.** A fitted drum and a counted drum have the same implant in the same arms. What separates them is that two are by right: the clinic takes the implants out for any couple with a place on the Register's word alone. The clinicians' guild holds that rule across the Shade, the keepers of a draw come from other drums, and the right of the Glide stands.
-- **A few drums choose otherwise,** about four in a hundred (Drums that chose otherwise). Free drums fit nobody and hold by standing: about one person in forty is placeless-born, shareless and at the door of a house, and a line outside is growing. Marked drums fit only those born outside. Service drums let the shareless have the children they can pay for, and a fifth to a third of their people are servants at the survival floor. With no rule at all a drum is at twice par, the most its hull can cool, in one to three centuries.
+- **A few drums choose otherwise,** about four in a hundred (Drums that chose otherwise). Free drums fit nobody and hold by standing: about one person in forty is placeless-born, shareless and at the door of a house, and a line outside is growing. Marked drums fit only those born outside. Service drums let the shareless have the children they can pay for, and a fifth to a third of their people are servants at the survival floor. At three children a couple throughout the drum or in a growing line outside, the hull can reach its cooling limit in one to three centuries.
 - **Drums differ in how leave is given and in what takes the implant out.** Leave goes by lot (the draw), by gift from the heirless, by sale, or by a block's say. The implants come out for a place, at a wedding, or, in room drums, for a lease.
 - **Counting is licences below two.** A drum that has to shrink can't do it by standing: people will wait for a third and won't wait for a first. So it leaves the implants in and draws lots for first and second children: the Count (people.md § Counted drums).
 - **How a household passes still differs:** whole to one heir (canon's stem places), to one heir with portions for the rest, split among all the children, or kept by the siblings together for life. It decides who carries a third and what families are like.
@@ -194,7 +194,7 @@ Proposals, from working one such life through (third-chair.md; the sums are `mod
 About four drums in a hundred don't fit everyone (proposal): they voted the implants out, never kept them after a Count, or were founded by people who left a fitted drum over it. Each is an old answer, worked out in `models/placeless_share.py`, and most of them don't last.
 
 ### Free drums: standing alone
-- **The rule.** Nobody is fitted. The allowance, the forfeit and the door do all the work (Born to a place). It is what every drum did before its first Count.
+- **The rule.** Nobody is fitted. The allowance, the forfeit and the door do all the work (Born to a place). It is what most drums did before their first Count.
 - **Where the leak settles.** A free drum's doors are mostly of fixed size: adoption into an heirless place, a crew's berths, a marriage the assembly allows. Births outside adjust to them (Placing):
 
 | Placed a year | What a household forfeits | Births outside | Placed, of those born outside | The placeless-born, of the drum |
@@ -264,7 +264,7 @@ About four drums in a hundred don't fit everyone (proposal): they voted the impl
 | 200 M | 50% | 2.00 | 0.55 | None, and the commons is down to a survival load |
 
 - **How fast.** From a free drum's 4.4 M placeless-born, once their couples have children as readily as anyone: a tenth over par in ~120 years at three children a couple and ~70 at four; the placed's private heat gone in ~240 and ~140; the wall in ~310 and ~180. At the wall the 55-day air reserve is 28 days.
-- **It is a stage, and no drum's choice.** A drum gets here when a free drum's line outside takes off, or when an assembly gives rooms the standing of places and looks away. It ends in a Count or in something worse.
+- **How a drum gets here.** A free drum's line outside can take off. An assembly can also vote to abolish the allowance. In those rare *unrestricted drums* (proposal) all the drum's children have equal standing. Where families keep births close to deaths the clock above need never start. See [Cowslip and Osier](unrestricted-drums.md) for two cases and what their neighbours do.
 
 ### How common (proposal)
 - **About three drums in a hundred are free, one is marked, and service drums are one in a few hundred.** Most are among open-drums.md's thin drums, since they sit over par.
@@ -421,7 +421,8 @@ Why the Shade is saturated, as the 6 Nov models gave it. The arithmetic is exact
 | Sibling households | Kept by the siblings for life; partners visit | The place's size: the excess leave | The fitting, out for those who stay; third-born leave first | Big households; uncles raise sisters' children | None written |
 | Pool drums with gifts and a draw | Shares from the pool; places by age | Two rights a couple; the childless give theirs to kin and friends; unspent rights drawn by lot | The fitting, out against a right; a child born without one has no share and no right of its own | A third is a gift or luck | Sorrel |
 | Pool drums with a market | Shares from the pool; places and goods by auction | Rights, sold | As above | Big families are rich | Lovage |
-| Free drums | Any | Any | Standing alone: nobody fitted; the forfeit, a keep, doors by adoption, service and marriage | One person in forty born outside; houses and their boxes; a line outside | None written |
+| Free drums | Any | Any | Standing alone: nobody fitted; the forfeit, a keep, doors by adoption, service and marriage | One person in forty born outside; houses and their boxes; a line outside | Mugwort, the old Tansy (third-chair.md) |
+| Unrestricted drums | Any | None needed | Equal standing for all the drum's children | A family can raise children in rented rooms | Cowslip and Osier (proposal) |
 | Marked drums | Any | Any | Only those born outside are fitted | A marked class | None written |
 | Service drums | Any | Any, for those with shares | None for the shareless, who pay for the commons they use | Servants at the floor; a workhouse | None written |
 | Counted drums | Any | None | The implants stay in; first and second births licensed by lot | The Count board | Rue |

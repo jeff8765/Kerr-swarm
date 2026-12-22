@@ -1,6 +1,6 @@
 # Element cycles: what's recycled, what's parked, what's lost
 
-*Design proposal from a working session, Oct 2026. Element by element: how closed a drum's loops can be, split into what's lost but stays aboard (the inside ledger) and what leaves a raft (the outside ledger). Answers matter-delivery.md's open question on which element binds first, and so how much white-dwarf ore drums can use. Builds on habitat-design.md (the drum, its jacket and moat), food-system.md (the loops), matter-delivery.md (ores and their prices), full-swarm.md (growth and fuel), raft-transport.md (vehicles and shields), raft-habitat.md (radiators) and daily-life.md (the Yards). Figures are per person. "Solar mix" is Asplund et al. 2009 with neon left at the source, as matter-delivery.md ships it. Budgets assume stellar and white-dwarf ore; gas, while it flows, loosens them. The names (the two ledgers, the cold envelope, the frost) are proposals. Checked by an independent review, whose corrections are folded in. Revised Oct 2026 for the 3 km nation drum of ~200 M (raft-habitat.md): per person it has a lighter jacket and moat, a smaller glide fleet and longer radiator trunks. Revised Oct 29, 2026 after a consistency audit. Revised 1 Nov 2026 after a physics audit (Jeff's decisions): ~1.95 × 10³³ people hold ~6.6 × 10⁶ M☉, so growth's living-star ore now comes from the nuclear stellar disk and the inner bulge (matter-delivery.md), the cluster's gas lasts ~750 Myr, and the survival reserve banks ~60 kg of oxygen a person. Revised 2 Nov 2026 (radiation decisions, Jeff): travel shields hold ~0.2 t of water a person against the corona's MeV tail; front caps carry ~1 t more hydrogen a person, so the cluster's gas lasts ~665 Myr; crews outside work from closed sleds; and ammonia's radiolysis costs ~0.03 W a person at most to re-fix. Revised 6 Nov 2026 (world audit, Jeff's decisions): the Shade is ~1.87 × 10³³ people holding ~6.3 × 10⁶ M☉ (full-swarm.md); per-person figures here are unchanged, the gas lasts ~675 Myr, and the growth horizons, run at 6.6 × 10⁶, are ~4% short.*
+*Design proposal from a working session, Oct 2026. Element by element: how closed a drum's loops can be, split into what's lost but stays aboard (the inside ledger) and what leaves a raft (the outside ledger). Answers matter-delivery.md's open question on which element binds first, and so how much white-dwarf ore drums can use. Builds on habitat-design.md (the drum, its jacket and moat), food-system.md (the loops), matter-delivery.md (ores and their prices), full-swarm.md (growth and fuel), raft-transport.md (vehicles and shields), raft-habitat.md (radiators) and daily-life.md (the Yards). Figures are per person. "Solar mix" is Asplund et al. 2009 with neon left at the source, as matter-delivery.md ships it. Budgets assume stellar and white-dwarf ore; gas, while it flows, loosens them. The names (the two ledgers, the cold envelope, the frost) are proposals. Checked by an independent review, whose corrections are folded in. Revised Oct 2026 for the 3 km nation drum of ~200 M (raft-habitat.md): per person it has a lighter jacket and moat, a smaller glide fleet and longer radiator trunks. Revised Oct 29, 2026 after a consistency audit. Revised 1 Nov 2026 after a physics audit (Jeff's decisions): ~1.95 × 10³³ people hold ~6.6 × 10⁶ M☉, so growth's living-star ore now comes from the nuclear stellar disk and the inner bulge (matter-delivery.md), the cluster's gas lasts ~750 Myr, and the survival reserve banks ~60 kg of oxygen a person. Revised 2 Nov 2026 (radiation decisions, Jeff): travel shields hold ~0.2 t of water a person against the corona's MeV tail; front caps carry ~1 t more hydrogen a person, so the cluster's gas lasts ~665 Myr; crews outside work from closed sleds; and ammonia's radiolysis costs ~0.03 W a person at most to re-fix. Revised 6 Nov 2026 (world audit, Jeff's decisions): the Shade is ~1.87 × 10³³ people holding ~6.3 × 10⁶ M☉ (full-swarm.md); per-person figures here are unchanged, the gas lasts ~675 Myr, and the growth horizons, run at 6.6 × 10⁶, are ~4% short. Revised 2 Dec 2026 (Jeff's decision; raft-habitat.md § Open height): the longer nation drum holds ~0.16 t of oxygen a person, wears ~0.28 t of its water as the moat and carries a 3.3 t jacket.*
 
 ## Summary
 - **Two ledgers, two currencies.**
@@ -172,12 +172,12 @@ If all of a person's 6.7 t were shipped solar mix:
 ### The ledger
 | Route | Exposed, a person | Careless | Designed | Rule |
 |---|---|---|---|---|
-| Cabin air | ~0.15 t of oxygen | ISS-like leaks: ~13 kg a year | ~0, frozen on the cryopanels | The hull sits inside the cold |
+| Cabin air | ~0.16 t of oxygen | ISS-like leaks: ~14 kg a year | ~0, frozen on the cryopanels | The hull sits inside the cold |
 | Locks and berths | ~0.54 train departures a year | ISS docking, in heliox: ~0.04 kg a year | ~0 | Vestibules are cryopumped inside the cold |
 | Vehicle skins | ~3,100 m² a train | ~0.5–5 g of water a year | ~0 | Trains never breathe cabin air |
 | Vehicle cabins | ~9 g of oxygen in trains, ~40–160 g in cycler berths | ISS-like: ~5–15 g a year | ≤0.1 mg a year | Welded, metal-sealed: ≲10⁻⁶ a year |
 | Crews outside | Closed sleds and airlocks | ISS: ~0.4 kg of oxygen a spacewalk, in heliox | ≤0.1 mg a year in all | Closed sleds (~4 t/m²); airlocks into the cold |
-| The moat | ~0.26 t of water, 0.52 m² | — | ≤0.1 mg a year | Sealed, metal-lined, self-sealing cells; radiolysis recombined |
+| The moat | ~0.28 t of water, 0.55 m² | — | ≤0.1 mg a year | Sealed, metal-lined, self-sealing cells; radiolysis recombined |
 | Travel shields | ~0.2 t of water | — | ≤0.05 mg a year | Sealed tanks, ~2.5 × 10⁻¹⁰ a year |
 | Radiator fluid | ~2–4 kg; ~3 m² of panel | At 10⁻⁴ a year: 0.2–0.4 g a year | ≤0.1 mg a year | Compartments; leak-chasers; radiolysis traps |
 | Solids in the X-ray flood | The raft's frame, rectennas, radiators | Polyethylene shields: 4–16 g of hydrogen a year | ≤0.1 mg a year | Bare carbon, ceramic and metal only |
@@ -185,7 +185,7 @@ If all of a person's 6.7 t were shipped solar mix:
 | The Lantern | ~50 kg; ~4 m² | — | ~0.002–0.2 mg a year | Mostly blown back onto its own walls |
 | The dead | ~0.6–0.8 kg of phosphorus a body | Sent away: 7–10 g of phosphorus a year | 0 | The dead come home |
 | Fires | ~11 t of oxygen in a 100 m compartment | Vented overboard | Dumped into a tank in the cold | Nothing vents |
-| **Total, heavy elements** | | **~13 kg a year, nearly all air** | **≲1 mg a year** | |
+| **Total, heavy elements** | | **~14 kg a year, nearly all air** | **≲1 mg a year** | |
 
 - **Locks.** At the ISS's practice, ~0.3 kg of air lost for each Soyuz or Progress visit (~0.07 kg in heliox terms, which carries a quarter of the heavy elements), raft travel would lose ~0.04 kg a person a year: ~40,000× the budget. The vestibule between hatches is pumped back into the drum and cryopumped inside the cold, so it loses nothing.
 - **Vehicles.**
@@ -215,7 +215,7 @@ If all of a person's 6.7 t were shipped solar mix:
 
 ### Hydrogen and helium
 - **"Free" means cheap, not unlimited.** The cluster's stripped gas covers fuel and shields for ~675 Myr (matter-delivery.md), and the hole eats ~12–19 mg a person a year. Every milligram a person a year lost is ~5% of today's fuel line.
-- So the jacket (3.2 t a person) may lose at most ~3 × 10⁻¹⁰ a year, the cabin's helium is pumped home from the guard vacuum, the moat's radiolysis is recombined, and hydrogen-bearing solids stay out of the X-rays.
+- So the jacket (3.3 t a person) may lose at most ~3 × 10⁻¹⁰ a year, the cabin's helium is pumped home from the guard vacuum, the moat's radiolysis is recombined, and hydrogen-bearing solids stay out of the X-rays.
 - **Boil-off can't be vented either.** A 55-day beam cut boils ~4 kg of the jacket a person, about half the ~7.6 kg the survival fuel cells burn with the ~60 kg of banked oxygen, so all of it is used and the rest is drawn from the jacket. energy-budget.md's coolers can pause freely only if nothing vents.
 
 ### Where lost atoms go
@@ -273,7 +273,7 @@ If all of a person's 6.7 t were shipped solar mix:
 - **White-dwarf limit:** w = 1 − needed ÷ (6.7 t × share). The living stars' shipped metal (the disk's 1.9 × 10⁷ M☉ less neon, ~1.7 × 10⁷, plus ~0.9 × 10⁷ from the inner bulge) lasts until (1 − w) × 6.3 × 10⁶ M☉ × (hole mass ÷ today's − 1) uses it up (run at 6.6 × 10⁶; the horizons are ~4% short), with the hole ×1.4 by 150 Myr and doubling every ~0.5 Gyr after (full-swarm.md).
 - **Stream and prices:** full-swarm.md's growth table and 6.7 t a person; matter-delivery.md's lifting costs, ×2 for planning. Those are per kg of all heavy elements; per kg shipped they're ~10% higher.
 - **Loss budgets:** an element's budget = (1 − w) × stream × share − needed × growth rate, at w = 0.75 and growth 1.4 × 10⁻⁹ a year. Beyond it, each unit lost cuts w by 1 ÷ (stream × share).
-- **Cabin gas:** 532 m³ of drum a person at 295 K; 21 kPa of oxygen, 80 kPa of helium. Heliox carries 0.27 kg of heavy elements per m³ against air's 1.18, which scales the ISS figures.
+- **Cabin gas:** 582 m³ of drum a person at 295 K (532 m³ before the drum's open height, 2 Dec 2026); 21 kPa of oxygen, 80 kPa of helium. Heliox carries 0.27 kg of heavy elements per m³ against air's 1.18, which scales the ISS figures.
 - **ISS:** ~0.6–1 lb of air a day from ~1,080 kg (915.6 m³ pressurized); 0.64 lb per Soyuz or Progress visit, 3.6 lb per US spacewalk, 35.3 lb per Russian (NASA).
 - **Travel:** ~325 one-way trips a person a year (the Glide's design peak, a daily round trip for ~45% of residents) in 1,000-seat trains at an assumed 60% load, ~0.54 departures a person a year; ~0.010 seats a person (raft-transport.md); train skin 3,100 m² (100 × 10 × 5 m), cabin ~3 m³ a seat; cycler berths for ~3% of a raft's people at ~5–20 m³ each; one molecular layer of water ~3 × 10⁻⁷ kg/m².
 - **Shield radiolysis:** 20–40 W/m² face-on; cars, tubes and trunks ~0.012–0.025 m² face-on-equivalent a person (~0.02–0.04 in a 2 km drum, whose glide fleet was larger per person); 75% absorbed over 10–30 g/cm²; G(H₂) = 3.3 per 100 eV for polyethylene (IAEA), 0.45 for water.
@@ -283,7 +283,7 @@ If all of a person's 6.7 t were shipped solar mix:
 - **Where lost atoms go:** the Shade at 0.91–1.23 pc; sweeping from raft fronts (3 m² a person) at 10–20 km/s; Compton heating time m_ec² ÷ (4σ_T c U) in 30 W/m² of leak, with a Compton temperature of ~3 × 10⁸ K for a ~100 keV mean.
 - **Nitrogen re-fixing:** 25–35% of loop nitrogen through N₂; 7.2–11 MWh a tonne of ammonia (8.8–13.4 kWh per kg of nitrogen); floor 20.1 GJ a tonne.
 - **Deep reprocessing:** ~30–75 eV an ion at ~16 u is 0.2–0.5 GJ/kg; today's plasma sources ~100–300 eV an ion.
-- **Jacket boil-off:** ~17 W a person of cryocooling at 47 W per W is ~0.36 W of heat leak; 446 kJ/kg of hydrogen. A 2 km drum's ~25 W would boil ~6 kg in 55 days.
+- **Jacket boil-off:** ~18 W a person of cryocooling at 47 W per W is ~0.38 W of heat leak; 446 kJ/kg of hydrogen. A 2 km drum's ~25 W would boil ~6 kg in 55 days.
 
 ## Sources
 - Asplund, Grevesse, Sauval & Scott 2009, The chemical composition of the Sun: https://arxiv.org/abs/0909.0948

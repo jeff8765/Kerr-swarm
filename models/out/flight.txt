@@ -1,0 +1,94 @@
+Flying the Spindle: grip, the easy way to fly, nets, crowds and turnover.
+
+Spin 0.0572 rad/s (a turn in 110 s); weight at the 75 m net 2.5% of a g; the air there turns at 4.3 m/s.
+
+1. GRIP: what sleeves can do in heliox
+   at 2 m/s: sideways up to 0.016 m/s², braking up to 0.013 m/s²
+   at 3 m/s: sideways up to 0.036 m/s², braking up to 0.030 m/s²
+   at 5 m/s: sideways up to 0.100 m/s², braking up to 0.083 m/s²
+   at 8 m/s: sideways up to 0.255 m/s², braking up to 0.212 m/s²
+   tightest banked turn, any speed: radius 251 m
+   braking from 5 to 1 m/s takes 485 m
+   a 1.0 m sidestep at 0.1 m/s² takes 4.5 s, plus ~1 s to react
+   a 1.5 m sidestep at 0.1 m/s² takes 5.5 s, plus ~1 s to react
+
+2. WHICH WAY IS EASY (muscle = aerodynamic power ÷ 0.6)
+   r m   weight   lengthwise: min speed  power  muscle    anti (+2.5 m/s along): airspeed  power  muscle
+     10   0.3%g     2.9 m/s     2.5 W      4 W            2.6 m/s    0.8 W     1 W
+     30   1.0%g     5.0 m/s    13.2 W     22 W            3.0 m/s    1.4 W     2 W
+     50   1.7%g     6.4 m/s    28.4 W     47 W            3.8 m/s    2.7 W     5 W
+     75   2.5%g     7.9 m/s    52.1 W     87 W            5.0 m/s    6.1 W    10 W
+    110   3.7%g     9.5 m/s    92.6 W    154 W            6.8 m/s   15.4 W    26 W
+    150   5.0%g    11.1 m/s   147.4 W    246 W            8.9 m/s   35.5 W    59 W
+   spinward at the net: lift needed m(ωr + u)²/r against the most sleeves give
+     u = 1 m/s: need  26.9 N, sleeves give   0.3 N
+     u = 2 m/s: need  38.0 N, sleeves give   1.1 N
+     u = 4 m/s: need  66.0 N, sleeves give   4.6 N
+     u = 8 m/s: need 145.0 N, sleeves give  18.3 N
+
+3. NETS AND FALLS (a flyer who stops flying; tumbling drag area 0.5–0.7 m²)
+   drag area 0.5 m²:
+     from  40 m, at rest in the air: reaches a 75 m net in  28.1 s at  3.5 m/s
+     from  70 m, circling anti: reaches a 75 m net in  60.4 s at  3.3 m/s
+     from  75 m, at rest in the air: reaches a 150 m net in  31.1 s at  6.9 m/s
+     from 100 m, at rest in the air: reaches a 150 m net in  19.8 s at  6.1 m/s
+     from 140 m, circling anti: reaches a 150 m net in  44.5 s at  6.0 m/s
+     no net, from 75 m: reaches the Hollow floor in 183 s at 41.6 m/s (a 88 m fall on Earth)
+   drag area 0.7 m²:
+     from  40 m, at rest in the air: reaches a 75 m net in  28.2 s at  3.5 m/s
+     from  70 m, circling anti: reaches a 75 m net in  52.0 s at  3.2 m/s
+     from  75 m, at rest in the air: reaches a 150 m net in  31.4 s at  6.7 m/s
+     from 100 m, at rest in the air: reaches a 150 m net in  19.9 s at  6.0 m/s
+     from 140 m, circling anti: reaches a 150 m net in  38.6 s at  5.7 m/s
+     no net, from 75 m: reaches the Hollow floor in 179 s at 37.7 m/s (a 73 m fall on Earth)
+   a net at 75 m the whole length: 1.93 km², 58–97 t at 30–50 g/m²
+   a net at 150 m the whole length: 3.86 km², 116–193 t at 30–50 g/m²
+
+4. COLLISIONS: energy shared, ½ (m/2) v²
+   closing at  0.5 m/s:      4 J
+   closing at  1.0 m/s:     18 J
+   closing at  2.0 m/s:     72 J
+   closing at  4.0 m/s:    288 J
+   closing at  8.0 m/s:   1152 J
+   closing at 16.0 m/s:   4608 J
+
+5. HOW MANY AT ONCE
+   Spindle to 75 m: 7.25e+07 m³; to 110 m: 1.56e+08; to 150 m: 2.9e+08
+   both flying halls: 1.06e+07 m³; the band 50–75 m: 4.03e+07 m³ (56%); 50–150 m: 2.58e+08 m³ (2,576,106 at 100 m³)
+    50 m³ each (3.7 m between centres): Spindle  1,449,060   halls  212,058   band  805,033   to 110 m  3,117,088   to 150 m  5,796,238
+   100 m³ each (4.6 m between centres): Spindle    724,530   halls  106,029   band  402,517   to 110 m  1,558,544   to 150 m  2,898,119
+   200 m³ each (5.8 m between centres): Spindle    362,265   halls   53,014   band  201,258   to 110 m    779,272   to 150 m  1,449,060
+   free flight at 3.5 m/s, any direction (closing ~4.7 m/s, ~30 m of warning to dodge):
+      2,000 m³ each:  59.4 would-be collisions an hour a flyer; halls hold 5,301
+     10,000 m³ each:  11.9 would-be collisions an hour a flyer; halls hold 1,060
+     20,000 m³ each:   5.9 would-be collisions an hour a flyer; halls hold 530
+   neighbours circling anti 4 m apart in radius differ by 0.23 m/s
+
+6. WHO GETS TO FLY (night net at 75 m, then at 150 m; halls by day at 75 m)
+   net at 75 m: lamp-night 13 h × 724,530 + day 11 h × 70,000 = 10.2 M flyer-hours a day
+     per resident: 21 min a week, 19 h a year
+     18:00–23:00 only: 7.6 min a week, an hour every 7.9 weeks
+     the Long Flight, one Length at 2.5 m/s = 27 min, 22:00 to lamp-dawn (8 h):
+       100 m³ each: 12.7 M fly (one resident in 15.7); 442 riders a second each way, 35 channels a wall at 12.6 a channel
+        50 m³ each: 25.4 M fly (one resident in 7.9); 884 riders a second each way, 70 channels a wall at 12.6 a channel
+   net at 150 m: lamp-night 13 h × 2,898,119 + day 11 h × 70,000 = 38.4 M flyer-hours a day
+     per resident: 81 min a week, 70 h a year
+     18:00–23:00 only: 30.4 min a week, an hour every 2.0 weeks
+     the Long Flight, one Length at 2.5 m/s = 27 min, 22:00 to lamp-dawn (8 h):
+       100 m³ each: 50.9 M fly (one resident in 3.9); 1767 riders a second each way, 140 channels a wall at 12.6 a channel
+        50 m³ each: 101.8 M fly (one resident in 2.0); 3534 riders a second each way, 280 channels a wall at 12.6 a channel
+   lift-limited: 35 channels a wall carry 442 a second, 12.7 M a night; a full 150 m Spindle then turns over every 109 min
+   lift-limited: 70 channels a wall carry 884 a second, 25.5 M a night; a full 150 m Spindle then turns over every 55 min
+
+7. THE DUSK: the line dims linearly over 3 h; 7.3 kW/m² at 75 m at full sun, ∝ 1/distance
+   at a seventh: kW/m² at 10 m 7.82, 50 m 1.56, 75 m 1.04
+   at 2%: kW/m² at 10 m 1.09, 50 m 0.22, 75 m 0.15
+   ≤1 kW/m² at 10 m from the spar below 1.8%: 3 min before the line is out (a seventh: 26 min)
+
+8. A FULL SPINDLE DRAGS ITS AIR (everyone circling anti at ωr, 100 m³ each)
+   net at 75 m: crowd torque 1.99e+07 N m; alone it would stop the column turning in 233 s
+     mixing at the net, C_f = 0.003: the column turns 71% slower than the drum; 3.1 m/s of anti wind at the net
+     mixing at the net, C_f = 0.01: the column turns 58% slower than the drum; 2.5 m/s of anti wind at the net
+   net at 150 m: crowd torque 6.37e+08 N m; alone it would stop the column turning in 117 s
+     mixing at the net, C_f = 0.003: the column turns 78% slower than the drum; 6.7 m/s of anti wind at the net
+     mixing at the net, C_f = 0.01: the column turns 66% slower than the drum; 5.7 m/s of anti wind at the net

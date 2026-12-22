@@ -42,6 +42,8 @@ export function createVoice(eng, dry, wet) {
   if (wet) { const w = ctx.createGain(); w.gain.value = 0.3; lp.connect(w); w.connect(wet); }
   const states = new Map();
   const rnd = eng.rnd;
+  // a drum's or a region's way of speaking: talk (0..1, how many phrases are voiced), pitch, range (of the melody)
+  const V = { talk: 1, pitch: 1, range: 1 };
 
   function say(profile, ch, t) {
     if (!ch || ch.length === 0) return;
@@ -50,18 +52,19 @@ export function createVoice(eng, dry, wet) {
     const tname = TIMBRE[profile.timbre] ? profile.timbre : 'warm';
     const T = TIMBRE[tname];
     const speed = clamp(profile.speed || 1, 0.4, 2.5);
-    const pitch = clamp(profile.pitch || 1, 0.4, 2.5);
+    const pitch = clamp((profile.pitch || 1) * V.pitch, 0.4, 2.5);
     const key = tname + '|' + pitch;
     let S = states.get(key);
     if (!S) { S = { last: -1, walk: 0, run: 0, n: 0 }; states.set(key, S); }
     if (S.last >= 0 && t - S.last < 0.07 / speed && t >= S.last) return;
-    if (S.last < 0 || t - S.last > 0.6) { S.run = 0; S.walk = (rnd() - 0.3) * 2; }
+    if (S.last < 0 || t - S.last > 0.6) { S.run = 0; S.walk = (rnd() - 0.3) * 2; S.mute = V.talk < 1 && rnd() >= V.talk; }
     S.last = t; S.run++; S.n++;
+    if (S.mute) return;
 
     // pitch: a random walk in semitones pulled back to the centre, falling gently across a run
     S.walk = S.walk * 0.8 + (rnd() - 0.5) * 2.8;
     const decl = -Math.min(2.4, S.run * 0.11);
-    const semi = clamp(S.walk + decl, -5, 5);
+    const semi = V.range === 1 ? clamp(S.walk + decl, -5, 5) : clamp((S.walk + decl) * V.range, -5 * V.range, 5 * V.range);
     let f0 = T.f0 * pitch * Math.pow(2, semi / 12);
     if (T.jitter) f0 *= 1 + (rnd() - 0.5) * T.jitter;
 
@@ -132,7 +135,9 @@ export function createVoice(eng, dry, wet) {
     lp.frequency.setTargetAtTime(T.lp, t, 0.01);
   }
 
-  return { say };
+  function style(v) { if (!v) return V; for (const k in V) if (typeof v[k] === 'number') V[k] = v[k]; return V; }
+
+  return { say, style };
 }
 
 // ------------------------------------------------------------ walla talkers (offline)

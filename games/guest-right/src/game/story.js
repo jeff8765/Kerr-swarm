@@ -1,9 +1,6 @@
 // Story machinery: the journal (threads, things found, people met, customs seen, cards), what the player carries,
 // conversations written as small scripts, and saving. The words live in src/content/; this file only runs them.
-import { ITEMS } from '../content/items.js';
-import { CAST } from '../content/cast.js';
-import { DISCOVERIES } from '../content/discoveries.js';
-import { CUSTOMS } from '../content/customs.js';
+import { ITEMS, CAST, DISCOVERIES, CUSTOMS } from '../core/content.js';
 
 // A conversation node (src/content/dialogue/*.js exports arrays of these, keyed by cast id):
 //   { id, when: { day, days: [..], flag, notFlag, has (item), hours: [from, to], place (zone place id) } | (game) => bool,
@@ -96,7 +93,8 @@ export function setupStory(game) {
       while (i < sc.length && guard++ < 500) {
         const x = sc[i]; i++;
         if (x.t !== undefined) {
-          const who = speaker(x.s || owner); const c = CAST[x.s || owner];
+          const told = x.s === '' || x.s === null;   // s: '' is narration: said under no name, in no voice
+          const who = told ? null : speaker(x.s || owner); const c = told ? null : CAST[x.s || owner];
           const line = typeof x.t === 'function' ? String(x.t(game)) : x.t;
           if (game.ui) await game.ui.say(who, [line], { onChar: (ch) => { if (game.audio && c && c.voice) game.audio.voice(c.voice, ch); else if (game.audio && (x.s === 'you')) game.audio.voice({ pitch: 1.1, speed: 1, timbre: 'bright' }, ch); } });
         } else if (x.choice) {
@@ -180,13 +178,24 @@ export function setupStory(game) {
   game.saveGame = () => {
     const p = game.player; if (!p.frame || !game.started) return;      // never from the title screen: it stands in the court at dusk
     if (p.mode === 'fly' || (game.cab && game.cab.riding)) return;       // nor from the air or a cab: there is nowhere to come back to
-    save.set('where', { frame: p.frame.id, x: p.pos.x, y: p.pos.y, z: p.pos.z, yaw: p.yaw, day: game.clock.day, minutes: game.clock.minutes });
+    if (p.locked) return;                                                // nor while a ride has hold of you (a slide, a car on the loop, a rope ferry)
+    const where = { frame: p.frame.id, x: p.pos.x, y: p.pos.y, z: p.pos.z, yaw: p.yaw, day: game.clock.day, minutes: game.clock.minutes };
+    // a place that is built when you go there has to be built again before you can come back to it
+    const region = game.regions ? game.regions.ofFrame(p.frame.id) : null; if (region) where.region = region;
+    save.set('where', where);
     persist();
   };
-  game.loadGame = () => {
+  // Resolves to true if the player was put back where they were (the caller starts them at the station otherwise).
+  game.loadGame = async () => {
     const w = save.get('where', null); if (!w) return false;
-    const f = game.world.frames.get(w.frame); if (!f) return false;
-    game.player.place(f, w.x, w.y + 0.05, w.z, w.yaw); game.clock.day = w.day; game.clock.minutes = w.minutes; return true;
+    try {
+      if (w.region && game.regions) await game.regions.load(w.region);
+      let f = game.world.frames.get(w.frame);
+      if (!f && game.city && game.city.layerOfId(w.frame) >= 0) f = game.city.frame(game.city.layerOfId(w.frame));
+      if (!f) return false;
+      if (game.city && game.city.ensureAt) await game.city.ensureAt(f, w.x, w.z);
+      game.player.place(f, w.x, w.y + 0.05, w.z, w.yaw); game.clock.day = w.day; game.clock.minutes = w.minutes; return true;
+    } catch (e) { console.error('[save] could not go back to where you were: ' + (e && e.stack ? e.stack : e)); return false; }
   };
   game.hasSave = () => !!save.get('where', null);
   game.newGame = () => { for (const k of ['flags', 'items', 'found', 'met', 'customs', 'threads', 'said']) for (const q in st[k]) delete st[k][q]; st.cards.length = 0; persist(); save.remove('where'); save.remove('wallet'); game.wallet.kwh = 21.6; };
