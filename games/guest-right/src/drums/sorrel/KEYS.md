@@ -185,3 +185,5 @@ Not used: a weighted `centre` list (every region's centre is `lidhall`; its six 
 
 Days Wednesday, Thursday, Friday; arrival day 1 at 08:12 (`start: [1, 8.2]`). The Turns Board text for each day is in
 section 8; day one's is in `setting.js` (`TURNS_BOARD`).
+
+`shop.shoes` (the Crew Rows' shoe mender, place `sorrel-shoes`) is in the mix but has no design in section 5; it is built in `lots_own_small.js`.
