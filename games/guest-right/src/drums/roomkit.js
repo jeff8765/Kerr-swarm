@@ -338,6 +338,7 @@ export function drumMiddle(key, spec, build) {
     c.round = true; furnish(c);
     // a round of its own over the court's crossing
     if (spec.round !== false) c.struct(() => { const g = c.g, r = Math.min(c.R, spec.r || 5.2), ring = (a, b, y) => c.lathe(c.cu, c.cq, [[a, y], [b, y]], { segs: 48, capTop: false, capBottom: false }), f = c.st.floor; g.mat(f[0], f[1]); c.lathe(c.cu, c.cq, [[r, 0.014], [0, 0.014]], { segs: 48, capBottom: false }); g.mat('mosaic', c.st.dado); ring(r + 0.35, r, 0.0145); g.mat('cast', '#c09a4c', { rough: -0.2 }); ring(r + 0.4, r + 0.35, 0.0155); });
+    if (spec.place) s.zoneBox({ id: lot.id, place: spec.place, box: [x0, -0.5, z0, x1, 5, z1], name: capital(c.title), sub: spec.line || m.info.name, ambience: 'court', reverb: 'open' });
     await build(c); await T();
   }, spec.paint ? { paint: true } : undefined);
 }
