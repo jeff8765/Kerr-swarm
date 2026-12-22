@@ -163,6 +163,8 @@ function context(s, lot, plan, game, L, mirrored) {
     const a = asks[pick - 1]; if (typeof a[1] === 'function') return a[1](gm);
     return tell(gm, who, a[1]);
   });
+  // something to buy, as one of a talk's asks: c.sell('A bun', 0.4, ['"Warm."'], { broke, sfx, done })
+  c.sell = (label, kwh, lines, o = {}) => [label, (gm) => { if (!c.pay(gm, kwh, o.what || label)) return tell(gm, o.who || c.first, [o.broke || '"Not today, by the look of it. It will keep."']); const k = c.bump('sold ' + label); if (o.sfx) c.sfx(gm, o.sfx, o.at ? o.at[0] : W / 2, 1, o.at ? o.at[1] : D / 2); if (o.done) o.done(gm, k); return tell(gm, o.who || c.first, typeof lines === 'function' ? lines(k) : lines); }, kwh];
   // a person at a post, when the place is open
   c.staff = (type, u, q, a, tags) => { if (c.open) c.spot(type, u, 0, q, a, tags); };
   // a seat the player may take
