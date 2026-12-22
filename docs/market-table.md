@@ -1,6 +1,6 @@
 # The market table
 
-*Food system proposal, 14 Dec 2026. A refit for one nation drum in the mature Shade, with seven dinners and a scene in Chervil. See food-system.md for the three tiers, cuisine.md for ingredient prices and daily-life.md for the household bill. Figures are per person unless marked otherwise.*
+*Design notes, 14 Dec 2026. Jeff's decision of 22 Dec 2026: the refit, the seven dinners, ~300 W for a varied week and the 330 W average are canon. The direct Mill is not proven, and 225 W is its target. A refit for one nation drum in the mature Shade, with seven dinners and a scene in Chervil. See food-system.md for the three tiers, cuisine.md for ingredient prices and daily-life.md for the household bill. Figures are per person unless marked otherwise.*
 
 At a hall in Chervil they bring round a tray of cucumbers. One cook wants his whole, to crack under the flat of a knife. Another wants the skins in long ribbons and will take all the crooked ones. The broth cook has already bought the middles. Between them they take the tray.
 
@@ -10,7 +10,7 @@ Plan for **about 300 W a head** for an everyday week in a refitted hall, includi
 
 ## Three numbers for the same drum
 
-- **225 W for bulk synthesis.** The factory takes concentrated carbon dioxide, water, nitrogen gas and minerals and delivers the ingredients for a 2,400 kcal test ration. The central calculation gives 222 W. It stops before distribution, cooking, plate waste and habitat recovery.
+- **225 W for bulk synthesis, the direct Mill's target.** No drum has reached it. The factory takes concentrated carbon dioxide, water, nitrogen gas and minerals and delivers the ingredients for a 2,400 kcal test ration. The central calculation gives 222 W. It stops before distribution, cooking, plate waste and habitat recovery.
 - **About 300 W for a varied diet.** Start again with the hall’s 2,220 kcal menu. Preserve 80 g of protein and 30 g of fibre every day. The direct Mill calculation gives **302 W** including the rest of the food, waste and services. The existing ingredient prices give **293 W** for the same meals. The two estimates bracket the planning figure.
 - **330 W for the Shade.** This is the line in the 2 kWe life. Drums differ, kitchens miss their targets and people give feasts. The average includes the commons’ 230 W food credit and another 100 W from wallets. Add neither of the first two figures to it.
 
@@ -135,7 +135,9 @@ The Mill figure deserves particular scrutiny. A mole of starch repeats holds abo
 
 ## The direct Mill
 
-Keep methanol for storage and the lines that need it. For the steady load, try making the carbon skeletons at the oxidation state the food needs. A separate set of reusable catalysts assembles starch, oils and proteins. Make the proteins a cook actually wants to set, stretch or whip. Keep the living mycelium, fruit, cultivated fats, DHA and Garden. This is the speculative part of the proposal.
+The Shade's engineers are still trying to prove this one. The refit doesn't wait for it: the halls cook from the methanol Mill and the Vats at the ingredient prices above.
+
+Keep methanol for storage and the lines that need it. For the steady load, try making the carbon skeletons at the oxidation state the food needs. A separate set of reusable catalysts assembles starch, oils and proteins. Make the proteins a cook actually wants to set, stretch or whip. Keep the living mycelium, fruit, cultivated fats, DHA and Garden. This is the speculative part.
 
 **At the plant gate**, the test ration supplies 383 g digestible carbohydrate, 38 g fibre, 66⅔ g fat and 60 g protein. Count 2 kcal/g for 14 g of fermentable fibre here only. That gives 2,400 kcal, or 2.789 kWh. With nitrogen gas as the source, the products require 2.671 kAh of charge and 0.507 kWh of activation work before losses. At the central assumptions the daily electricity bill in kWh is
 

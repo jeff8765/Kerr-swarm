@@ -4,15 +4,15 @@
 
 ## Summary
 
-**The mature Shade budgets 330 W a head for food, kitchens, air and water** (daily-life.md). The proposed refit of 14 Dec 2026 fits inside that budget. Each figure answers a different question.
+**The mature Shade budgets 330 W a head for food, kitchens, air and water** (daily-life.md). The refit of 14 Dec 2026 (adopted 22 Dec 2026, Jeff's decision) fits inside that budget. Each figure answers a different question.
 
 | What is being planned | Electricity per person |
 |---|---:|
-| Bulk ingredients for a 2,400 kcal reference ration, at the plant gate | **225 W** |
+| Bulk ingredients for a 2,400 kcal reference ration, at the plant gate: the target for a direct Mill, not yet proven | **225 W** |
 | A varied 2,220 kcal day with 200 g fresh, including losses and services | **~300 W** |
 | Average across the Shade, including feasts and differences between drums | **330 W** |
 
-The [market table](market-table.md) works through the three figures. A direct Mill at the central assumptions takes 222 W for the bulk test, about 52% of electricity reaching food, and 302 W for the varied day, about 36%. The same meals priced ingredient by ingredient at cuisine.md’s best rates come to 293 W. Keep the existing Mill and Vat price lists for individual purchases. Only the 330 W average enters the swarm power budget.
+The [market table](market-table.md) works through the three figures. The direct Mill is still being proved in the Shade. At the central assumptions it takes 222 W for the bulk test, about 52% of electricity reaching food, and 302 W for the varied day, about 36%. The same meals priced ingredient by ingredient at cuisine.md’s best rates come to 293 W. Keep the existing Mill and Vat price lists for individual purchases. Only the 330 W average enters the swarm power budget.
 
 ### Earlier plant estimates
 
