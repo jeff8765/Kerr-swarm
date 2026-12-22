@@ -54,5 +54,6 @@
   "places/lm_axle_front.js",
   "places/lm_glide.js",
   "places/story.js",
-  "places/story_drum.js"
+  "places/story_drum.js",
+  "drums/chervil/lots_own.js"
 ]

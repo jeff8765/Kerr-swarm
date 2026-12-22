@@ -131,6 +131,11 @@ export const PLACES = {
     sub: 'Sorrel · the Hour\'s club for the Round',
     blurb: 'The Hour\'s banner on the end wall and beside it the overhead Hour\'s banner, upside down. A records board in three columns, AXIS, SPIN, ANTI, and a treadle track along the axis wall.',
   },
+  'sorrel-shoes': {
+    name: 'a shoe mender', sign: 'SHOES', area: 'city', kind: 'shop',
+    sub: 'Sorrel · soled while you wait, in your socks',
+    blurb: 'A wall of wooden lasts, a pair for every household that asks, and a shelf of soled shoes with tickets. In the Crew Rows the sled boots stand in sixes, crimson underneath.',
+  },
   'sorrel-warmfloor': {
     name: 'a Warm Floor', sign: 'WARM FLOOR', area: 'city', kind: 'room',
     sub: 'Sorrel · shoes off, socks on',

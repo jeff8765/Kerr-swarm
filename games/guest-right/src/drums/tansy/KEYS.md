@@ -41,13 +41,13 @@ Hartsease (Copythorpe, holdings, decks 52 to 57, Ring Five; middle `runnerbed`, 
 `tansy-rain` is beside it). `2:0:6` Strainhouse (stacks: Library Walk and `tansy-house`). `0:12:3` Coopside and
 `0:18:3` Runnerfield (lines: the Henhouse, `tansy-hens`). `52:0:8` Cuffmark (faircopy: `tansy-cuffmark`).
 
-## Lot keys the mixes name that nobody has built yet
+## Lot keys the mixes name (all built)
 
 They matter most in this order: **`centre.househall`** (every Houses block, and the home block), **`centre.registerhall`**
 (Holdings, Stacks, Stayers: nearly four fifths of the Middle decks, half the Low), **`centre.boardhall`** (Lines and Packing: two fifths of the Low
 decks), **`centre.fairhall`** (seven in ten of the High decks), **`special.house`** (ten in a Houses block; the guest rooms
 the player sleeps in), **`special.copyroom`**, **`special.company`**, **`special.packhall`**, then the three middles.
-Until then each falls back to the plain hall, shop, room or special in the region's colours.
+All of these are built. The ones in `lots_own.js` use the room kit (`../roomkit.js`, `../roomkit_props.js`).
 
 Centres (section 5). The place records are in `content_world.js`:
 - `centre.registerhall`: bays of long tables, a hatch with lid racks, the register board at the court end (born, died,

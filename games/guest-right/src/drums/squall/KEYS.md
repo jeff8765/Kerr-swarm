@@ -33,7 +33,8 @@ items, tips), `content_chatter.js` (overheard lines).
 Measured shares by band (quarters): Low quays 20, walks 37, calms 15, rows 28; Middle calms 25, rows 49, plots 16,
 walks 7, shore 3; High plots 43, shore 35, calms 12, rows 10. The design's table: within a few points everywhere.
 
-## Lot keys the mixes name that nobody has built yet (section 5)
+## Lot keys the mixes name (section 5; all built)
+All of these are built. The ones in `lots_own_small.js` and `lots_own_large.js` use the room kit (`../roomkit.js`, `../roomkit_props.js`).
 Most blocks show these, so they matter most (marked ★):
 - ★ `centre.millroom`: the Mill Room (5.1). Every block in the Shore, Walks, Rows, Quays and Plots. Variants by region
   (`LOOK.region.id`): Shore rack at the door and a second sitting at 15:15; Plots seed library drawers; Quays clock with

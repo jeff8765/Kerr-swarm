@@ -38,8 +38,10 @@ export const profile = {
     { at: [56, 0, 16], region: 'heat', name: 'Backhithe' },             // deck 366, Ring Nine: Crew Street and the baths (§6.6)
     { at: [17, 0, 3], region: 'limewash', name: 'Serif Row' },          // decks 121 to 126: Plumbsett, Ama's home (§9)
     { at: [17, 6, 3], region: 'undercoat', name: 'Madderside' },        // walked through on the way to Serif Row (§9)
+    { at: [4, 12, 6], region: 'undercoat', name: 'Undertone' },         // decks 40 to 45: the Drab, on deck 44 (docs/merrow-rows.md)
   ],
   named: [
+    { at: [4, 12, 6], name: 'Low Yellow', xl: 'drab' },                 // deck 44: the Drab (docs/merrow-rows.md)
     { at: [0, 0, 3], name: 'Settleford', avenue: 'Cone Brae', street: 'Sieve Level', middle: 'leavingboard', centre: 'millroom',
       hall: 'Settleford Mill Room', cook: 'Dilys Okonjo',
       dish: ['red-roast mycelium', 'Roasted dark, the colour of burnt earth. The keeper says so every time.'] },

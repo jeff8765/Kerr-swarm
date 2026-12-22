@@ -47,11 +47,11 @@ its streets, deck 31), `32:20:9` Coin Yard and `32:26:9` Auction Walk (lots, ove
 `45:30:7` Lamplight Rise (middling, the foot of the Rise, deck 296, Ring Four), `45:36:7` Highmarket and `48:30:7`
 Gilding (gilt, off the Rise).
 
-## Lot keys the mixes name that nobody has built yet
+## Lot keys the mixes name (all built)
 
 They matter most in this order: **`centre.common`** (four regions in six: most blocks on the Low and Middle decks),
 **`room.meter`**, **`middle.tubtree`**, **`middle.board`**, **`special.lotshall`**, **`shop.hours`**, then the rest.
-Until each is built it falls back to the plain hall, room, shop, special or the court's tables, in the region's colours.
+All of these are built. The ones in `lots_own_small.js` and `lots_own_large.js` use the room kit (`../roomkit.js`, `../roomkit_props.js`).
 
 Centres (section 5):
 - `centre.common`: the Common. The Mill table three times a day (08:00, 13:00, 18:00), lidded pots on a long counter,

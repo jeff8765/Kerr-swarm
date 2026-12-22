@@ -230,6 +230,11 @@ export const PLACES = {
     blurb: "Sickles in canvas sleeves on pegs, a bench where the keeper sets edges, a basket of knee pads, and a rack of stakes painted grain gold with an oat green band, numbered on the bottom.",
   },
 
+  'spelt-bootroom': {
+    name: 'the Boot Room', sign: 'THE BOOT ROOM', area: 'city', kind: 'room', sub: 'Latchgate · deck 118 · 0.84 g',
+    blurb: 'A house for people who did not go. The Short Road is a wander year that never leaves the drum: three nights in a block where you know nobody, then on to another. A map with a pin for every block, 1,206 spoons, and no bread.',
+  },
+
   // ---- court middles (section 5)
   'spelt-stakeplot': {
     name: 'a court plot', sign: 'COURT PLOT', area: 'city', kind: 'atrium', sub: 'barley · first ear to the youngest child',

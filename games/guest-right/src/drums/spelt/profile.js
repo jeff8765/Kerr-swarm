@@ -205,12 +205,14 @@ export const profile = {
     { at: [5, 0, 3], region: 'late', name: 'Lamplate' },               // the late hall and Isaura's flat, deck 47
     { at: [54, 0, 3], region: 'seedrows', name: 'Stookfield' },        // Wenonah's flat, deck 344
     { at: [51, 0, 3], region: 'givenback', name: 'Second Draw' },      // the nearest Given-Back to home, High decks
+    { at: [16, 12, 3], region: 'settles', name: 'Latchgate' },         // decks 115 to 120: the Boot Room, on deck 118 (docs/merrow-rows.md)
   ],
   named: [
     { at: [0, 0, 3], name: 'Larkgarth', avenue: 'Lark Brae', street: 'Couche Drill', hall: 'The Larkgarth Crock Hall', cook: 'Ysolde Kalnins',
       // section 8: Larkgarth Court has a stakeplot in the middle; its centre is a crock hall; its hatch is Lomas's, on the corner
       middle: 'stakeplot', centre: 'crockhall',
       dish: ['homecoming breakfast', 'For a wanderer home this week: a little of everything the hall makes, and the table stands while they eat.'] },
+    { at: [16, 12, 3], name: 'Heelbury', xl: 'bootroom' },             // deck 118: the Boot Room (docs/merrow-rows.md)
     { at: [0, 1, 3], name: 'Couchebury' },                             // Dov's parents' block, Larkgarth's neighbour
   ],
   centreNames: ['{block} Crock Hall', 'The {avenue} Crock Hall', "{first}'s Crock Hall", 'The Crock Hall, {block}'],

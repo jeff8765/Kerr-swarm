@@ -62,7 +62,7 @@ Ringside, the Sittings, the Small Tables and the Lent Decks keep the drum's hour
 
 ## New lot keys (section 5)
 
-Nobody has built these yet; each falls back to the plain lot of its kind until it is registered. Most important first
+All built, in `lots_own.js`, with the shared room kit (`src/drums/roomkit.js`). Most important first
 (the share of blocks is from `plan.js` over a sample of 1,746 blocks).
 
 | key | what | where it appears | blocks | place record | design |

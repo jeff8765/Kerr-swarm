@@ -163,11 +163,16 @@ export const PLACES = {
   },
   'ochre-baths': {
     name: 'the crews\' baths', sign: 'THE BATHS', area: 'city', kind: 'room', sub: 'Crew Street · deck 366 · 0.51 g',
-    blurb: 'The retired crews\' pool under a barrel vault tiled with the River from memory, a tile for every shift worked: 831,660 set, 57,615 to go. The far end is still bare, with the drawing pinned up and a scaffold under it.',
+    blurb: 'The retired crews\' pool under a barrel vault tiled with the River from memory, a tile for every shift worked by Crew Street\'s retired hands: 831,660 set, 57,615 to go. The far end is still bare, with the drawing pinned up and a scaffold under it.',
   },
   'hollow': {
     name: 'the Hollow', sign: '', area: 'hollow', kind: 'lawn', sub: 'Ochre · the works, the pigment gardens and Settle Water',
     blurb: 'Lawns with the grinders\' works scattered over them, rinse channels running each works\' colour to the lakes, pigment gardens in bands, the Umber Wood under the chart wall and the Pale Wood under the white one.',
+  },
+
+  'ochre-drab': {
+    name: 'the Drab', sign: 'THE DRAB', area: 'city', kind: 'room', sub: 'Undertone · deck 44 · 0.94 g',
+    blurb: 'A billiard hall under old sodium lamps, where every colour is a shade of the same drab. One minute of white to learn twelve balls by, and then they are potted round the colour wheel from memory, each called aloud.',
   },
 
   // ---- the home block and the story's rooms (§8, §9)

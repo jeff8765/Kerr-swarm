@@ -44,8 +44,8 @@ The design's tilts by Ring and Hour are each region's `weight(q)` (see "The Hour
 
 ## New lot kinds (section 5)
 
-Most important first. Nobody has built these yet; until they are registered each falls back to the plain lot of its
-kind, and the sweep lists them.
+Most important first. All are built, in `lots_own_small.js` and `lots_own_large.js`, with the room kit
+(`../roomkit.js`, `../roomkit_props.js`).
 
 | key | what | where it appears | design |
 |---|---|---|---|
@@ -185,3 +185,5 @@ Not used: a weighted `centre` list (every region's centre is `lidhall`; its six 
 
 Days Wednesday, Thursday, Friday; arrival day 1 at 08:12 (`start: [1, 8.2]`). The Turns Board text for each day is in
 section 8; day one's is in `setting.js` (`TURNS_BOARD`).
+
+`shop.shoes` (the Crew Rows' shoe mender, place `sorrel-shoes`) is in the mix but has no design in section 5; it is built in `lots_own_small.js`.
