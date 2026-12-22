@@ -19,6 +19,7 @@ import { FIN } from '../places/street_parts.js';
 import { deckRadius } from '../core/drum.js';
 import { GIVEN, FAMILY } from '../core/content.js';
 import { Rng, mixHex, shadeHex } from '../core/util.js';
+import { furnish } from './roomkit_props.js';
 
 export function hhmm(h) { const m = Math.round((((h % 24) + 24) % 24) * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
 export function within(h, a, b) { const x = ((h % 24) + 24) % 24, p = a % 24, q = b % 24; if (b - a >= 24) return true; return p <= q ? x >= p && x < q : x >= p || x < q; }
@@ -253,7 +254,7 @@ export function drumLot(key, spec, build) {
         if (spec.works !== false) ceilingWorks(RL, H, { beam: mixHex(st.wood, st.wall, 0.3), duct: mixHex('#a9a49a', st.wall, 0.4), side: seed & 8 ? 'hi' : 'lo', beamD: 0.12 });
       }
       await T(); T0.lap('shell');
-      await build(c);
+      furnish(c); await build(c);
       await T(); T0.lap('built');
       if (!c.open && hrs) {
         c.det(() => { c.mat('paper', '#efe6cf'); c.box(c.door - 0.16, 1.4, 0.34, c.door + 0.16, 1.62, 0.35); });
@@ -303,7 +304,7 @@ export function drumCentre(key, spec, build) {
       const mid = c.bays[Math.floor(c.bays.length / 2)];
       c.sign({ kind: 'fascia', text: info.hall.toUpperCase(), sub: R(spec.sub), palette: st.sign }, mid.um, 3.02, -0.08, [0, -1], { w: 4.2, h: 0.42, glow: 0.9 });
       await T(); T0.lap('shell');
-      await build(c);
+      furnish(c); await build(c);
       await T(); T0.lap('built');
       if (!c.pathed) c.lanes([1.4], 1, W - 1);
       s.zoneBox({ id: lot.id, place: spec.place, box: [lot.x0, -0.5, lot.z0, lot.x1, Math.max(H, 3.4), lot.z1], name: info.hall, sub: info.name + ' · ' + (c.open ? R(spec.line) || info.dish[0] : 'shut till ' + hhmm(hrs[0])), ambience: spec.ambience || 'hall', reverb: spec.reverb || 'hall', cell: info.key, headroom: H - 0.3 });
