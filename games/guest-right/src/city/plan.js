@@ -216,6 +216,10 @@ export function planCell(L, i, j) {
     });
   }
 
+  // a named block's own large room (PROFILE.named: xl): whatever big special the block drew becomes that one. Drawn last, and
+  // with nothing taken from the block's dice, so no other block changes.
+  if (info.xl) { const l = lots.find((x) => x.kind === 'special' && x.size === 'xl'); if (l) { delete l.name; delete l.sign; delete l.sub; l.special = info.xl; named(l); } else console.error('[plan] ' + info.name + ' has no large lot for ' + info.xl); }
+
   // ---- the ways out, and who is there
   const nb = (di, dj) => { const jj = j + dj; if (jj < J_MIN || jj > J_MAX) return { open: false, cap: dj < 0 ? 'front' : 'back' }; const c = cellInfo(L, wrapI(L, i + di), jj); return { open: true, name: c.name, built: c.built, cell: { L, i: c.i, j: jj } }; };
   const exits = { spin: nb(1, 0), anti: nb(-1, 0), back: nb(0, 1), front: nb(0, -1) };

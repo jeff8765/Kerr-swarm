@@ -63,7 +63,7 @@ export function cellInfo(L, i, j) {
   c = {
     key, L, i, j, si: signedI(L, i), seed, built: !!nm.built, arches: nm.arches || null,
     name: nm.name || gen, avenue: nm.avenue || av, street: nm.street || (stn === av ? 'Axis ' + pick(SL) : stn),
-    cook: nm.cook || cook, hall: '', dish: nm.dish || dish, pride, middle: nm.middle || null, centre: nm.centre || null,
+    cook: nm.cook || cook, hall: '', dish: nm.dish || dish, pride, middle: nm.middle || null, centre: nm.centre || null, xl: nm.xl || null,
     quarter: quarter.name, quarterKey: quarter.key, region, regionId: region.id, look: quarter.look, drum: WORDS.drum,
     d0: ly.d0, d1: ly.d1, decks: ly.n, rho0: ly.rho0, g: ly.g, band: ly.band, bandName: BAND_NAMES[ly.band], ring: ringOfCell(j), ringName: RINGS[ringOfCell(j) - 1],
     x: ctr.x, z: ctr.z, pitch: ly.pitch, style: r.i(0, 5), people: 2400 + r.i(0, 1200),

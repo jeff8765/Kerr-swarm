@@ -257,7 +257,7 @@ export function drumLot(key, spec, build) {
         await bigFront(L, lot, { door: [p0, dw, 2.6], wins, sill: 0.8, top: 2.45, fin: Object.assign({}, FIN[(info.style + 1) % FIN.length]), frame: st.frame, inner: wall, hInner: H, fascia, fasciaW: Math.min(4.6, c.W * 0.2) }, T);
         c.pools = spec.pools ? spec.pools(c) : null; floorWith(c, L, c.W, 0.27, c.D, st, c.pools); L.ceiling(0, 0.27, c.W, c.D, H, st.ceil[0], st.ceil[1]);
         L.wallQ(0.08, 0.27, c.D, 0, H, wall); L.wallQ(c.W - 0.08, 0.27, c.D, 0, H, wall); L.wallP(c.D - 0.08, 0, c.W, 0, H, wall);
-        L.glowBox(0, 0, 0.27, c.W, H, c.D, gl);
+        c.glow = L.glowBox(0, 0, 0.27, c.W, H, c.D, gl);       // a room may change its own glow while it stands (the Drab's white minute)
         if (spec.works !== false) beams(c, H, st);
       } else {
         const RL = roomLocal(s, lot, T), dp = c.door = c.W > 11 ? 2.4 : 1.6, wq = dp + 1.5;
