@@ -132,7 +132,7 @@ function context(s, lot, plan, game, L, mirrored) {
     const seats = o.seats === undefined ? Math.max(1, Math.floor(w / 0.75)) : o.seats, wood = o.wood || c.st.wood;
     c.prop('table', u, 0, q, 0, o.round ? { round: true, w, h: o.h || 0.74, wood } : { w, d, h: o.h || 0.74, wood, legs: o.legs || 'trestle', top: o.top }, { noSpots: true });
     if (o.round) { for (let k = 0; k < seats; k++) { const a = k / seats * Math.PI * 2 + 0.4, x = u + Math.sin(a) * (w / 2 + 0.34), z = q + Math.cos(a) * (w / 2 + 0.34); c.chair(x, z, a + Math.PI, o); } return; }
-    for (const sd of [-1, 1]) { if (o.side && o.side !== sd) continue; for (let k = 0; k < seats; k++) c.chair(u - w / 2 + (k + 0.5) * w / seats, q + sd * (d / 2 + 0.28), sd < 0 ? 0 : Math.PI, o); }
+    for (const sd of [-1, 1]) { if (o.side === 1 || o.side === -1 ? o.side !== sd : false) continue; for (let k = 0; k < seats; k++) c.chair(u - w / 2 + (k + 0.5) * w / seats, q + sd * (d / 2 + 0.28), sd < 0 ? 0 : Math.PI, o); }
   };
   c.chair = (u, q, a, o = {}) => { c.prop('chair', u, 0, q, a, { wood: o.chair || shadeHex(c.st.wood, 0.85), back: o.back || 'slat' }, { noSpots: true }); if (c.open && (o.fill === undefined || r.f(0, 1) < o.fill)) c.spot('sit', u, 0.46, q, a, o.tags); };
   c.bench = (u, q, a, w, o = {}) => { c.prop('bench', u, 0, q, a, { w: w || 1.6, back: o.back !== false, wood: o.wood || c.st.wood }, { noSpots: true }); if (c.open) for (let k = 0; k < Math.floor((w || 1.6) / 0.7); k++) { const t = -(w || 1.6) / 2 + 0.4 + k * 0.7; if (k % 2 === 0 || o.full) c.spot('sit', u + Math.cos(a) * t, 0.46, q - Math.sin(a) * t, a, o.tags); } };
