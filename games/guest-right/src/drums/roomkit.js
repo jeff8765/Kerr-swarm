@@ -44,7 +44,7 @@ function context(s, lot, plan, game, L, mirrored) {
     hour: game.clock ? game.clock.hours : 13, day: game.clock ? game.clock.day : 1, radius: deckRadius(info.d0),
     pal: Object.assign({}, PALETTES[(info.style + (seed & 1)) % PALETTES.length]), mix: mixHex, shade: shadeHex,
   };
-  c.g0 = info.g;
+  c.g0 = info.g; c.round = !!L.o.alongX;            // whether u runs round the drum (else it lies along the axis)
   const flipFaces = (o) => { if (!mirrored || !o || typeof o.faces !== 'string') return o; return Object.assign({}, o, { faces: o.faces.replace(/[pP]/g, (m) => (m === 'p' ? 'P' : 'p')) }); };
   c.mat = (m, t, o) => g.mat(m, t, o);
   c.box = (u0, y0, q0, u1, y1, q1, o) => L.box(lo(P(u0), P(u1)), y0, lo(q0, q1), hi(P(u0), P(u1)), y1, hi(q0, q1), flipFaces(o));
@@ -140,7 +140,10 @@ function context(s, lot, plan, game, L, mirrored) {
   // small lidded things standing on a surface
   c.cups = (u0, u1, y, q, n) => { for (let k = 0; k < n; k++) c.prop(k % 3 === 2 ? 'bowl' : 'cup', u0 + (u1 - u0) * (n < 2 ? 0.5 : k / (n - 1)), y, q + (k % 2 ? 0.07 : -0.05), k, { glaze: c.st.tints[k % c.st.tints.length], lid: c.st.tints[(k + 2) % c.st.tints.length] }, { noCollide: true }); };
   // lamps on a grid
-  c.lights = (kind, nu, nq, o = {}) => { for (let i = 0; i < nu; i++) for (let j = 0; j < nq; j++) c.lamp(kind, W * (i + 0.5) / nu, (o.y || c.H) - 0.03, 0.6 + (D - 0.8) * (j + 0.5) / nq, Object.assign({ drop: 0.5, K: c.st.K, range: Math.max(6, (W / nu) * 0.95) }, o, { power: (o.power || 1) * (c.open || c.dimOnly ? 1 : 0.12) })); };
+  c.lights = (kind, nu, nq, o = {}) => {
+    const hung = kind === 'globe' || kind === 'lantern', drop = o.drop || Math.max(0.5, c.H * 0.2), y = o.y || (hung ? c.H - drop : c.H - 0.03);
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nq; j++) { const u = W * (i + 0.5) / nu, q = 0.6 + (D - 0.8) * (j + 0.5) / nq, half = Math.min(2, W / nu * 0.35); c.lamp(kind, kind === 'strip' ? u - half : u, y, q, Object.assign({ K: c.st.K, range: Math.max(6, (W / nu) * 0.95) }, kind === 'strip' ? { to: [u + half, y, q] } : null, o, { drop, power: (o.power || 1) * (c.open || c.dimOnly ? 1 : 0.12) })); }
+  };
 
   // ---- things to do
   c.act = (u, y, q, radius, prompt, onUse, o) => L.interact(Object.assign({ p: P(u), q, y, radius, prompt, onUse }, o));
@@ -216,6 +219,13 @@ function styleOf(c, spec) {
     floor: R(spec.floor) || pal.floor, ceil: R(spec.ceil) || ['paint', mixHex(wall, '#ffffff', 0.45)], K: R(spec.K) || 3200, tints: R(spec.tints) || [dado, wall, frame, pal.awning[0], pal.awning[1]], awning: R(spec.awning) || pal.awning, sign: R(spec.sign) || pal.sign };
 }
 
+// the floor, with a hole for each pool in the list [[u0, q0, u1, q1], ...]
+function floorWith(c, L, W, q0, D, st, pools) {
+  if (!pools || !pools.length) { L.floor(0, q0, W, D, 0, st.floor[0], st.floor[1]); return; }
+  const cut = (lo, hi, i) => [...new Set([lo, hi].concat(...pools.map((p) => [p[i], p[i + 2]])))].filter((v) => v >= lo && v <= hi).sort((a, b) => a - b), us = cut(0, W, 0), qs = cut(q0, D, 1);
+  for (let j = 0; j + 1 < qs.length; j++) { let from = null; const qm = (qs[j] + qs[j + 1]) / 2; for (let i = 0; i < us.length; i++) { const um = i + 1 < us.length ? (us[i] + us[i + 1]) / 2 : -1, wet = um < 0 || pools.some((p) => um > p[0] && um < p[2] && qm > p[1] && qm < p[3]); if (!wet) { if (from === null) from = us[i]; } else if (from !== null) { const a = c.P(from), b = c.P(us[i]); L.floor(Math.min(a, b), qs[j], Math.max(a, b), qs[j + 1], 0, st.floor[0], st.floor[1]); from = null; } } }
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // A shop, a block's room or a large room
 // ---------------------------------------------------------------------------------------------------------------
@@ -242,7 +252,7 @@ export function drumLot(key, spec, build) {
         const dw = 2.4, dp = c.door = spec.door === 'mid' ? c.W / 2 : Math.min(c.W * 0.3, 7), p0 = c.P(dp) - dw / 2;
         const wins = spec.blind ? [] : windowsIn(0.8, p0 - 0.6, 1.7, 1.2).concat(windowsIn(p0 + dw + 0.6, c.W - 0.8, 1.7, 1.2));
         await bigFront(L, lot, { door: [p0, dw, 2.6], wins, sill: 0.8, top: 2.45, fin: Object.assign({}, FIN[(info.style + 1) % FIN.length]), frame: st.frame, inner: wall, hInner: H, fascia, fasciaW: Math.min(4.6, c.W * 0.2) }, T);
-        L.floor(0, 0.27, c.W, c.D, 0, st.floor[0], st.floor[1]); L.ceiling(0, 0.27, c.W, c.D, H, st.ceil[0], st.ceil[1]);
+        c.pools = spec.pools ? spec.pools(c) : null; floorWith(c, L, c.W, 0.27, c.D, st, c.pools); L.ceiling(0, 0.27, c.W, c.D, H, st.ceil[0], st.ceil[1]);
         L.wallQ(0.08, 0.27, c.D, 0, H, wall); L.wallQ(c.W - 0.08, 0.27, c.D, 0, H, wall); L.wallP(c.D - 0.08, 0, c.W, 0, H, wall);
         L.glowBox(0, 0, 0.27, c.W, H, c.D, gl);
         if (spec.works !== false) beams(c, H, st);
@@ -291,7 +301,7 @@ export function drumCentre(key, spec, build) {
       const ua = c.uC[0] + 0.5, ub = c.uC[1] - 0.5, bw = spec.bay || 3.3, gap = 0.85, n = Math.max(1, Math.floor((ub - ua + gap) / (bw + gap))), w = (ub - ua + gap) / n - gap;
       c.bays = []; for (let i = 0; i < n; i++) { const u0 = ua + i * (w + gap); c.bays.push({ u0, u1: u0 + w, um: u0 + w / 2 }); }
       const wo = { tint: st.wall, mat: st.wallMat, dado: { h: 1.1, mat: st.dadoMat, tint: st.dado }, skirt: shadeHex(st.dado, 0.6) };
-      L.floor(0, 0, W, D, 0, st.floor[0], st.floor[1]); L.ceiling(0, 0, W, D, H, st.ceil[0], st.ceil[1]);
+      c.pools = spec.pools ? spec.pools(c) : null; floorWith(c, L, W, 0, D, st, c.pools); L.ceiling(0, 0, W, D, H, st.ceil[0], st.ceil[1]);
       L.wallP(0.1, 0, W, 0, Math.max(H, 3.4), Object.assign({ t: 0.2 }, wo, { openings: c.bays.map((b) => ({ at: Math.min(c.P(b.u0), c.P(b.u1)), w: b.u1 - b.u0, h: 2.65 })) }));
       L.wallP(D - 0.1, 0, W, 0, H, Object.assign({ t: 0.2 }, wo)); L.wallQ(0.1, 0.2, D - 0.2, 0, H, Object.assign({ t: 0.2 }, wo)); L.wallQ(W - 0.1, 0.2, D - 0.2, 0, H, Object.assign({ t: 0.2 }, wo));
       L.glowBox(0, 0, 0, W, H, D, Object.assign({ sky: '#fff0da', ground: st.floor[1], power: c.open ? 0.48 : 0.2 }, R(spec.glow)));

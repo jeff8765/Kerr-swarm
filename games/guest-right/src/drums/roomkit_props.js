@@ -127,6 +127,30 @@ export function furnish(c) {
       if (o.lid) { g.mat('wood', mixHex(st.wood, '#e8d4ac', 0.3)); c.cyl(u, h, q, r + 0.02, 0.05, { segs: 20 }); c.box(u - 0.14, h + 0.05, q - 0.03, u + 0.14, h + 0.1, q + 0.03); } else { g.mat('glaze', o.liquid || tint(0), { rough: -0.5 }); c.cyl(u, h - 0.13, q, r - 0.05, 0.02, { segs: 20 }); } });
     c.solid(u - r * 0.85, 0, q - r * 0.85, u + r * 0.85, h, q + r * 0.85);
   };
+  // a pool let into the floor (give the same rectangle in the spec's `pools`, so that the floor has a hole for it)
+  c.pool = (u0, q0, u1, q1, o = {}) => {
+    const wy = o.water === undefined ? -0.12 : o.water, by = o.bottom || -1.3, below = o.below || '#9fd0d6', above = o.above || '#d5dcd8', cp = 0.28;
+    c.struct(() => {
+      g.mat(o.mat || 'tile', below); c.box(u0, by, q0 - 0.06, u1, wy, q0); c.box(u0, by, q1, u1, wy, q1 + 0.06); c.box(u0 - 0.06, by, q0, u0, wy, q1); c.box(u1, by, q0, u1 + 0.06, wy, q1); g.mat(o.mat || 'tile', shadeHex(below, 0.85)); c.box(u0, by - 0.02, q0, u1, by, q1);
+      g.mat(o.mat || 'tile', above); c.box(u0, wy, q0 - 0.06, u1, 0, q0); c.box(u0, wy, q1, u1, 0, q1 + 0.06); c.box(u0 - 0.06, wy, q0, u0, 0, q1); c.box(u1, wy, q0, u1 + 0.06, 0, q1);
+      g.mat(o.copeMat || 'stone', o.cope || '#8f989a'); c.box(u0 - cp, -0.05, q0 - cp, u1 + cp, 0.02, q0 + 0.04, { bevel: 0.012 }); c.box(u0 - cp, -0.05, q1 - 0.04, u1 + cp, 0.02, q1 + cp, { bevel: 0.012 }); c.box(u0 - cp, -0.05, q0 + 0.04, u0 + 0.04, 0.02, q1 - 0.04, { bevel: 0.012 }); c.box(u1 - 0.04, -0.05, q0 + 0.04, u1 + cp, 0.02, q1 - 0.04, { bevel: 0.012 });
+      if (o.lanes) { g.mat('tile', o.line || '#2d5f70'); for (const v of o.lanes) { if (o.along === 'q') c.box(v - 0.12, by, q0 + 1, v + 0.12, by + 0.004, q1 - 1); else c.box(u0 + 1, by, v - 0.12, u1 - 1, by + 0.004, v + 0.12); } }
+    });
+    c.deco(() => { g.mat('glaze', o.tint || '#5fb0bc', { rough: -0.45 }); const nu = Math.max(1, Math.ceil((u1 - u0) / 4)), nq = Math.max(1, Math.ceil((q1 - q0) / 4)); for (let i = 0; i < nu; i++) for (let j = 0; j < nq; j++) { const a = u0 + (u1 - u0) * i / nu, b = u0 + (u1 - u0) * (i + 1) / nu, e = q0 + (q1 - q0) * j / nq, f = q0 + (q1 - q0) * (j + 1) / nq; c.sheet([a, wy, e], [b, wy, e], [b, wy, f], [a, wy, f], { double: true }); } });
+    const W = (a, y0, b, d, y1, e) => c.L.solid(Math.min(c.P(a), c.P(d)), y0, b, Math.max(c.P(a), c.P(d)), y1, e, { surf: 'water' });
+    W(u0, by - 0.5, q0, u1, Math.max(by, -1.0), q1); c.solid(u0 - 0.1, by - 0.5, q0 - 0.1, u1 + 0.1, -0.5, q0); c.solid(u0 - 0.1, by - 0.5, q1, u1 + 0.1, -0.5, q1 + 0.1); c.solid(u0 - 0.1, by - 0.5, q0, u0, -0.5, q1); c.solid(u1, by - 0.5, q0, u1 + 0.1, -0.5, q1);
+    // steps out at the low corner
+    for (let k = 0; k < 3; k++) { const top = -0.3 - 0.28 * k, l = 0.36 * (k + 1), w = Math.min(1.4, (q1 - q0) / 2); c.struct(() => { g.mat('tile', shadeHex(below, k % 2 ? 1 : 0.92)); c.box(u0, by, q0, u0 + l, top, q0 + w); }); W(u0, by, q0, u0 + l, top, q0 + w); }
+    c.furn(() => { g.mat('brushed', '#d8dcd8', { rough: -0.2 }); const w = Math.min(1.4, (q1 - q0) / 2); for (const v of [q0 + 0.04, q0 + w]) c.tube([[u0 - 0.2, 0, v], [u0 - 0.15, 0.9, v], [u0 + 0.2, 0.9, v], [u0 + 0.8, -0.5, v]], 0.02, { segs: 6 }); });
+    c.loop('water-lap', (u0 + u1) / 2, 0, (q0 + q1) / 2, { vol: c.open ? 0.3 : 0.12, radius: 20 });
+  };
+  c.laneropes = (u0, q0, u1, q1, list, along, cols, wy = -0.12) => c.det(() => { for (const v of list) { const len = along === 'q' ? q1 - q0 : u1 - u0; for (let t = 0.2, k = 0; t < len - 0.1; t += 0.34, k++) { g.mat('glaze', cols[Math.floor(k / 2) % cols.length]); if (along === 'q') c.ball(v, wy + 0.01, q0 + t, 0.06, 0.05, 0.06, { segs: 6, rings: 4 }); else c.ball(u0 + t, wy + 0.01, v, 0.06, 0.05, 0.06, { segs: 6, rings: 4 }); } } });
+  // carry the player along at(f) -> [u, y, q] for secs, looking along look (an angle), then done
+  c.ride = (gm, secs, at, o, done) => {
+    c.rider = c.rider || c.runner(); const pl = gm.player; if (c.rider.busy || !pl || pl.seat) return false; const p0 = pl.pos ? [pl.pos.x, pl.pos.y, pl.pos.z] : null, yw = Math.PI - c.L.yaw(c.A(o.look || 0)), seat = { x: 0, y: 0, z: 0, yaw: yw, eye: o.eye || 1.1 };
+    const put = (f) => { const p = at(f), v = c.pt(p[0], p[1], p[2]); seat.x = v[0]; seat.y = p[1]; seat.z = v[2]; if (o.bob) seat.eye = (o.eye || 1.1) + Math.sin(f * secs * 4.4) * o.bob; }; put(0); pl.sit(seat); pl.yaw = yw;
+    return c.rider.go(secs, (f) => { if (pl.seat === seat) put(f); }, () => { if (pl.seat === seat) pl.stand(); if (o.back !== false && p0 && pl.pos) { pl.pos.x = p0[0]; pl.pos.y = p0[1]; pl.pos.z = p0[2]; } if (done) done(); });
+  };
   c.barrel = (u, q, o = {}) => { const r = o.r || 0.3, h = o.h || 0.85; c.furn(() => { g.mat('wood', o.tint || st.wood); c.lathe(u, q, [[0, 0], [r * 0.82, 0], [r, h * 0.5], [r * 0.82, h], [0, h]], { segs: 14 }); g.mat('cast', '#55564f'); for (const f of [0.2, 0.75]) c.cyl(u, h * f, q, r * 0.955, 0.04, { segs: 14 }); }); c.solid(u - r * 0.8, 0, q - r * 0.8, u + r * 0.8, h, q + r * 0.8); };
   c.basin = (wall, t, o = {}) => { const F = c.wall(wall), w = o.w || 0.9; c.furn(() => { g.mat('glaze', '#e9ece4', { rough: -0.3 }); F.box(t - w / 2, 0.68, 0, t + w / 2, 0.92, 0.5, { bevel: 0.03 }); g.mat('plain', '#53625f'); F.box(t - w / 2 + 0.07, 0.92, 0.08, t + w / 2 - 0.07, 0.922, 0.44); g.mat('paint', st.body); F.box(t - w / 2 + 0.06, 0, 0, t + w / 2 - 0.06, 0.68, 0.42); g.mat('cast', BRASS, { rough: -0.2 }); const p = (n, y) => { const v = F.pt(t, n); return [v[0], y, v[1]]; }; c.tube([p(0.02, 1.12), p(0.12, 1.24), p(0.24, 1.2), p(0.26, 1.12)], 0.014, { segs: 6 }); }); F.solid(t - w / 2, 0, 0, t + w / 2, 0.92, 0.5); return F; };
 
