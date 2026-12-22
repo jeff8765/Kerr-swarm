@@ -84,7 +84,7 @@ All in [`docs/`](docs/).
 - [wander-year.md](docs/wander-year.md): narrative sketch of a year crossing Merrow on guest-right, told in thirteen cards home
 - [third-chair.md](docs/third-chair.md): narrative sketch of a life born outside the allowance in a fitted drum, Tansy, told on eight Draw Days from eight to a hundred and twelve
 - [which-arm.md](docs/which-arm.md): narrative sketch of a fourteen-year-old in Tansy who says no to the fitting, and the two years after
-- [merrow-rows.md](docs/merrow-rows.md): a gazetteer of sixteen drums on nine rows: what each is known for, who that leaves out, and the 49 places A Card from Every Row flies through, from a roller rink under Rue's Count to a wash house at one in the morning
+- [merrow-rows.md](docs/merrow-rows.md): a gazetteer of sixteen drums on nine rows: what each is known for, who that leaves out, and the 49 places A Card from Every Row flies through, from a roller rink under Rue's Count to a wash house at one in the morning, with two more it doesn't: a billiard hall in Ochre with no colour in it, and a house in Spelt for people who never took a wander year
 - [sorrel.md](docs/sorrel.md): a gazetteer of one drum: Sorrel's Rings and Hours, customs, government, history and 213 landmarks, as mapped in the Sorrel Atlas
 
 **Earlier eras and alternatives**

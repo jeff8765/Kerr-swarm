@@ -14,7 +14,7 @@
 
 | | Questions |
 |---|---|
-| Open | 117 |
+| Open | 118 |
 | Deliberately open (story space) | 30 |
 | Answered elsewhere, with a pointer left in the doc | 39 |
 | Docs with questions still open | 28 |
@@ -162,12 +162,13 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [which-arm.md](which-arm.md#questions-it-raises): **Sanna.** Whether she goes. *(deliberately open)*
 - [sorrel.md](sorrel.md#open-questions): **A gentler catch** for the frail (ashgrove.md): still open.
 - [sorrel.md](sorrel.md#open-questions): **How the Hours began:** a founders' custom, but nobody in the atlas says why animals. *(deliberately open)*
-- [merrow-rows.md](merrow-rows.md#open-questions): **Ochre and Spelt are still one thing each.** The flight shows Ochre as crews and grinders and Spelt as bakers. Each needs a place its famous trade leaves out, and a number for what share of the drum works in that trade. The same goes for the four rows Marit passed without a card.
+- [merrow-rows.md](merrow-rows.md#open-questions): **The four rows Marit passed without a card** (Thimble, Cooper, Kite and Quill) have no drums written, so none has a famous thing, a place it leaves out, or a number for how many do it.
 - [merrow-rows.md](merrow-rows.md#open-questions): **How much of Sloe is outside the hush?** The Din is one street. Nothing says whether there are others, or how many of Sloe's 200 M talk at home.
 - [merrow-rows.md](merrow-rows.md#open-questions): **How deep is Squall's lake?** wander-year.md's five seconds between crests is the deep-water figure for a 20 m wave, which needs ~10 m of water. Over Swell Street's glass the lake is 2.5 m deep, where the same wave runs at ~3.2 m/s, about six seconds apart, and a 1.6 m swell is close to breaking. Either the lake deepens away from the street, at ~14 Mt of water against the ~8 Mt of raft-habitat.md's example lake, or the swell is slower and lower than the cards say.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Who votes on the swell?** The count board passes 112 M votes by mid-afternoon, which is most of Squall's adults. Whether children vote, and from what age, is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Crosswise before they can read.** By day the flying halls give each child of a Kittiwake year an hour or two in all (Method). This doc proposes that most lessons are on cords in swing schools. The other answer is that Kittiwake gives the Spindle's core to classes on some nights.
-- [merrow-rows.md](merrow-rows.md#open-questions): **Who holds Ochre's High decks?** If back-crew service comes first for flats that house ~30 M, either Ochre has a great many crews or most of its High decks go some other way.
+- [merrow-rows.md](merrow-rows.md#open-questions): **Who holds Ochre's High decks?** If back-crew service comes first for flats that house ~30 M, either Ochre has a great many crews or most of its High decks go some other way. Proposed: few crews, and the rest by age (Proposals that touch wider canon).
+- [merrow-rows.md](merrow-rows.md#open-questions): **Whose shifts are on the baths' vault?** At ~9,600 shifts a career, the 831,660 tiles set are only ~87 careers, and ~7,200 hands would work that many shifts in about six months. Either few of the retired have brought their books, or the crews are far smaller than proposed here.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Carillon's Windows.** Seven galleries need nine rounds a day to show every eight-year-old the sky. Whether Carillon does that, keeps more galleries out of the flight's sight, or does not send every child is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Night rates.** The wash house's 0.24 kWh by day and 0.16 from one till five is the first hourly price in the docs. economy.md gives only the direction. Whether a drum posts steps like these or a price that moves all day is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Rings on the longer drum.** sorrel.md still gives a Ring as 417 m, a ninth of 3.75 km. On the 4.1 km drum it is ~456 m.
