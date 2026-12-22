@@ -236,6 +236,7 @@ function getDrum(x, y) {
   // Character
   const famousPool = (F.famous && F.famous[sub]) || [];
   d.famous = canon ? canon.famous : famousPool.length ? r.sample(famousPool, sub === "maker" ? 1 : 1) : [];
+  if (!canon) d.famous = d.famous.map((f) => f.buy ? Object.assign({}, f, { buy: Object.assign({}, f.buy, { item: fill(d, f.buy.item, hash32("fbuy", x, y)) }) }) : f);
   d.customs = canon ? canon.customs : r.sample(poolFor(F.customs || [], kinds).filter((c) => birthsFit(d, c.t)), 2).map((c) => fillItem(d, c, hash32("custom", x, y, c.t.length)));
   if (!canon && F.history && F.history.length) {
     const hpool = poolFor(F.history, kinds);
