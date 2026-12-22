@@ -14,10 +14,10 @@
 
 | | Questions |
 |---|---|
-| Open | 119 |
-| Deliberately open (story space) | 28 |
-| Answered elsewhere, with a pointer left in the doc | 36 |
-| Docs with questions still open | 27 |
+| Open | 117 |
+| Deliberately open (story space) | 30 |
+| Answered elsewhere, with a pointer left in the doc | 39 |
+| Docs with questions still open | 28 |
 
 ## The questions by theme
 Each links to its doc's own list, which is the source. Answered questions are left out here; their pointers stay in the docs.
@@ -130,10 +130,8 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [people.md](people.md#open-questions): How free drums settle mortmain, now that the sums are on the board: about one place in fifty houses every placeless-born adult, and dissolving the houses frees forty-one years of leave (families.md § Free drums).
 - [families.md](families.md#open-questions): Which kinds of drum sit where on Merrow, and their names.
 - [families.md](families.md#open-questions): How many children are born outside the allowance in a fitted drum: canon takes one birth in 400, most of them after a cut.
-- [families.md](families.md#open-questions): Whether the door should be the lot alone. An heirless household that may not name the niece born outside who cared for it is the default's hardest case.
 - [families.md](families.md#open-questions): Whether a fitted drum penalises a second cut, and what it does when a line hides its children from the clinic.
-- [families.md](families.md#open-questions): Whether open drums fit. This doc assumes they do, and that a block's leave is what takes the implants out for a third (open-drums.md).
-- [families.md](families.md#open-questions): How many drums don't fit everyone, and whether service drums exist at all: canon takes about four in a hundred.
+- [families.md](families.md#open-questions): How many people refuse the fitting in an open drum, and what a drum does if the number climbs.
 - [families.md](families.md#open-questions): What a drum that conceives the old way does about twins once they have taken all its room.
 - [families.md](families.md#open-questions): What a survival load is in the hull. This doc takes ~0.40 kW a head, an estimate, and it puts the wall at twice par. Compute panels turned over to pumped hull heat might move it (not worked).
 - [families.md](families.md#open-questions): What keeps one couple in twenty childless in a Shade where selection has thinned everyone who wanted no children. If it is nearer one in fifty, one family in eighteen is given a third and the door has to be that much narrower.
@@ -160,6 +158,8 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [third-chair.md](third-chair.md#questions-it-raises): **The week to decide.** Dov and Marguerite could have ended the pregnancy and stayed in the draw. Whether a drum should ask that of a couple it failed, and whether any other rule keeps mercy from becoming the leak.
 - [third-chair.md](third-chair.md#questions-it-raises): **The other sixteen.** Nell is elected to a house, marries late and is never drawn. What the same life looks like for a third chair whose parents cut, in a block that knows it. *(deliberately open)*
 - [third-chair.md](third-chair.md#questions-it-raises): **The quarter by Ring 7.** What Mugwort does when its line outside is a tenth of its births. *(deliberately open)*
+- [which-arm.md](which-arm.md#questions-it-raises): **The missing question.** Whether other clinics take up *Shall I?*, and what a drum does in the year when a whole class says no. *(deliberately open)*
+- [which-arm.md](which-arm.md#questions-it-raises): **Sanna.** Whether she goes. *(deliberately open)*
 - [sorrel.md](sorrel.md#open-questions): **A gentler catch** for the frail (ashgrove.md): still open.
 - [sorrel.md](sorrel.md#open-questions): **How the Hours began:** a founders' custom, but nobody in the atlas says why animals. *(deliberately open)*
 - [merrow-rows.md](merrow-rows.md#open-questions): **The four rows Marit passed without a card** (Thimble, Cooper, Kite and Quill) have no drums written, so none has a famous thing, a place it leaves out, or a number for how many do it.

@@ -172,7 +172,7 @@ const ACTIONS = {
     renderAll();
     busy = false;
   },
-  "c-suggest": () => { const ta = $("#c-text"); if (ta) ta.value = templateCard($("#c-to").value); },
+  "c-suggest": () => { const ta = $("#c-text"); if (ta) { ta.value = templateCard($("#c-to").value); previewCard(); } },
   "c-draft": async (el) => {
     const ta = $("#c-text"), note = $("#c-note");
     if (!ta) return;
@@ -181,10 +181,10 @@ const ACTIONS = {
     const ctl = new AbortController();
     cardCtl = ctl;
     try {
-      const text = await aiDraftCard($("#c-to").value || "my table", (t) => { ta.value = t; note.textContent = "Writing…"; }, ctl.signal);
-      ta.value = text; note.textContent = "Drafted. Change anything you like.";
+      const text = await aiDraftCard($("#c-to").value || "my table", (t) => { ta.value = t; previewCard(); note.textContent = "Writing…"; }, ctl.signal);
+      ta.value = text; previewCard(); note.textContent = "Drafted. Change anything you like.";
     } catch (e) {
-      if (e && e.code !== "cancelled") { note.textContent = aiErrorCopy(e) || ""; if (!ta.value) ta.value = templateCard($("#c-to").value); }
+      if (e && e.code !== "cancelled") { note.textContent = aiErrorCopy(e) || ""; if (!ta.value) { ta.value = templateCard($("#c-to").value); previewCard(); } }
     } finally {
       if (cardCtl === ctl) cardCtl = null;
       if (document.body.contains(el)) el.textContent = "Draft it with Claude";
