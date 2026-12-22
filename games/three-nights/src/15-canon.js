@@ -181,10 +181,10 @@ const CANON_DRUMS = {
     backcrew: false,
     guestRight: false,
     board: "count",
-    over: 0.0915,
+    over: 0.085,
     broth: "thin and very hot, with a crackle of puffed starch on top",
     reputation: "Herb Row is quietly glad Rue counts rather than collapses, and goes there to eat.",
-    motto: "Par in eleven.",
+    motto: "Yes, we know.",
     neighbourhoods: ["Fallowgate", "Kitchen Row", "Stillwater"],
     streets: ["Registry Walk"],
     eat: [

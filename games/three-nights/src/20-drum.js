@@ -55,6 +55,7 @@ function slotContext(d, r) {
     weekday: () => r.pick(WEEKDAYS), painter: () => d.painter || r.pick(P.given),
     time: () => pad2(r.int(5, 22)) + ":" + pad2(r.pick([0, 10, 15, 20, 30, 40, 45, 50])),
     ago: () => String(r.int(5, 400)),
+    people: fmtInt(d.people), margin: fmtInt(d.margin), licences: fmtInt(d.licences || 0), par: String(d.yearsToPar || 0),
   };
 }
 
@@ -106,6 +107,9 @@ function hollowParams(tags, sub, r) {
   return p;
 }
 
+// A counted drum (docs/people.md): deaths a year against people / LIFE, and licences against deaths
+const COUNT_DEATHS = 0.92, COUNT_LICENCES = 0.27;
+
 const drumCache = makeCache(400);
 
 function getDrum(x, y) {
@@ -137,24 +141,25 @@ function getDrum(x, y) {
   d.painter = r.pick(C.people.given);
 
   // The board
-  const places = WORLD.PLACES;
+  const shares = WORLD.SHARES;
   let people;
   if (open) {
     const m = canon && canon.margin !== undefined ? canon.margin : r.range(0.02, 0.04);
-    people = Math.round(places * (1 - m) / 1000) * 1000;
+    people = Math.round(shares * (1 - m) / 1000) * 1000;
   } else if (sub === "counted") {
     const over = canon && canon.over !== undefined ? canon.over : r.range(0.02, 0.1);
-    people = Math.round(places * (1 + over) / 1000) * 1000;
-    d.yearsToPar = Math.max(1, Math.round(over * WORLD.LIFE));
-    d.stopYears = canon && canon.name === "Rue" ? 9 : r.int(2, 14);
+    people = Math.round(shares * (1 + over) / 1000) * 1000;
+    // Deaths run a little under people / LIFE; licences are about a quarter of them.
+    d.licences = Math.round(people / WORLD.LIFE * COUNT_DEATHS * COUNT_LICENCES / 10000) * 10000;
+    d.yearsToPar = Math.max(1, Math.round((people - shares) / (people / WORLD.LIFE * COUNT_DEATHS - d.licences)));
+    d.stopYears = name === "Rue" ? 9 : r.int(2, 14);
   } else if (sub === "thin") {
-    people = Math.round(places * (1 + r.range(0.003, 0.03)) / 1000) * 1000;
+    people = Math.round(shares * (1 + r.range(0.01, 0.06)) / 1000) * 1000;
   } else {
-    people = Math.round(places * (1 - r.range(-0.001, 0.003)) / 1000) * 1000;
+    people = Math.round(shares * (1 + r.range(0.001, 0.004)) / 1000) * 1000;
   }
-  d.places = places; d.people = people; d.margin = places - people;
+  d.shares = shares; d.places = WORLD.PLACES; d.people = people; d.margin = shares - people;
   d.board = (canon && canon.board) || (open ? "ledger" : sub === "counted" ? "count" : "register");
-  if (name === "Rue") d.yearsToPar = 11;
 
   // Rules
   const pickRule = (arr, fallback) => {
@@ -231,7 +236,7 @@ function getDrum(x, y) {
   // Character
   const famousPool = (F.famous && F.famous[sub]) || [];
   d.famous = canon ? canon.famous : famousPool.length ? r.sample(famousPool, sub === "maker" ? 1 : 1) : [];
-  d.customs = canon ? canon.customs : r.sample(poolFor(F.customs || [], kinds), 2).map((c) => fillItem(d, c, hash32("custom", x, y, c.t.length)));
+  d.customs = canon ? canon.customs : r.sample(poolFor(F.customs || [], kinds).filter((c) => birthsFit(d, c.t)), 2).map((c) => fillItem(d, c, hash32("custom", x, y, c.t.length)));
   if (!canon && F.history && F.history.length) {
     const hpool = poolFor(F.history, kinds);
     const h = r.pick(hpool.length ? hpool : F.history);
@@ -272,10 +277,10 @@ function getDrum(x, y) {
 
 function boardFor(d, day) {
   const r = makeRng(hash32("board", d.x, d.y, day));
-  const deathsYear = d.people / WORLD.LIFE;
+  const deathsYear = d.people / WORLD.LIFE * (d.sub === "counted" ? COUNT_DEATHS : 1);
   const deathsToday = Math.round(deathsYear / 365 * r.range(0.9, 1.1));
   let bornToday;
-  if (d.sub === "counted") bornToday = 0;
+  if (d.sub === "counted") bornToday = Math.round(d.licences / 365 * r.range(0.9, 1.1));
   else if (d.sub === "thin") bornToday = Math.round(deathsToday * r.range(1.0, 1.06));
   else bornToday = Math.round(deathsToday * r.range(0.97, 1.03));
   let guests = 0;
@@ -283,7 +288,7 @@ function boardFor(d, day) {
     guests = d.open ? Math.round(r.range(300000, 450000) / 100) * 100 : d.sub === "thin" ? Math.round(r.range(15000, 60000) / 100) * 100 : Math.round(r.range(60000, 200000) / 100) * 100;
     if (d.name === "Chervil") guests = Math.round(r.range(400000, 420000) / 100) * 100;
   }
-  return { places: d.places, people: d.people, margin: d.margin, bornToday, deathsToday, guests };
+  return { shares: d.shares, places: d.places, people: d.people, margin: d.margin, bornToday, deathsToday, guests };
 }
 
 function namingPairs(d, day, n) {
@@ -299,6 +304,18 @@ function namingPairs(d, day, n) {
   return out;
 }
 
+// Does a line about birth rights, Draw Day or the fitting suit this drum's rule for births?
+function birthsFit(d, text) {
+  const births = (d.rules && d.rules.births) || "";
+  const pool = /^(Pools|Each share carries)/.test(births), sells = pool && /sold/.test(births) && !/(never|not) (be )?sold/.test(births);
+  if (/birth rights? (may|can) be sold|the seller is thanked/i.test(text)) return sells;
+  if (/birth right|giving a right/i.test(text)) return pool && !sells && /right/.test(births) && /\b(giv|theirs to)/.test(births);
+  if (/returns to the pool/i.test(text)) return pool;
+  if (/Draw Day|number came up|the lot\b/i.test(text)) return !pool && !/^Fits nobody/.test(births);
+  if (/\b(the )?fitting (at fourteen|dinner)|the week before the fitting|had them out/i.test(text)) return !/^Fits nobody/.test(births);
+  return true;
+}
+
 function noticesFor(d, day) {
   const week = Math.floor((day - 1) / 7);
   const r = makeRng(hash32("notices", d.x, d.y, week));
@@ -308,7 +325,8 @@ function noticesFor(d, day) {
     const goods = d.rules.goods || "", gin = d.rules.gin || "";
     if (/auction/i.test(n.t) && !/auction/i.test(goods)) return false;
     if (/(list for the high decks|by age|congratulations on being old)/i.test(n.t) && !/\bage\b|old/i.test(goods)) return false;
-    if (/lottery|the draw\b/i.test(n.t) && !/lottery|draw|lot\b/i.test(goods + " " + (d.rules.guests ? d.rules.guests.t : ""))) return false;
+    if (d.sub !== "counted" && /high-deck|high deck|Hollow/i.test(n.t) && /lottery|the draw\b/i.test(n.t) && !/lottery|draw|lot\b/i.test(goods + " " + (d.rules.guests ? d.rules.guests.t : ""))) return false;
+    if (!birthsFit(d, n.t)) return false;
     if (/(duty|smuggl|bootleg|methanol|taxed)/i.test(n.t) && !/(tax|duty|ration|methanol|bottle)/i.test(gin)) return false;
     if (/(near cost|cheap gin)/i.test(n.t) && !/cost/i.test(gin)) return false;
     if (/Margin flat|guest-right/i.test(n.t) && !d.guestRight) return false;
@@ -342,7 +360,7 @@ function peopleFor(d, day, mins, whereArg) {
     const okHour = !cp.hours || (hour >= cp.hours[0] && hour < cp.hours[1]);
     if (okWhere && okHour) out.push(Object.assign({ canon: true, id: "c:" + cp.name }, cp));
   }
-  const roles = (CONTENT.people.roles || []).filter((ro) => kindOk(ro, d.kinds) && (!ro.where || wheres.some((w) => ro.where.indexOf(w) >= 0) || (where === "platform" && (ro.where.indexOf("quayside") >= 0 || ro.where.indexOf("counter") >= 0))));
+  const roles = (CONTENT.people.roles || []).filter((ro) => kindOk(ro, d.kinds) && birthsFit(d, ro.role) && (!ro.where || wheres.some((w) => ro.where.indexOf(w) >= 0) || (where === "platform" && (ro.where.indexOf("quayside") >= 0 || ro.where.indexOf("counter") >= 0))));
   const night = hour >= 23 || hour < 5;
   const count = Math.max(0, (night ? 2 : 3) - out.length);
   const chosen = r.sample(roles, count);
@@ -353,7 +371,7 @@ function peopleFor(d, day, mins, whereArg) {
     const age = pr.int(ro.age ? ro.age[0] : 20, ro.age ? ro.age[1] : 70);
     const fitting = (ro.lines || []).filter((l) => {
       if (/\bWindows?\b/.test(l) && !d.windows.keeps) return false;
-      if (/birth right/i.test(l) && !/right/i.test(d.rules.births || "")) return false;
+      if (!birthsFit(d, l)) return false;
       if (/(two bottles|duty)/i.test(l) && !/(bottle|duty|tax)/i.test(d.rules.gin || "")) return false;
       if (/\bLedger\b/.test(l) && d.board !== "ledger") return false;
       if (/\bthe Count\b/.test(l) && d.sub !== "counted") return false;

@@ -183,9 +183,10 @@ function boardHTML(d) {
   if (d.board === "ledger") {
     const names = namingPairs(d, day, 2);
     return '<div class="board"><div class="bt"><span>The Ledger · Ring ' + state.ring + "</span><span>Day " + day + "</span></div><table>" +
-      "<tr><td>Places</td><td>" + fmtInt(b.places) + "</td></tr>" +
+      "<tr><td>Shares</td><td>" + fmtInt(b.shares) + "</td></tr>" +
       "<tr><td>People</td><td>" + fmtInt(b.people) + "</td></tr>" +
       "<tr><td>The Margin</td><td>" + fmtInt(b.margin) + "</td></tr>" +
+      "<tr><td>Places</td><td>" + fmtInt(b.places) + "</td></tr>" +
       "<tr><td>Born today</td><td>" + fmtInt(b.bornToday) + "</td></tr>" +
       "<tr><td>Died today</td><td>" + fmtInt(b.deathsToday) + "</td></tr>" +
       "<tr><td>Guests tonight</td><td>" + fmtInt(b.guests) + "</td></tr></table>" +
@@ -193,16 +194,18 @@ function boardHTML(d) {
   }
   if (d.board === "count") {
     return '<div class="board count"><div class="bt"><span>The Count · Ring ' + state.ring + "</span><span>Day " + day + "</span></div><table>" +
-      "<tr><td>Places</td><td>" + fmtInt(b.places) + "</td></tr>" +
+      "<tr><td>Shares</td><td>" + fmtInt(b.shares) + "</td></tr>" +
       "<tr><td>People</td><td>" + fmtInt(b.people) + "</td></tr>" +
-      "<tr><td>Above par</td><td>" + fmtInt(b.people - b.places) + "</td></tr>" +
-      "<tr><td>Births licensed this year</td><td>none</td></tr>" +
+      "<tr><td>Above par</td><td>" + fmtInt(b.people - b.shares) + "</td></tr>" +
+      "<tr><td>Births licensed this year</td><td>" + fmtInt(d.licences) + "</td></tr>" +
+      "<tr><td>Born today</td><td>" + fmtInt(b.bornToday) + "</td></tr>" +
       "<tr><td>Died today</td><td>" + fmtInt(b.deathsToday) + "</td></tr>" +
       "<tr><td>Par expected in</td><td>about " + d.yearsToPar + " years</td></tr></table></div>";
   }
   return '<div class="board"><div class="bt"><span>Register · Ring ' + state.ring + "</span><span>Day " + day + "</span></div><table>" +
-    "<tr><td>Places</td><td>" + fmtInt(b.places) + "</td></tr>" +
+    "<tr><td>Shares</td><td>" + fmtInt(b.shares) + "</td></tr>" +
     "<tr><td>People</td><td>" + fmtInt(b.people) + "</td></tr>" +
+    "<tr><td>Places</td><td>" + fmtInt(b.places) + "</td></tr>" +
     "<tr><td>Born today</td><td>" + fmtInt(b.bornToday) + "</td></tr>" +
     "<tr><td>Died today</td><td>" + fmtInt(b.deathsToday) + "</td></tr>" +
     (b.guests ? "<tr><td>Guests tonight</td><td>" + fmtInt(b.guests) + "</td></tr>" : "") + "</table></div>";
@@ -634,13 +637,25 @@ function openComposer() {
   const recips = Array.from(new Set((state.player.recipients || []).concat(["my table", "Mum", "Dad", "Gran", "the Thursday crew"]))).slice(0, 8);
   const ai = aiReady();
   openModal(dlgHead("A card from " + d.name) +
-    '<div class="db"><div class="composer"><div>' + cardHTML({ front, frontLabel: label, day: dayOf(state.t), drum: d.name, row: d.row, light: lightHome(), to: "…", text: "" }).replace('<div class="tx"></div>', '<div class="tx faint">Write on the right.</div>') + "</div>" +
+    '<div class="db"><div class="composer"><div>' + cardHTML({ front, frontLabel: label, day: dayOf(state.t), drum: d.name, row: d.row, light: lightHome(), to: "…", text: "" }) + "</div>" +
     '<div style="display:flex;flex-direction:column;gap:10px"><div class="field"><label for="c-to">To</label><input id="c-to" list="c-to-list" value="' + esc(recips[0] || "my table") + '"><datalist id="c-to-list">' + recips.map((r) => '<option value="' + esc(r) + '">').join("") + "</datalist></div>" +
     '<div class="field"><label for="c-text">The card</label><textarea id="c-text" maxlength="900"></textarea></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (ai ? '<button class="btn" type="button" data-act="c-draft">Draft it with Claude</button>' : "") + '<button class="btn" type="button" data-act="c-suggest">Suggest a line</button><button class="btn go" type="button" data-act="c-send">Send by light</button></div><div class="fine" id="c-note"></div></div></div></div>', "");
   const modal = $(".dialog");
   modal.dataset.front = front || "";
   modal.dataset.label = label;
+  $("#c-to").addEventListener("input", previewCard);
+  $("#c-text").addEventListener("input", previewCard);
+  previewCard();
+}
+// Keep the card beside the form in step with what is typed, suggested or drafted
+function previewCard() {
+  const to = $(".composer .pcard .to"), tx = $(".composer .pcard .tx");
+  if (!to || !tx) return;
+  const text = $("#c-text").value;
+  to.textContent = "To " + ($("#c-to").value.trim() || "my table");
+  tx.textContent = text.trim() ? text : "Your words go here.";
+  tx.classList.toggle("faint", !text.trim());
 }
 
 /* ---------- conversations ---------- */
