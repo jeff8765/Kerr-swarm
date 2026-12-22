@@ -217,7 +217,7 @@ export function furnish(c) {
   };
   // do a thing that takes secs: move(f) as it goes, then done(gm)
   c.does = (u, y, q, radius, prompt, busy, secs, o) => {
-    const run = c.runner(); c.act(u, y, q, radius, () => (!c.open && !o.always ? 'Not while it is shut' : run.busy ? busy : prompt), (gm) => {
+    const run = c.runner(); c.act(u, y, q, radius, () => (!c.open && !o.always ? 'Not while it is shut' : run.busy ? busy : typeof prompt === 'function' ? prompt() : prompt), (gm) => {
       if (!c.open && !o.always) return c.tell(gm, c.title, [c.shutLine]); if (run.busy) return null; if (o.first && o.first(gm) === false) return null; if (o.sfx) c.sfx(gm, o.sfx, u, y, q);
       run.go(secs, (f, t) => { if (o.move) o.move(f, t); }, () => { if (o.end) c.sfx(gm, o.end, u, y, q); if (o.done) o.done(gm); }); return null;
     }); return run;
