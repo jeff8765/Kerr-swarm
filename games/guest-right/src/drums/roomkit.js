@@ -275,7 +275,7 @@ export function drumLot(key, spec, build) {
       }
       if (!c.pathed) c.path([[c.door, -0.6], [c.door, 1.3], [Math.min(c.W - 1.2, c.door + 1.2), Math.min(c.D - 2, c.D * 0.4)]], 1.1);
       const sub = R(spec.line) || (hrs ? (c.open ? 'open till ' + hhmm(hrs[1]) : 'shut till ' + hhmm(hrs[0])) : lot.sub || '');
-      s.zoneBox({ id: lot.id, place: spec.place, box: [lot.x0, -0.5, lot.z0, lot.x1, Math.max(H, LOT_H), lot.z1], name: c.title, sub: info.name + (sub ? ' · ' + sub : ''), ambience: c.open ? spec.ambience || 'shop' : 'quiet', reverb: spec.reverb || 'room', cell: info.key, trade: lot.trade, headroom: H - 0.3 });
+      s.zoneBox({ id: lot.id, place: R(spec.place), box: [lot.x0, -0.5, lot.z0, lot.x1, Math.max(H, LOT_H), lot.z1], name: c.title, sub: info.name + (sub ? ' · ' + sub : ''), ambience: c.open ? spec.ambience || 'shop' : 'quiet', reverb: spec.reverb || 'room', cell: info.key, trade: lot.trade, headroom: H - 0.3 });
     } finally { T0.done(); }
   });
 }
@@ -320,7 +320,7 @@ export function drumCentre(key, spec, build) {
       furnish(c); await build(c);
       await T(); T0.lap('built');
       if (!c.pathed) c.lanes([1.4], 1, W - 1);
-      s.zoneBox({ id: lot.id, place: spec.place, box: [lot.x0, -0.5, lot.z0, lot.x1, Math.max(H, 3.4), lot.z1], name: info.hall, sub: info.name + ' · ' + (c.open ? R(spec.line) || info.dish[0] : 'shut till ' + hhmm(hrs[0])), ambience: spec.ambience || 'hall', reverb: spec.reverb || 'hall', cell: info.key, headroom: H - 0.3 });
+      s.zoneBox({ id: lot.id, place: R(spec.place), box: [lot.x0, -0.5, lot.z0, lot.x1, Math.max(H, 3.4), lot.z1], name: info.hall, sub: info.name + ' · ' + (c.open ? R(spec.line) || info.dish[0] : 'shut till ' + hhmm(hrs[0])), ambience: spec.ambience || 'hall', reverb: spec.reverb || 'hall', cell: info.key, headroom: H - 0.3 });
     } finally { T0.done(); }
   });
 }
