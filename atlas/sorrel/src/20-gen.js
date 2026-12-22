@@ -42,21 +42,21 @@ const CLAIMS = new Map();   // block key -> landmark (a neighbourhood that owns 
 
 function beyondSpot(p, j) {
   const s = (p.id + " " + p.name + " " + (p.tags || []).join(" ")).toLowerCase();
-  if (/window|gallery|shutter|red room|waiting/.test(s)) return { z: 3905 + j() * 70, r: 500 + j() * 900 };
-  if (/still|dock/.test(s)) return { z: 3835 + j() * 40, r: 20 + j() * 120 };
-  if (/despun|track/.test(s)) return { z: 3790 + j() * 30, r: 60 + j() * 250 };
-  if (/radiator|back crew|sled|panel|crew/.test(s)) return { z: 3815 + j() * 50, r: 1200 + j() * 1700 };
+  if (/window|gallery|shutter|red room|waiting/.test(s)) return { z: DRUM.L + 155 + j() * 70, r: 500 + j() * 900 };
+  if (/still|dock/.test(s)) return { z: DRUM.L + 85 + j() * 40, r: 20 + j() * 120 };
+  if (/despun|track/.test(s)) return { z: DRUM.L + 40 + j() * 30, r: 60 + j() * 250 };
+  if (/radiator|back crew|sled|panel|crew/.test(s)) return { z: DRUM.L + 65 + j() * 50, r: 1200 + j() * 1700 };
   if (/rectenna|beam|diode/.test(s)) return { z: -200 + j() * 110, r: 300 + j() * 2600 };
-  if (/glide|catch|train|quay light/.test(s)) return { z: 400 + j() * 2900, r: 3190 + j() * 110 };
-  if (/yard|data|vault|world/.test(s)) return { z: 300 + j() * 3100, r: 3250 + j() * 110 };
-  return { z: 600 + j() * 2500, r: 3200 + j() * 150 };
+  if (/glide|catch|train|quay light/.test(s)) return { z: 400 + j() * (DRUM.L - 850), r: 3190 + j() * 110 };
+  if (/yard|data|vault|world/.test(s)) return { z: 300 + j() * (DRUM.L - 650), r: 3250 + j() * 110 };
+  return { z: 600 + j() * (DRUM.L - 1250), r: 3200 + j() * 150 };
 }
 
 function landmarkSpot(p) {
   const j = rng(hash32("pin", p.id));
   const ring = p.ring >= 1 && p.ring <= 9 ? p.ring : null;
   const hour = p.hour >= 1 && p.hour <= 12 ? p.hour : null;
-  let z = ring ? ringCenter(ring) + (j() - 0.5) * 300 : DRUM.L * (0.15 + 0.7 * j());
+  let z = ring ? ringCenter(ring) + (j() - 0.5) * DRUM.RING_W * 0.72 : DRUM.L * (0.15 + 0.7 * j());
   let theta = hour ? hourCenter(hour) + (j() - 0.5) * HOUR_W * 0.8 : j() * TAU;
   // an exact spot, where a place is built in the 3D Sorrel game: { z: m from the front cap, deg: degrees spinward from Hour One }
   if (p.at && typeof p.at.z === "number") z = p.at.z;
@@ -128,7 +128,7 @@ const GROUPS = [
   { id: "low", name: "Low decks", facts: "Decks 16–113 · 0.98–0.85 g · ~67 million people. Families, schools, sport, inns for visitors.", swatch: "--m-low" },
   { id: "middle", name: "Middle decks", facts: "Decks 114–301 · 0.85–0.60 g · ~102 million people. Most homes and work.", swatch: "--m-mid" },
   { id: "high", name: "High decks", facts: "Decks 302–375 · 0.60–0.50 g · ~30 million people. In Sorrel, the elders' country, by allotment.", swatch: "--m-high" },
-  { id: "hollow", name: "The Hollow", facts: "The floor at 0.50 g, 35 km², 9.4 km round; the far bank 3 km overhead.", swatch: "--m-air-noon" },
+  { id: "hollow", name: "The Hollow", facts: "The floor at 0.50 g, 39 km², 9.4 km round; the far bank 3 km overhead.", swatch: "--m-air-noon" },
   { id: "wall", name: "The end walls", facts: "Terraces climbing from half a g toward the axis; the only windows in Sorrel.", swatch: "--m-wall" },
   { id: "spindle", name: "The Spindle", facts: "Within 75 m of the axis · under 0.03 g · flying country.", swatch: "--m-air-dawn" },
   { id: "axle", name: "The axles", facts: "Power in at the front, heat out at the back.", swatch: "--m-layer" },
@@ -275,7 +275,7 @@ function doorCard(b) {
   const hist = P.histories.length ? pick(r, P.histories) : null;
   const rare = P.rare.length && r() < 0.14 ? pick(r, P.rare) : null;
   const decks = b.to - b.from + 1;
-  const people = Math.round(DRUM.BLOCK_Z * (TAU * b.rMid / b.stratum.N) * decks / 87 / 10) * 10;
+  const people = Math.round(DRUM.FLOOR_L / 18 * (TAU * b.rMid / b.stratum.N) * decks / 87 / 10) * 10;
   const spot = { zone: "deck", z: b.zMid, r: b.rMid, theta: b.theta, deck: b.from, ring: b.ring, hour: b.hour };
   const sections = [];
   if (middle) sections.push({ h: light === "bright" ? "The middle · a bright court" : light === "dim" ? "The middle · a dim wood" : "The middle", t: fill(middle.text, ctx) });
@@ -341,14 +341,14 @@ const FIXED = {
   jacket: { title: "The hydrogen jacket", text: "Fifty metres of liquid hydrogen at 20 K wrapped round the hull and both end caps, about 3.5 tonnes over every square metre, and a hundred metres more over the front cap, which faces the Lantern: Sorrel's shield against cosmic rays and the corona's hardest light, some 3.2 t of it for each person inside. In the guard vacuum between hull and jacket, cryopanels freeze whatever the hull leaks, so nothing vents. Nobody goes in. Glide trains pass through it in short dark tunnels." },
   moat: { title: "The moat", text: "About half a metre of Sorrel's own water held outside the jacket over the sides and the front cap: two-thirds of the drum's water, some 53 million tonnes. It keeps the Lantern's hard X-rays from warming the 20 K jacket and throws a quarter to a third of them back into the mid-raft. It is also the drum's water supply, piped in across the jacket to the Keel." },
   quay: { title: "The quay", text: "A band of track round the drum's waist, outside the jacket and moat, moving at 174 m/s and pressing at a little over 1 g. Cradles carry glide cars round to the touch point of their lane and let go; the next drum's cradles catch them 140 seconds later. Sorrel has a quay band over each of its nine station rings, each ringed with lights." },
-  midraft: { title: "The mid-raft", text: "A dark hall 3.75 km deep between the rectenna layer in front and the radiator layer behind, flooded with the Lantern's hard X-rays: an unshielded person would be dead within minutes. Drums stand in it every 24.5 km, each six kilometres across and wearing rings of quay lights round its waist. Along Herb Row the next one is Lovage on one side and Tansy on the other; across the rows, Chervil and Rue. Glide cars cross in 140 seconds of free fall." },
+  midraft: { title: "The mid-raft", text: "A dark hall 4.1 km deep between the rectenna layer in front and the radiator layer behind, flooded with the Lantern's hard X-rays: an unshielded person would be dead within minutes. Drums stand in it every 24.5 km, each six kilometres across and wearing rings of quay lights round its waist. Along Herb Row the next one is Lovage on one side and Tansy on the other; across the rows, Chervil and Rue. Glide cars cross in 140 seconds of free fall." },
   rectenna: { title: "The rectenna field", text: "The raft's front layer: a field of receiving antennas that turn the Lantern's microwave beam back into electricity, about two square metres for every person. Sorrel's cell takes in some 340 GW, and about 160 GW of it crosses into the hull through the rotary joint at the front axle. The patch of the Lantern that feeds Merrow is eleven light-months away. Nobody comes out here; machines change the diodes on a schedule." },
   radiators: { title: "The radiator layer", text: "Fixed panels across the raft's back, some 390 km² of them for Sorrel's hull alone, at about room temperature, shedding the drum's heat to the dark. The ammonia comes out through the back axle's great joint at about 220 cubic metres a second. Back crews ride sleds along the panel rows chasing leaks and changing pumps, with the stars over their shoulders." },
   windows: { title: "The Windows", text: "A dozen long, low galleries on the aft face of the radiator layer, about 150 couches each. Every Sorrel child comes once, at about eight, with one adult of their choosing. Twenty minutes of red light first, so eyes can wake up; then the shutter opens on the River, the Shelf, and the black shapes of other rafts." },
   frontaxle: { title: "The front axle", text: "Power in. About 160 GW crosses from the still raft into the turning drum through a rotary joint at the hub of the moat's front tank, and runs out from here down the front wall and the sunline's spar. It is the quiet end of the drum: the hum of current, not the roar of pumps." },
   backaxle: { title: "The back axle", text: "Heat out. Pipes as wide as rooms carry the drum's heat away as ammonia, some 220 cubic metres a second, through the great rotary joint into the part of the raft that doesn't turn. It is the loudest place in Sorrel, and the way to the Windows." },
   spindleDay: { title: "The Spindle", text: "The axis itself: within 75 m of it you weigh under 3% of a g. By day the middle is closed, because the sunline runs down it and a few tens of metres away its light would burn you; people fly only in the netted halls at the two ends. Flying along the axis is easy. Flying across it, Coriolis bends your path." },
-  spindleNight: { title: "The Spindle, open", text: "The sunline is down, so the whole axis is open: three and three-quarter kilometres of flying country under 3% of a g. People fly its length with hand lamps, lengthwise, because crosswise the drum turns under you and you come out somewhere you didn't aim." },
+  spindleNight: { title: "The Spindle, open", text: "The sunline is down, so the whole axis is open: just over four kilometres of flying country under 3% of a g. People fly its length with hand lamps, lengthwise, because crosswise the drum turns under you and you come out somewhere you didn't aim." },
   hallFront: { title: "The front flying hall", text: "A long sock of netting round the axis at the front end, out to about 300 m from the wall and netted off well short of the sunline. A surface here facing the line's end gets a bright morning's light at most. Wing-sleeves are hired at the gate." },
   hallBack: { title: "The back flying hall", text: "A long sock of netting round the axis at the back end, where the Spindle lifts from the back wall arrive. Under 3% of a g, in the Hollow's own soft glow. Wing-sleeves are hired at the gate, and Axis Tea Room sends tea up in lidded bulbs." },
 };
@@ -452,7 +452,7 @@ function airCard(z, rr, theta, clockMin) {
 function cardAt(z, r, theta, clockMin) {
   // beyond the caps and outside the rim
   if (z < -55) return fixedCard("rectenna", { zone: "beyond", z, r, theta }, "Beyond the drum");
-  if (z > DRUM.L + 55) return fixedCard(z > 3895 && r > 450 && r < 1500 ? "windows" : "radiators", { zone: "beyond", z, r, theta }, "Beyond the drum");
+  if (z > DRUM.L + 55) return fixedCard(z > DRUM.L + 145 && r > 450 && r < 1500 ? "windows" : "radiators", { zone: "beyond", z, r, theta }, "Beyond the drum");
   if (r > 3070) return fixedCard("midraft", { zone: "beyond", z, r, theta }, "Beyond the drum");
   if (r > DRUM.R) {
     const near = Math.abs(z - ringCenter(ringOfZ(z))) < 40;

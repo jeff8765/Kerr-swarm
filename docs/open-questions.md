@@ -14,7 +14,7 @@
 
 | | Questions |
 |---|---|
-| Open | 118 |
+| Open | 117 |
 | Deliberately open (story space) | 30 |
 | Answered elsewhere, with a pointer left in the doc | 39 |
 | Docs with questions still open | 28 |
@@ -171,7 +171,6 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [merrow-rows.md](merrow-rows.md#open-questions): **Whose shifts are on the baths' vault?** At ~9,600 shifts a career, the 831,660 tiles set are only ~87 careers, and ~7,200 hands would work that many shifts in about six months. Either few of the retired have brought their books, or the crews are far smaller than proposed here.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Carillon's Windows.** Seven galleries need nine rounds a day to show every eight-year-old the sky. Whether Carillon does that, keeps more galleries out of the flight's sight, or does not send every child is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Night rates.** The wash house's 0.24 kWh by day and 0.16 from one till five is the first hourly price in the docs. economy.md gives only the direction. Whether a drum posts steps like these or a price that moves all day is open.
-- [merrow-rows.md](merrow-rows.md#open-questions): **Rings on the longer drum.** sorrel.md still gives a Ring as 417 m, a ninth of 3.75 km. On the 4.1 km drum it is ~456 m.
 - [eating-out.md](eating-out.md#open-questions): Restaurants on rafts with dearer or cheaper hours: how far does a cook's wage change a drum's food culture? *(deliberately open)*
 - [eating-out.md](eating-out.md#open-questions): Whether other rows of Merrow have guides of their own, and how the Row's guide is judged. *(deliberately open)*
 

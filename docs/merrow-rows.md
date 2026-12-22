@@ -661,7 +661,6 @@ What the flight draws for the picture's sake, or took from a source the docs hav
 - **Whose shifts are on the baths' vault?** At ~9,600 shifts a career, the 831,660 tiles set are only ~87 careers, and ~7,200 hands would work that many shifts in about six months. Either few of the retired have brought their books, or the crews are far smaller than proposed here.
 - **Carillon's Windows.** Seven galleries need nine rounds a day to show every eight-year-old the sky. Whether Carillon does that, keeps more galleries out of the flight's sight, or does not send every child is open.
 - **Night rates.** The wash house's 0.24 kWh by day and 0.16 from one till five is the first hourly price in the docs. economy.md gives only the direction. Whether a drum posts steps like these or a price that moves all day is open.
-- **Rings on the longer drum.** sorrel.md still gives a Ring as 417 m, a ninth of 3.75 km. On the 4.1 km drum it is ~456 m.
 
 ## Method
 - **Decks:** radius r = 3,000 − 4(n − 1) m, weight r ÷ 3,000 g, floor speed V = 0.0572 r. The Hollow floor is at 1,500 m and 0.5 g. End-wall tiers rise 47.5 m each, and the Third is at ~1,000 m, a third of a g.
