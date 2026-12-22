@@ -2,13 +2,14 @@
 
 const DRUM = {
   R: 3000,                 // rim radius, m (1 g)
-  L: 3750,                 // length, m
+  L: 4100,                 // length, m
+  FLOOR_L: 3750,           // the length its floor needs; the rest is open height (raft-habitat.md)
   W: 2 * Math.PI / 110,    // spin, rad/s (one turn in 110 s)
   G0: 9.81,
   JACKET: 50,              // hydrogen jacket, m
   QUAY: 3052,              // quay track radius, m
   FLOOR: 1500,             // the Hollow's floor
-  LINE_ON: 450, LINE_OFF: 3300,   // where the sunline is lit along the axis
+  LINE_ON: 450, LINE_OFF: 3650,   // where the sunline is lit along the axis
   HALL_LEN: 300,           // flying halls reach this far from each end wall
   SPINDLE: 75,             // flying country
   TERR_DEPTH: 350,         // how far the lowest terrace reaches out from an end wall (as in the 3D game)
@@ -117,7 +118,7 @@ function stratumOfDeck(n) {
   return null;
 }
 
-/* The block (a ~210 m square, a few decks deep) holding a point. */
+/* The block (~230 m along the axis and ~210 m round, a few decks deep) holding a point. */
 function blockAt(z, r, theta) {
   if (z < 0 || z > DRUM.L || r > DRUM.R || r <= DRUM.FLOOR) return null;
   const n = deckAtR(r);
@@ -190,7 +191,7 @@ function terraceDepth(r) {
   return DRUM.TERR_DEPTH * stepT;
 }
 
-/* Light from the sunline (raft-habitat.md's Method): a diffuse line lit from z = 450 to 3,300 m.
+/* Light from the sunline (raft-habitat.md's Method): a diffuse line lit from z = 450 to 3,650 m.
    On a surface facing the axis at radius ρ and axial position z, light ∝ ρ² ∫ dz′ ÷ (ρ² + (z′ − z)²)²,
    scaled so that mid-floor gets 0.33 kW/m² at full sun. */
 function lineF(rho, z) {

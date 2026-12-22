@@ -14,10 +14,10 @@
 
 | | Questions |
 |---|---|
-| Open | 120 |
-| Deliberately open (story space) | 28 |
-| Answered elsewhere, with a pointer left in the doc | 36 |
-| Docs with questions still open | 27 |
+| Open | 115 |
+| Deliberately open (story space) | 30 |
+| Answered elsewhere, with a pointer left in the doc | 41 |
+| Docs with questions still open | 28 |
 
 ## The questions by theme
 Each links to its doc's own list, which is the source. Answered questions are left out here; their pointers stay in the docs.
@@ -130,10 +130,8 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [people.md](people.md#open-questions): How free drums settle mortmain, now that the sums are on the board: about one place in fifty houses every placeless-born adult, and dissolving the houses frees forty-one years of leave (families.md § Free drums).
 - [families.md](families.md#open-questions): Which kinds of drum sit where on Merrow, and their names.
 - [families.md](families.md#open-questions): How many children are born outside the allowance in a fitted drum: canon takes one birth in 400, most of them after a cut.
-- [families.md](families.md#open-questions): Whether the door should be the lot alone. An heirless household that may not name the niece born outside who cared for it is the default's hardest case.
 - [families.md](families.md#open-questions): Whether a fitted drum penalises a second cut, and what it does when a line hides its children from the clinic.
-- [families.md](families.md#open-questions): Whether open drums fit. This doc assumes they do, and that a block's leave is what takes the implants out for a third (open-drums.md).
-- [families.md](families.md#open-questions): How many drums don't fit everyone, and whether service drums exist at all: canon takes about four in a hundred.
+- [families.md](families.md#open-questions): How many people refuse the fitting in an open drum, and what a drum does if the number climbs.
 - [families.md](families.md#open-questions): What a drum that conceives the old way does about twins once they have taken all its room.
 - [families.md](families.md#open-questions): What a survival load is in the hull. This doc takes ~0.40 kW a head, an estimate, and it puts the wall at twice par. Compute panels turned over to pumped hull heat might move it (not worked).
 - [families.md](families.md#open-questions): What keeps one couple in twenty childless in a Shade where selection has thinned everyone who wanted no children. If it is nearer one in fifty, one family in eighteen is given a third and the door has to be that much narrower.
@@ -151,7 +149,7 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [open-drums.md](open-drums.md#open-questions): Who flies the Long Flight. The Spindle's lifts take about one resident in fifteen through the night, up to one in four if a drum builds for it (raft-habitat.md § Flying), so a block's place on it comes round by turn, goes to a share of each block every year, or is the court's to give. *(deliberately open)*
 - [unrestricted-drums.md](unrestricted-drums.md#open-questions): Which neighbours keep taking Cowslip's certificates if it ever misses a payment, and who keeps the apprentices?
 - [unrestricted-drums.md](unrestricted-drums.md#open-questions): How often a drum abolishes the allowance and how many restore it before they need a Count.
-- [unrestricted-drums.md](unrestricted-drums.md#open-questions): Whether Osier could have done it with its rings shut. *(deliberately open)*
+- [unrestricted-drums.md](unrestricted-drums.md#open-questions): Whether Osier's four thousand years are true, and if they are, whether it could have done it with its rings shut. *(deliberately open)*
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Glide catches and the frail.** Hedda doesn't glide. Is there a gentler catch lane, or do the old and the ill simply stay home? (raft-transport.md)
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Spirits across the quay.** Sorrel's cheap gin, carried over in visitors' bags, may be part of what keeps Lovage's methanol deaths as low as they are. *(deliberately open)*
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Hollow time by age** gives Sorrel's elders several times an equal share: economy.md's "allotted by age or service" column at work. How much do Low-deck families mind? *(deliberately open)*
@@ -160,6 +158,8 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [third-chair.md](third-chair.md#questions-it-raises): **The week to decide.** Dov and Marguerite could have ended the pregnancy and stayed in the draw. Whether a drum should ask that of a couple it failed, and whether any other rule keeps mercy from becoming the leak.
 - [third-chair.md](third-chair.md#questions-it-raises): **The other sixteen.** Nell is elected to a house, marries late and is never drawn. What the same life looks like for a third chair whose parents cut, in a block that knows it. *(deliberately open)*
 - [third-chair.md](third-chair.md#questions-it-raises): **The quarter by Ring 7.** What Mugwort does when its line outside is a tenth of its births. *(deliberately open)*
+- [which-arm.md](which-arm.md#questions-it-raises): **The missing question.** Whether other clinics take up *Shall I?*, and what a drum does in the year when a whole class says no. *(deliberately open)*
+- [which-arm.md](which-arm.md#questions-it-raises): **Sanna.** Whether she goes. *(deliberately open)*
 - [sorrel.md](sorrel.md#open-questions): **A gentler catch** for the frail (ashgrove.md): still open.
 - [sorrel.md](sorrel.md#open-questions): **How the Hours began:** a founders' custom, but nobody in the atlas says why animals. *(deliberately open)*
 - [merrow-rows.md](merrow-rows.md#open-questions): **The four rows Marit passed without a card** (Thimble, Cooper, Kite and Quill) have no drums written, so none has a famous thing, a place it leaves out, or a number for how many do it.
@@ -167,11 +167,8 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [merrow-rows.md](merrow-rows.md#open-questions): **How deep is Squall's lake?** wander-year.md's five seconds between crests is the deep-water figure for a 20 m wave, which needs ~10 m of water. Over Swell Street's glass the lake is 2.5 m deep, where the same wave runs at ~3.2 m/s, about six seconds apart, and a 1.6 m swell is close to breaking. Either the lake deepens away from the street, at ~14 Mt of water against the ~8 Mt of raft-habitat.md's example lake, or the swell is slower and lower than the cards say.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Who votes on the swell?** The count board passes 112 M votes by mid-afternoon, which is most of Squall's adults. Whether children vote, and from what age, is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Crosswise before they can read.** By day the flying halls give each child of a Kittiwake year an hour or two in all (Method). This doc proposes that most lessons are on cords in swing schools. The other answer is that Kittiwake gives the Spindle's core to classes on some nights.
-- [merrow-rows.md](merrow-rows.md#open-questions): **Who holds Ochre's High decks?** If back-crew service comes first for flats that house ~30 M, either Ochre has a great many crews or most of its High decks go some other way. Proposed: few crews, and the rest by age (Proposals that touch wider canon).
-- [merrow-rows.md](merrow-rows.md#open-questions): **Whose shifts are on the baths' vault?** At ~9,600 shifts a career, the 831,660 tiles set are only ~87 careers, and ~7,200 hands would work that many shifts in about six months. Either few of the retired have brought their books, or the crews are far smaller than proposed here.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Carillon's Windows.** Seven galleries need nine rounds a day to show every eight-year-old the sky. Whether Carillon does that, keeps more galleries out of the flight's sight, or does not send every child is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Night rates.** The wash house's 0.24 kWh by day and 0.16 from one till five is the first hourly price in the docs. economy.md gives only the direction. Whether a drum posts steps like these or a price that moves all day is open.
-- [merrow-rows.md](merrow-rows.md#open-questions): **Rings on the longer drum.** sorrel.md still gives a Ring as 417 m, a ninth of 3.75 km. On the 4.1 km drum it is ~456 m.
 - [eating-out.md](eating-out.md#open-questions): Restaurants on rafts with dearer or cheaper hours: how far does a cook's wage change a drum's food culture? *(deliberately open)*
 - [eating-out.md](eating-out.md#open-questions): Whether other rows of Merrow have guides of their own, and how the Row's guide is judged. *(deliberately open)*
 

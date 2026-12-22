@@ -74,7 +74,7 @@
 - **Planning takes a fitted drum's placeless at full time,** ~2,000 hours, as Nell Varga works at Tansy's strain library (third-chair.md). That is twice the average adult's hours and half a percent of the drum's.
 - **What they do.** people.md gives them a drum's offices of trust, except that the keepers of a draw are hired from another drum (families.md § Keepers from outside). The rest keep shops, serve in halls and households, and take the hard posts.
 - **What it means.** In a free drum the steady, full-time work falls most on the people with the least stake in it: no place, no children, no share. In a fitted drum they are seven in a block of 3,000, and no drum's labour turns on them.
-- **Service drums are the far end.** There the shareless pay for their own commons, and for their children, out of ~3,000 hours a year (families.md § Service drums).
+- **The service drum of rumour is the far end.** There the shareless are said to pay for their own commons, and for their children, out of ~3,000 hours a year (families.md § Service drums).
 
 ## Who employs
 - **Households.** A trade runs in a family: a bought shopfront can be left to a child, and Sorrel's Hours have kept theirs for generations, the crews in Wolf, the teachers in Lark, the cab engineers in Swift (sorrel.md). Young adults lodge and work in other households, and an old couple will let a room for hours of help.

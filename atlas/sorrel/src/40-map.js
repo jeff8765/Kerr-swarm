@@ -293,7 +293,7 @@ function draw() {
   // pavilions: about one core in four comes up through the floor
   if (s > 0.5) {
     c.fillStyle = C["m-wall"];
-    for (let z = 120; z < L - 100; z += 203) fillW(z - 8, DRUM.FLOOR - 22, z + 8, DRUM.FLOOR - 10, C["m-wall"]);
+    for (let z = 120; z < L - 100; z += 2 * L / 37) fillW(z - 8, DRUM.FLOOR - 22, z + 8, DRUM.FLOOR - 10, C["m-wall"]);
   }
   // the terraced end walls: they darken with the lamps, and their flats' windows light up
   const wallC = mixC(MAP.rgb["m-wall"], sky.floor, 0.3 + 0.35 * (1 - sky.sun));
@@ -340,7 +340,7 @@ function draw() {
   c.setLineDash([4, 4]);
   for (let i = 1; i < 9; i++) { const x = sx(i * DRUM.RING_W); c.beginPath(); c.moveTo(x, sy(0)); c.lineTo(x, sy(DRUM.R)); c.stroke(); }
   c.setLineDash([]);
-  if (s >= 1.6) {   // lift cores, every ~100 m along the axis
+  if (s >= 1.6) {   // lift cores, every ~110 m along the axis
     c.strokeStyle = rgbaStr(MAP.rgb.ink, 0.07);
     for (let i = 0; i < 37; i++) {
       const z = (i + 0.5) * L / 37;

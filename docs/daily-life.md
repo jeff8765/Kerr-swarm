@@ -39,7 +39,7 @@ kWe per person, time-averaged. Lean and Common are from energy-budget.md (food a
 | **Total** | **0.96** | **2.00** | **3.09** |
 | kWh per day | 23 | **48** | 74 |
 
-- **Food.** Mill days, Vat days and feasts across the Shade still average **330 W**, 7.92 kWh a day including kitchens, air and water. The commons covers the first 230 W. A refitted hall can plan on about 300 W for a varied day with 200 g of produce (market-table.md). The separate 225 W test in food-system.md measures ingredients at the factory gate. Their cost is already in the food line. At the older common budget’s production prices food takes 0.45 kW and compute drops to 0.68.
+- **Food.** Mill days, Vat days and feasts across the Shade still average **330 W**, 7.92 kWh a day including kitchens, air and water. The commons covers the first 230 W. A refitted hall can plan on about 300 W for a varied day with 200 g of produce (market-table.md). The separate 225 W in food-system.md is the unproven direct Mill's target and measures ingredients at the factory gate. Their cost is already in the food line. At the older common budget’s production prices food takes 0.45 kW and compute drops to 0.68.
 - **Lighting:** the Hollow's sky holds full sun for fewer hours, and there are fewer bright parks (see Light).
 - **Travel:** glides, tubes and cyclers at raft-transport.md's ~1% loss. At 0.10 kW it buys about four times the trips it did at 3%, and far more than the common budget's express pattern (see Getting around).
 - **Industry:** ~100 kg remade per person per year, against ~134 kg (2%) in the common budget.

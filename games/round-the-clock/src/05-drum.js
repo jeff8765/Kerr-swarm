@@ -1,5 +1,5 @@
 /* ---------- The drum: Sorrel's numbers and the physics every game shares ----------
-   Sorrel is raft-habitat.md's nation drum: 3 km in radius, 3.75 km long, one turn every 110 s.
+   Sorrel is raft-habitat.md's nation drum: 3 km in radius, 4.1 km long, one turn every 110 s.
    Out is down. Deck n sits at r = 3,000 - 4(n - 1) m and weighs r / 3,000 of rim weight.
    Coriolis in the frame of the floor (x spinward, y up, toward the axis):
        ax = +2 W vy      rising things are pushed spinward, falling things antispinward
@@ -9,7 +9,7 @@
 
 const DRUM = {
   R: 3000,            // rim radius, m
-  L: 3750,            // length, m
+  L: 4100,            // length, m
   T: 110,             // seconds a turn
   W: TAU / 110,       // rad/s
   G0: 9.81,           // rim weight, m/s2 (1 g)

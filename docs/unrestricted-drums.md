@@ -1,6 +1,6 @@
 # Drums without an allowance
 
-*Design proposal, 13 Dec 2026. Two more drums on Merrow, well off Marit Vell's route. The names, histories and customs are proposals. The sums use [families.md](families.md), [people.md](people.md) and [economy.md](economy.md). How often a drum tries this and how long it lasts are open.*
+*Design notes, 13 Dec 2026. Two more drums on Merrow, well off Marit Vell's route. Jeff's decision of 22 Dec 2026: both drums and their rules are canon, and Osier's record is disputed. The rates under How many can there be? are guesses for scale. The sums use [families.md](families.md), [people.md](people.md) and [economy.md](economy.md). How often a drum tries this and how long it lasts are open.*
 
 At Station Ring 4 in Cowslip there are two queues at the births counter. One is for people registering a child. The other is for people having a line struck off an old entry. In the first year the second queue went twice round the ring. Some of the people in it were over a hundred.
 
@@ -58,9 +58,11 @@ She asked if she could have the rest of his time. He nodded. She began to read t
 
 The pool belongs to the raft. A drum's one new share every 3.6 years is an average across Merrow. The shares make homes at the edge, and the people who get them have to go there. The motion would have put Cowslip's people ahead of others waiting to found. It lost. Every school on Merrow that teaches the debate can get a copy of the glass.
 
-## Osier, four thousand years on
+## Osier, four thousand years on its own count
 
-Osier can show four thousand years of births without a break and without an allowance, the longest run anyone on Merrow can prove. Every year somebody goes through the register again hoping to find a gap.
+Osier claims four thousand years of births without a break and without an allowance. It would be the longest run on Merrow. The register is there to be read, and every year somebody goes through it again hoping to find a gap.
+
+Nobody has found one that Osier accepts, and plenty of drums don't accept the register. Three children a couple would have doubled the drum in about a century, and nearly every couple anywhere wants a third. So the doubters say there was an allowance once and Osier has forgotten it, or a Count that some clerk was too ashamed to write down. Osier says to come and look. The people who come are shown the books, given supper, and sent home with the same opinion they brought.
 
 In Osier a child has two birthdays. One is kept at home. The other is the day the child first slept the night at the other table. Most children have another table a few doors off, with adults who take them to school, sit up with them when they're ill and have them for part of every week. A couple who'd like a third often go looking for a baby to share. The people at the two tables arrange it between them. There's no payment and either can pull out. The older children of both tables go to the naming. One of them generally asks whose turn it is to get up in the night.
 
@@ -68,7 +70,7 @@ The birth office publishes the deaths it expects over the next ten years, the bi
 
 **What the visitors argue about.** The party for taking the implants out says the other table is how you do it. The keepers of the old Counts say to look at who leaves Osier at twenty-five and who swaps in at forty. A swap keeps the head count level and can change the next thirty years of births. Some of Osier's own people say the visitors should try being the seventh family in that court.
 
-Putting off a third for a year only moves the bulge along. Over forty centuries some people have to give it up altogether, or go elsewhere to have it. The figures the visitors ask for are births, deaths, arrivals and departures by age, and the children the leavers went on to have elsewhere. Osier has kept the first four. To get the fifth you would have to ask the rest of Merrow.
+Putting off a third for a year only moves the bulge along. If the forty centuries are true, some people in every one of them had to give it up altogether, or go elsewhere to have it. The figures the visitors ask for are births, deaths, arrivals and departures by age, and the children the leavers went on to have elsewhere. Osier says it has kept the first four. To get the fifth you would have to ask the rest of Merrow.
 
 ## How many can there be?
 
@@ -87,4 +89,4 @@ The number trying it can hold steady while the names change. The raft's populati
 ## Open questions
 - Which neighbours keep taking Cowslip's certificates if it ever misses a payment, and who keeps the apprentices?
 - How often a drum abolishes the allowance and how many restore it before they need a Count.
-- Whether Osier could have done it with its rings shut. (deliberately open)
+- Whether Osier's four thousand years are true, and if they are, whether it could have done it with its rings shut. (deliberately open)
