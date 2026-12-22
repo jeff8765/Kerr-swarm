@@ -133,7 +133,7 @@ He has found the pie. He considers the matter for the first time, with the knife
 Sanna wipes the table. She lifts the bowl to do under it, and picks up the slip, and reads the day and the deck. Then she puts it back where it was, on top this time.
 
 ## What the sketch assumes
-**Choices the docs now carry** (families.md § Saying no; proposals):
+**Choices the docs now carry** (families.md § Saying no; Jeff's decision, 22 Dec 2026):
 - **No clinician fits an arm that is pulled away.** It is a rule of the clinicians' guild. A steady drum has no clause for refusers, and no force either.
 - **Not yet.** A steady drum records a refusal as a fitting still to come and asks again every year.
 - **What it costs.** Two children by right, as for anyone with a place. No entry in the draw for a household with an unfitted partner. Nothing falls on the parents.

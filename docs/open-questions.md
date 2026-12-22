@@ -14,9 +14,9 @@
 
 | | Questions |
 |---|---|
-| Open | 117 |
+| Open | 115 |
 | Deliberately open (story space) | 30 |
-| Answered elsewhere, with a pointer left in the doc | 39 |
+| Answered elsewhere, with a pointer left in the doc | 41 |
 | Docs with questions still open | 28 |
 
 ## The questions by theme
@@ -149,7 +149,7 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [open-drums.md](open-drums.md#open-questions): Who flies the Long Flight. The Spindle's lifts take about one resident in fifteen through the night, up to one in four if a drum builds for it (raft-habitat.md § Flying), so a block's place on it comes round by turn, goes to a share of each block every year, or is the court's to give. *(deliberately open)*
 - [unrestricted-drums.md](unrestricted-drums.md#open-questions): Which neighbours keep taking Cowslip's certificates if it ever misses a payment, and who keeps the apprentices?
 - [unrestricted-drums.md](unrestricted-drums.md#open-questions): How often a drum abolishes the allowance and how many restore it before they need a Count.
-- [unrestricted-drums.md](unrestricted-drums.md#open-questions): Whether Osier could have done it with its rings shut. *(deliberately open)*
+- [unrestricted-drums.md](unrestricted-drums.md#open-questions): Whether Osier's four thousand years are true, and if they are, whether it could have done it with its rings shut. *(deliberately open)*
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Glide catches and the frail.** Hedda doesn't glide. Is there a gentler catch lane, or do the old and the ill simply stay home? (raft-transport.md)
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Spirits across the quay.** Sorrel's cheap gin, carried over in visitors' bags, may be part of what keeps Lovage's methanol deaths as low as they are. *(deliberately open)*
 - [ashgrove.md](ashgrove.md#questions-it-raises): **Hollow time by age** gives Sorrel's elders several times an equal share: economy.md's "allotted by age or service" column at work. How much do Low-deck families mind? *(deliberately open)*
@@ -167,8 +167,6 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [merrow-rows.md](merrow-rows.md#open-questions): **How deep is Squall's lake?** wander-year.md's five seconds between crests is the deep-water figure for a 20 m wave, which needs ~10 m of water. Over Swell Street's glass the lake is 2.5 m deep, where the same wave runs at ~3.2 m/s, about six seconds apart, and a 1.6 m swell is close to breaking. Either the lake deepens away from the street, at ~14 Mt of water against the ~8 Mt of raft-habitat.md's example lake, or the swell is slower and lower than the cards say.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Who votes on the swell?** The count board passes 112 M votes by mid-afternoon, which is most of Squall's adults. Whether children vote, and from what age, is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Crosswise before they can read.** By day the flying halls give each child of a Kittiwake year an hour or two in all (Method). This doc proposes that most lessons are on cords in swing schools. The other answer is that Kittiwake gives the Spindle's core to classes on some nights.
-- [merrow-rows.md](merrow-rows.md#open-questions): **Who holds Ochre's High decks?** If back-crew service comes first for flats that house ~30 M, either Ochre has a great many crews or most of its High decks go some other way. Proposed: few crews, and the rest by age (Proposals that touch wider canon).
-- [merrow-rows.md](merrow-rows.md#open-questions): **Whose shifts are on the baths' vault?** At ~9,600 shifts a career, the 831,660 tiles set are only ~87 careers, and ~7,200 hands would work that many shifts in about six months. Either few of the retired have brought their books, or the crews are far smaller than proposed here.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Carillon's Windows.** Seven galleries need nine rounds a day to show every eight-year-old the sky. Whether Carillon does that, keeps more galleries out of the flight's sight, or does not send every child is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Night rates.** The wash house's 0.24 kWh by day and 0.16 from one till five is the first hourly price in the docs. economy.md gives only the direction. Whether a drum posts steps like these or a price that moves all day is open.
 - [eating-out.md](eating-out.md#open-questions): Restaurants on rafts with dearer or cheaper hours: how far does a cook's wage change a drum's food culture? *(deliberately open)*

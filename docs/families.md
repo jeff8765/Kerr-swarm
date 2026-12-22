@@ -57,7 +57,7 @@
   - **So is a third for everyone.** The implant doesn't quiet the party for loosening (Loosening and tightening). It only makes the result of its vote exact.
 
 ### Saying no
-*Added 21 Dec 2026. That open drums allow a refusal on the record is Jeff's decision; the rest is a proposal (which-arm.md).*
+*Added 21 Dec 2026. That open drums allow a refusal on the record is Jeff's decision of that day, and the rest of this section is his decision of 22 Dec (which-arm.md).*
 
 - **Nobody is held down.** No clinician will fit an arm that is pulled away. The guild counts that with forced procedures, rung 4 of people.md's ladder, and holds to it in every fitted drum.
 - **A steady drum writes *not yet*.** It has no clause for refusers. It asks again every year in the week of the fitting, and most of the few who refuse are fitted within the year: in Tansy about one fourteen-year-old in 5,000 says no.
@@ -78,7 +78,7 @@
 - **The door is the lot (proposal).** A placeless-born person who is placed counts from then on as born to a place, and the implant comes out for two children once they hold a place or marry into one. In a fitted drum there is one way in by rule. Every unplaced adult born outside is entered in the draw each year from eighteen to sixty, and the drum sets the number drawn so that about one in seventeen is placed in a lifetime: one chance in ~680 a year, ~250 placings a year in a nation drum, 28 read out at each station ring.
 - **Why odds and not a number.** A door of fixed size has odds that depend on how many are born outside. Where households can have children outside at will, they go on doing it until those odds fall to what a household forfeits. So births outside settle at about seven for every placing where the forfeit is all of a household's leave, and fifteen where it is the draw alone, and a drum that widens such a door gets more placeless-born, not fewer (Drums that chose otherwise § Free drums). A door fixed as odds below the forfeit pays nobody, however many or few are born outside.
 - **Why no other doors.** Adoption by the heirless, long service and a marriage the drum allows are all doors a household can aim a child at: a great-aunt who will name it, a crew that elects its own. The lot can't be aimed. An heirless household still names its heir, a child unborn or anyone born to a place. Naming someone born outside is a placing, and placings go by the lot. (An open drum lets a giver choose, and trusts its blocks; open-drums.md.)
-- **The asking (Jeff, 21 Dec 2026: the lot is the rule, and drums break it now and then; particulars proposals).** The case that breaks it is nearly always the same. A childless aunt is nursed for years by a niece born outside, and wants her to have the place. She may not name her. She can leave the line for an heir blank, which risks the place going to the pool.
+- **The asking (Jeff, 21 Dec 2026: the lot is the rule, and drums break it now and then; the particulars below adopted 22 Dec).** The case that breaks it is nearly always the same. A childless aunt is nursed for years by a niece born outside, and wants her to have the place. She may not name her. She can leave the line for an heir blank, which risks the place going to the pool.
   - After the death, and never before, someone may ask the assembly to place the niece, by name. The whole drum votes on Booking Day. A promise made beforehand, or a will that names her, spoils the asking.
   - It is an act for one person and sets no precedent. It spends the lot's room, so that year's lot draws one fewer, and the clerk reads out that it has.
   - Tansy has passed about forty in its six hundred years of fitting, one every fifteen years. Against ~4,200 children born outside a year that is one in about 63,000. No household can aim a child at it, which is why the rule survives being broken.
@@ -282,7 +282,7 @@ About four drums in a hundred don't fit everyone (proposal): they voted the impl
 | 200 M | 50% | 2.00 | 0.55 | None, and the commons is down to a survival load |
 
 - **How fast.** From a free drum's 4.4 M placeless-born, once their couples have children as readily as anyone: a tenth over par in ~120 years at three children a couple and ~70 at four; the placed's private heat gone in ~240 and ~140; the wall in ~310 and ~180. At the wall the 55-day air reserve is 28 days.
-- **How a drum gets here.** A free drum's line outside can take off. An assembly can also vote to abolish the allowance. In those rare *unrestricted drums* (proposal) all the drum's children have equal standing. Where families keep births close to deaths the clock above need never start. See [Cowslip and Osier](unrestricted-drums.md) for two cases and what their neighbours do.
+- **How a drum gets here.** A free drum's line outside can take off. An assembly can also vote to abolish the allowance. In those rare *unrestricted drums* all the drum's children have equal standing. Where families keep births close to deaths the clock above need never start. See [Cowslip and Osier](unrestricted-drums.md) for two cases and what their neighbours do.
 
 ### How common (Jeff, 21 Dec 2026)
 - **About three drums in a hundred are free and one is marked.** The service drum is a single case at most. Most are among open-drums.md's thin drums, since they sit over par.
@@ -440,7 +440,7 @@ Why the Shade is saturated, as the 6 Nov models gave it. The arithmetic is exact
 | Pool drums with gifts and a draw | Shares from the pool; places by age | Two rights a couple; the childless give theirs to kin and friends; unspent rights drawn by lot | The fitting, out against a right; a child born without one has no share and no right of its own | A third is a gift or luck | Sorrel |
 | Pool drums with a market | Shares from the pool; places and goods by auction | Rights, sold | As above | Big families are rich | Lovage |
 | Free drums | Any | Any | Standing alone: nobody fitted; the forfeit, a keep, doors by adoption, service and marriage | One person in forty born outside; houses and their boxes; a line outside | Mugwort, the old Tansy (third-chair.md) |
-| Unrestricted drums | Any | None needed | Equal standing for all the drum's children | A family can raise children in rented rooms | Cowslip and Osier (proposal) |
+| Unrestricted drums | Any | None needed | Equal standing for all the drum's children | A family can raise children in rented rooms | Cowslip and Osier |
 | Marked drums | Any | Any | Only those born outside are fitted | A marked class | None written |
 | Service drums | Any | Any, for those with shares | None for the shareless, who pay for the commons they use | Servants at the floor; a workhouse | A rumour |
 | Counted drums | Any | None | The implants stay in; first and second births licensed by lot | The Count board | Rue |

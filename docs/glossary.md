@@ -434,7 +434,7 @@ Matches: free drum, free drums, marked drum, marked drums, service drum, service
 
 ### Unrestricted drums
 
-Drums that have abolished the birth allowance (proposal). Contraception is voluntary and all the drum's children have equal standing. A free drum still has an allowance. The home drum answers for a lodger's children under the certificate. See unrestricted-drums.md.
+Drums that have abolished the birth allowance. Contraception is voluntary and all the drum's children have equal standing. A free drum still has an allowance. The home drum answers for a lodger's children under the certificate. See unrestricted-drums.md.
 
 Matches: unrestricted drum, unrestricted drums
 
@@ -664,7 +664,7 @@ Matches: the Window
 
 ### Cowslip and Osier
 
-Two unrestricted drums on Merrow (proposal). Cowslip abolished the allowance six years ago after a Count. Osier has kept a register for four thousand years without one. Visitors disagree about what the children owe to their other table and what the drum owes to swaps. See unrestricted-drums.md.
+Two unrestricted drums on Merrow. Cowslip abolished the allowance six years ago after a Count. Osier says its register runs four thousand years without one, and other drums doubt it. Visitors disagree about what the children owe to their other table and what the drum owes to swaps. See unrestricted-drums.md.
 
 Matches: Cowslip, Osier
 
@@ -918,7 +918,7 @@ Matches: chart wall
 
 ### The crews' baths
 
-A bath on Ochre's deck 366 whose vault its retired back crews are tiling with the River from memory, a tile for every shift worked. See merrow-rows.md.
+A bath on Ochre's deck 366 whose vault its retired back crews are tiling with the River from memory, a tile for every shift Crew Street's retired hands worked. See merrow-rows.md.
 
 Matches: crews' baths
 
