@@ -117,7 +117,7 @@
   "r": 3025,
   "wall": null,
   "blurb": "Fifty metres of liquid hydrogen at 20 K wrapped round the whole drum: Sorrel's shield against cosmic rays, and the fuel it would burn in a Dark.",
-  "text": "The jacket is the largest thing Sorrel owns: about 450 million tonnes of liquid hydrogen, fifty metres thick over the hull and both end caps, kept at 20 K. It stops the cosmic rays that would otherwise pass through everyone in the drum. Nobody sees it. People know it only as the short dark of a glide train's Minute, and as the cold plant's bill: each watt of heat that creeps into the hydrogen costs about 47 watts to pump back out, which comes to 17 W a person. It is also the survival reserve's fuel. In a Dark the coolers stop, the jacket warms and boils a little, and every gram that boils off is burned in the fuel cells against the banked oxygen.",
+  "text": "The jacket is the largest thing Sorrel owns: about 450 million tonnes of liquid hydrogen, fifty metres thick over the hull and both end caps, kept at 20 K. It stops the cosmic rays that would otherwise pass through everyone in the drum. Nobody sees it. People know it only as the short dark of a glide train's Minute, and as the cold plant's bill: each watt of heat that creeps into the hydrogen costs about 47 watts to pump back out, which comes to 18 W a person. It is also the survival reserve's fuel. In a Dark the coolers stop, the jacket warms and boils a little, and every gram that boils off is burned in the fuel cells against the banked oxygen.",
   "detail": "Each person's share is about 3.2 tonnes of hydrogen. A 55-day Dark would boil off about 4 kg a head, a little less than the fuel cells would burn. Nothing is vented.",
   "canon": "habitat-design.md",
   "tags": [
@@ -546,7 +546,7 @@
   ],
   "at": {
    "deg": 254.0,
-   "z": 2295
+   "z": 2509
   }
  },
  {
@@ -664,7 +664,7 @@
   "r": null,
   "wall": null,
   "blurb": "The cryocooler halls that keep fifty metres of hydrogen at 20 K, spending forty-seven watts to pump each stray watt of heat back out of the jacket.",
-  "text": "Heat creeps into the jacket all the time, a little: about a third of a watt for every person in Sorrel, and a touch more that the moat lets through. Getting a watt out of something at 20 K costs about 47, so the cold plant draws some 3.4 GW, 17 W a head, around the clock. These halls at the back of Ring Nine are its biggest: rows of cryocoolers on the rim deck, their cold heads reaching down through the hull into the jacket, their warm ends handing heat to the coolant loop. The crews are mostly Wolf, and work in sixes. The coolers can pause in a Dark. The jacket boils a little, and the fuel cells burn every gram of what boils off.",
+  "text": "Heat creeps into the jacket all the time, a little: about a third of a watt for every person in Sorrel, and a touch more that the moat lets through. Getting a watt out of something at 20 K costs about 47, so the cold plant draws some 3.6 GW, 18 W a head, around the clock. These halls at the back of Ring Nine are its biggest: rows of cryocoolers on the rim deck, their cold heads reaching down through the hull into the jacket, their warm ends handing heat to the coolant loop. The crews are mostly Wolf, and work in sixes. The coolers can pause in a Dark. The jacket boils a little, and the fuel cells burn every gram of what boils off.",
   "detail": "Visitors' gallery on the landing above, Wednesdays. The slow chuff you hear is the coolers cycling, about once a second; the crews say they can tell a sick one by its rhythm.",
   "canon": "raft-habitat.md",
   "tags": [

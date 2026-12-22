@@ -14,7 +14,7 @@
 
 | | Questions |
 |---|---|
-| Open | 119 |
+| Open | 118 |
 | Deliberately open (story space) | 28 |
 | Answered elsewhere, with a pointer left in the doc | 36 |
 | Docs with questions still open | 27 |
@@ -170,7 +170,6 @@ Each links to its doc's own list, which is the source. Answered questions are le
 - [merrow-rows.md](merrow-rows.md#open-questions): **Who holds Ochre's High decks?** If back-crew service comes first for flats that house ~30 M, either Ochre has a great many crews or most of its High decks go some other way.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Carillon's Windows.** Seven galleries need nine rounds a day to show every eight-year-old the sky. Whether Carillon does that, keeps more galleries out of the flight's sight, or does not send every child is open.
 - [merrow-rows.md](merrow-rows.md#open-questions): **Night rates.** The wash house's 0.24 kWh by day and 0.16 from one till five is the first hourly price in the docs. economy.md gives only the direction. Whether a drum posts steps like these or a price that moves all day is open.
-- [merrow-rows.md](merrow-rows.md#open-questions): **Rings on the longer drum.** sorrel.md still gives a Ring as 417 m, a ninth of 3.75 km. On the 4.1 km drum it is ~456 m.
 - [eating-out.md](eating-out.md#open-questions): Restaurants on rafts with dearer or cheaper hours: how far does a cook's wage change a drum's food culture? *(deliberately open)*
 - [eating-out.md](eating-out.md#open-questions): Whether other rows of Merrow have guides of their own, and how the Row's guide is judged. *(deliberately open)*
 

@@ -285,7 +285,7 @@
     const veil = g.createLinearGradient(0, 0, 0, HZ);
     veil.addColorStop(0, "rgba(6,12,30,0.62)"); veil.addColorStop(0.7, "rgba(12,22,44,0.6)"); veil.addColorStop(1, "rgba(16,26,46,0.3)");
     g.fillStyle = veil; g.fillRect(0, 0, SW, HZ + 20);
-    // the end wall, 1.9 km off along the axis: its terraces ring the Spindle, lit for the evening
+    // the end wall, ~2 km off along the axis: its terraces ring the Spindle, lit for the evening
     const ex = 500, ey = 330, R0 = 250, r = makeRng(1111);
     for (const f of [0.9, 0.67, 0.5, 0.25, 0.1]) {
       const n = Math.round(70 * f) + 8;

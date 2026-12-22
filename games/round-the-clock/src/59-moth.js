@@ -1,5 +1,5 @@
 /* ---------- Moth: Crosswise ----------
-   The Spindle by night: the sunline is down, the nets are drawn back, and the axis is open for 3.75 km.
+   The Spindle by night: the sunline is down, the nets are drawn back, and the axis is open for 4.1 km.
    Within 75 m of it you weigh under 3% of a g, and people fly it in wing-sleeves with a hand lamp.
    Flying along the axis is easy. Flying across it is a lesson: the drum turns under you, so in the
    drum's own frame every sideways push curls antispinward, 6.5 degrees a second, whatever you do.
@@ -286,7 +286,7 @@
   registerEvent({
     id: "moth", hour: 10, name: "Crosswise",
     place: "The Spindle by night, the middle of the axis · under 0.03 g",
-    intro: "At lamp-night the nets come back and the whole axis opens: 3.75 km of flying in the dark, a hand lamp each. On Moth's night the clubs hang twelve hoops round the spar, each toward its own Hour, and the course runs rival to rival, straight across. Flying along the axis is easy. Across it, the drum turns under you and every path curls anti.",
+    intro: "At lamp-night the nets come back and the whole axis opens: 4.1 km of flying in the dark, a hand lamp each. On Moth's night the clubs hang twelve hoops round the spar, each toward its own Hour, and the course runs rival to rival, straight across. Flying along the axis is easy. Across it, the drum turns under you and every path curls anti.",
     how: "Hold and point: you push toward where you point. Thread each lit hoop. Your path will curl anti: use it.",
     keys: "arrows to push",
     marks: [5, 8, 11], unit: "hoops", fmt: (v) => String(v),

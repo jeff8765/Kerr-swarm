@@ -8,7 +8,7 @@ Read, in this order: this brief; `src/61-lark.js` (the reference game: copy its 
 
 ## The drum in one page
 
-- **Sorrel** is a spinning cylinder: radius 3,000 m at the rim, 3,750 m long, one turn every **110 s** (ω = 0.0571 rad/s). 200 million people. **Out is down; the middle is up.**
+- **Sorrel** is a spinning cylinder: radius 3,000 m at the rim, 4,100 m long, one turn every **110 s** (ω = 0.0571 rad/s). 200 million people. **Out is down; the middle is up.**
 - **Deck n** is at radius r = 3,000 − 4(n − 1) m and weighs **r ÷ 3,000** of rim weight. Deck 1 (the rim) is 1 g; deck 77 is 0.90 g; deck 201 is 0.73 g; deck 376 is the floor of **the Hollow** at 1,500 m, 0.50 g. Decks are 4 m apart with ~3 m ceilings.
 - **Bands:** the Keel (decks 1–15: the food plant, water, freight, the station rings; nobody lives there), the Low decks (16–113: families, schools), the Middle decks (114–301: most homes and work), the High decks (302–375: elders, who "go up" at about a hundred), the Hollow (the open middle, 3 km across: a park with a lake, orchards, lawns and sports grounds, under a **sunline** along the axis; the far side of it hangs 3 km overhead, upside down and perfectly sharp).
 - **The end walls** of the Hollow climb in terraces toward the axis, lighter with every tier: the Third (a third of a g), the Quarter, the Tenth, the Twentieth. **The Spindle** is the axis itself: within 75 m of it you weigh under 3% of a g and fly in wing-sleeves.

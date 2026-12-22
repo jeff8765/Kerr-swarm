@@ -400,7 +400,7 @@ function anyDoor(hour) {
 
 function initUI() {
   // the masthead's numbers
-  const floor = (() => { let a = 0; for (let n = 1; n <= 376; n++) a += TAU * deckR(n) * DRUM.L; return a / 1e6; })();
+  const floor = (() => { let a = 0; for (let n = 1; n <= 376; n++) a += TAU * deckR(n) * DRUM.FLOOR_L; return a / 1e6; })();
   $("#lede-doors").textContent = fmtInt(Math.round(DOORS / 100) * 100);
   $("#lede-years").textContent = String(Math.round(DOORS / 365.25));
   const facts = [["People", "200,000,000"], ["Decks", "376"], ["Floor", `${fmtInt(Math.round(floor / 100) * 100)} km², about Wales`], ["Neighbourhoods", fmtInt(DOORS)], ["One turn", "110 s"], ["Landmarks", String(PLACES.length)]];

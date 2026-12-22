@@ -4,7 +4,7 @@ Read `brief.md` first. This file is for the writers of the generator pools.
 
 ## What the generator does
 
-Sorrel has ~70,000 neighbourhoods: blocks of ~3,000 people, ~210 m on a side and five or six decks deep, on the residential decks (16–375, skipping line decks). Clicking any of them on the map opens a card built from the pools below. The same neighbourhood always gets the same card. A reader will open dozens of cards, so every item must stand on its own, read well next to any other item, and be specific enough to be remembered.
+Sorrel has ~70,000 neighbourhoods: blocks of ~3,000 people, ~230 m along the axis, ~210 m round and five or six decks deep, on the residential decks (16–375, skipping line decks). Clicking any of them on the map opens a card built from the pools below. The same neighbourhood always gets the same card. A reader will open dozens of cards, so every item must stand on its own, read well next to any other item, and be specific enough to be remembered.
 
 A neighbourhood card looks like this (an example, assembled by hand):
 

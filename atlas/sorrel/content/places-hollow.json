@@ -22,7 +22,7 @@
   ],
   "at": {
    "deg": 165.0,
-   "z": 1875
+   "z": 2050
   }
  },
  {
@@ -54,7 +54,7 @@
   ],
   "at": {
    "deg": 165.81,
-   "z": 1832
+   "z": 2003
   }
  },
  {
@@ -86,7 +86,7 @@
   ],
   "at": {
    "deg": 165.39,
-   "z": 1871
+   "z": 2046
   }
  },
  {
@@ -111,7 +111,7 @@
   ],
   "at": {
    "deg": 201.13,
-   "z": 1267
+   "z": 1385
   }
  },
  {
@@ -125,8 +125,8 @@
   "hour": 3,
   "r": 1500,
   "wall": null,
-  "blurb": "Nearly five square kilometres of apple trees across Heron, Owl and Bee, lit free by the sunline and kept in a rolling year.",
-  "text": "The orchards fill three Hours, Heron to Bee, from Ring 3 to Ring 7: nearly five square kilometres, mostly apples, with a few rows of pears and quince. The trees get their light free, because the Hollow is lit anyway. The apples still cost 4.4 kays at the greengrocer's, the same as the lamp-grown ones from the Keel's racks, and what the light didn't cost goes to the commons. Nothing outside tells a tree when to flower, so the crews tell it: sections are chilled, woken, brushed and picked in turn. Walk spinward from Heron to Bee and inside an hour you can pass a winter tent, a row in blossom and a row being picked, all under the same noon.",
+  "blurb": "Over five square kilometres of apple trees across Heron, Owl and Bee, lit free by the sunline and kept in a rolling year.",
+  "text": "The orchards fill three Hours, Heron to Bee, from Ring 3 to Ring 7: over five square kilometres, mostly apples, with a few rows of pears and quince. The trees get their light free, because the Hollow is lit anyway. The apples still cost 4.4 kays at the greengrocer's, the same as the lamp-grown ones from the Keel's racks, and what the light didn't cost goes to the commons. Nothing outside tells a tree when to flower, so the crews tell it: sections are chilled, woken, brushed and picked in turn. Walk spinward from Heron to Bee and inside an hour you can pass a winter tent, a row in blossom and a row being picked, all under the same noon.",
   "detail": "Orchard paths are open on your turn; the trees are not. Picking is by the crews and the rota. An apple from these rows is a gift, never a snack.",
   "who": {
    "name": "Benedek Arro",
@@ -143,7 +143,7 @@
   ],
   "at": {
    "deg": 66.07,
-   "z": 1957
+   "z": 2140
   }
  },
  {
@@ -169,7 +169,7 @@
   ],
   "at": {
    "deg": 103.13,
-   "z": 1045
+   "z": 1143
   }
  },
  {
@@ -200,7 +200,7 @@
   ],
   "at": {
    "deg": 35.63,
-   "z": 1615
+   "z": 1766
   }
  },
  {
@@ -225,7 +225,7 @@
   ],
   "at": {
    "deg": 110.62,
-   "z": 2344
+   "z": 2563
   }
  },
  {
@@ -256,7 +256,7 @@
   ],
   "at": {
    "deg": 73.13,
-   "z": 2760
+   "z": 3018
   }
  },
  {
@@ -270,8 +270,8 @@
   "hour": 8,
   "r": 1500,
   "wall": null,
-  "blurb": "Nearly seven square kilometres of grass across Swift, Badger and Moth, where most of Sorrel's turns are spent on a cloth.",
-  "text": "From Ring 2 to Ring 8 the three Hours from Swift to Moth are lawn: short grass, a few big trees, and nearly seven square kilometres of picnic. This is where a family on its turn spreads a cloth, takes the lids off and looks up. Food cools fast in heliox, so picnics come in lidded crocks in quilted bags, and the first rule of a Sorrel picnic is that the lid goes back on between helpings. Shadows here are sharp on their spinward and anti sides and soft toward the ends of the drum, because the light comes from a line, and they don't move all day. Under the trees at noon it's still brighter than any room in Sorrel.",
+  "blurb": "About seven and a half square kilometres of grass across Swift, Badger and Moth, where most of Sorrel's turns are spent on a cloth.",
+  "text": "From Ring 2 to Ring 8 the three Hours from Swift to Moth are lawn: short grass, a few big trees, and about seven and a half square kilometres of picnic. This is where a family on its turn spreads a cloth, takes the lids off and looks up. Food cools fast in heliox, so picnics come in lidded crocks in quilted bags, and the first rule of a Sorrel picnic is that the lid goes back on between helpings. Shadows here are sharp on their spinward and anti sides and soft toward the ends of the drum, because the light comes from a line, and they don't move all day. Under the trees at noon it's still brighter than any room in Sorrel.",
   "detail": "Mown in the lamp-night by robots that are gone by lamp-dawn. Cloths and crocks can be borrowed at any pavilion, free, and go back folded, or the next family mentions it.",
   "tags": [
    "picnic",
@@ -281,7 +281,7 @@
   ],
   "at": {
    "deg": 226.96,
-   "z": 775
+   "z": 847
   }
  },
  {
@@ -524,7 +524,7 @@
   ],
   "at": {
    "deg": 214.26,
-   "z": 3360
+   "z": 3710
   }
  },
  {
@@ -549,7 +549,7 @@
   ],
   "at": {
    "deg": 296.3,
-   "z": 3315
+   "z": 3665
   }
  },
  {
@@ -745,7 +745,7 @@
   ],
   "at": {
    "deg": 187.49,
-   "z": 3462
+   "z": 3812
   }
  },
  {
@@ -776,7 +776,7 @@
   ],
   "at": {
    "deg": 170.83,
-   "z": 3403
+   "z": 3753
   }
  },
  {
@@ -807,7 +807,7 @@
   ],
   "at": {
    "deg": 225.76,
-   "z": 3489
+   "z": 3839
   }
  },
  {
@@ -832,7 +832,7 @@
   ],
   "at": {
    "deg": 106.29,
-   "z": 3529
+   "z": 3879
   }
  },
  {
@@ -863,7 +863,7 @@
   ],
   "at": {
    "deg": 354.16,
-   "z": 3437
+   "z": 3787
   }
  },
  {
@@ -894,7 +894,7 @@
   ],
   "at": {
    "deg": 130.04,
-   "z": 3685
+   "z": 4035
   }
  }
 ]
