@@ -54,10 +54,8 @@ How far each has got:
 |---|---|
 | Chervil | everything above |
 | Sloe | profile, its own halls, shops and rooms, five landmarks (the Pump Hall, the Din, the Hush, the Long Slate, the silent wood), and a story |
-| Kittiwake, Carillon, Rue, Lovage | profile and the drum's own halls, shops, rooms and court middles |
-| Tansy | profile, halls, court middles and large rooms |
-| Squall | profile, halls and court middles |
-| Gloaming, Sorrel, Yarrow, Borage, Dulse, Madder, Ochre, Spelt | profile: regions, looks, clock, words, station and Hollow, with Chervil's kinds of shop and room standing in |
+| Every other drum | profile (regions, looks, clock, words, station and Hollow) and the drum's own halls, shops, rooms and court middles; landmarks and stories are designed in `content/drums/` and not built |
+| Ochre, Spelt | as above, and one room each from `docs/merrow-rows.md`: the Drab (deck 44) and the Boot Room (deck 118) |
 
 `src/drums/README.md` is the contract a drum's modules are written to. `node tools/drums.mjs` loads every drum and visits its start, home block, Hollow and one block of each region.
 

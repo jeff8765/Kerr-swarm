@@ -219,7 +219,28 @@ baths, inns, markets, theatres and the rest) were drawn for Chervil. In a block 
 The shared inn's name is one of twelve; the one that is Chervil's THREE NIGHTS is `words.inn` where a drum gives it.
 
 One block can be given what its region would only give by chance: an entry of `PROFILE.named` may carry
-`middle: '<a court middle's key>'` and `centre: '<a centre kind>'` beside its `name`, `hall`, `cook` and `dish`.
+`middle: '<a court middle's key>'` and `centre: '<a centre kind>'` beside its `name`, `hall`, `cook` and `dish`, and
+`xl: '<a special kind>'`, which makes the block's extra-large room that kind and changes no other block (Ochre's Drab,
+Spelt's Boot Room). A kind that no region's mix names then stands on that block alone.
+
+### The room kit
+
+`roomkit.js` builds a whole lot from a short spec and a function, and is what most drums' `lots_own*.js` are made with:
+
+```js
+import { drumLot, drumCentre, drumMiddle } from '../roomkit.js';
+drumLot('room.example', { place: 'rue-example', title: 'The Example', hours: [8, 20], wall: '#e8e0d0', dado: '#334' }, async (c) => {
+  c.table(c.W / 2, c.D / 2, 2, 1, { seats: 4 }); c.talk(c.W / 2, 2, c.first, 'Hello.', [['Hello', ['"Hello again."']]]);
+});
+```
+
+- The kit draws the front, floor, walls, ceiling, beams, sign and glow, and handles closed hours. `c` is the room in its
+  own coordinates: `u` along the front (0 to `c.W`), `y` up, `q` in from the front (0 to `c.D`), whichever way the lot faces.
+- A spec value may differ by region: `{ any: ..., heat: ... }`. Always give `any`.
+- `drumCentre` is a hall open to the court (`c.bays`, `c.lanes`, `c.eat`); `drumMiddle` a round court middle (`c.cu`, `c.cq`, `c.R`).
+- `roomkit_props.js` adds the furniture and machines (`c.range`, `c.workbench`, `c.vat`, `c.bed`, `c.stand` ...).
+- `c.act`, `c.read`, `c.does`, `c.talk` and `c.sell` are things to do; `c.mover` and `c.every` are things that move;
+  `await c.tick()` between heavy parts keeps the build off the frame.
 
 The home block and the arrival station are at `[0, 0, 3]` in every drum, which is Ring Two (a block's ring is
 `floor(j / 2) + 1`, One to Nine along the drum): the Glide comes in at the same ring everywhere. Where a design

@@ -31,9 +31,9 @@ kettle wall (six 200-litre kettles at sixty) at the other. The variant places ar
 **Region notices.** The engine reads `NOTICES` drum-wide. The design's per-region notices are on each region as
 `notices` and in `content_city.js` `REGION_NOTICES`, for a builder who wants them per region.
 
-## Lot keys not yet built (section 5)
+## Lot keys (section 5; all built)
 
-Every key below falls back to the plain lot today. The ones marked * are in nearly every Dulse block and matter most.
+Every key below is built, in `lots_own_small.js` and `lots_own_large.js`. The ones marked * are in nearly every Dulse block and matter most.
 
 | key | place id | where |
 |---|---|---|

@@ -22,7 +22,11 @@ Rings: the engine puts home and the arrival station at Ring Two (cell `[0,0,3]`)
 the station is Ring Five. The station's sign and words say Station Ring Two, to match the block cards. Pell's keeps Ring Five
 (`[0,0,8]`, Ovenside), and the Long Press keeps Ring Four (`[17,0,6]`).
 
-## Lots not yet built (they fall back to generic lots now)
+## Lots (all built)
+
+In `lots_own_small.js` and `lots_own_large.js`, with the room kit (`../roomkit.js`, `../roomkit_props.js`). `special.bootroom` stands on
+one block only, `16:12:3` (Heelbury, in the pinned quarter Latchgate; place `spelt-bootroom`; docs/merrow-rows.md). Lines that say
+"you've been away" ask `away(gm)` (exported by `lots_own_small.js`).
 
 Most important first. Each has a PLACES record in content_world.js (`spelt-<kind>`), and region mixes already ask for them.
 
@@ -39,9 +43,9 @@ Most important first. Each has a PLACES record in content_world.js (`spelt-<kind
 11. `shop.paperworks`: remade paper by weight, and printed cards for a card home. Place `spelt-paperworks`.
 12. `shop.stakes`: plot stakes, twine and labels. Place `spelt-stakes`.
 
-Court middles (`mix.court`): `stakeplot` (a block's trial strip in tubs), `ovenstone` (a common oven in the court), `lateclock`
-(the clock that is two and a half hours behind), `lampup` (the lamp-lighter's post). Places `spelt-stakeplot`, `spelt-ovenstone`,
-`spelt-lateclock`, `spelt-lampup`. Until they are built they fall back to the court's default middle.
+Court middles (`mix.court`): `stakeplot` (a block's trial strip in tubs), `ovenstone` (a stone bench warmed by the loop), `lateclock`
+(the clock three hours behind), `lampup` (the 04:30 board). Places `spelt-stakeplot`, `spelt-ovenstone`,
+`spelt-lateclock`, `spelt-lampup`.
 
 ## Landmarks (areas; each has PLACES records already)
 

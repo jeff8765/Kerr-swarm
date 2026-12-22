@@ -55,8 +55,8 @@ Places: `gloaming-supperhall`, `gloaming-boxroom`, `gloaming-ballroom`; the home
 ## New lot kinds (section 5)
 
 Most important first, in bold: the kinds of ordinary life that have nothing to do with watching the dusk, so that most of
-Gloaming reads as blocks that eat, wash, sleep early and dance. Nobody has built any of these yet; until they are
-registered each falls back to the plain lot of its kind.
+Gloaming reads as blocks that eat, wash, sleep early and dance. All are built, in `lots_own_small.js` and
+`lots_own_large.js`, with the room kit (`../roomkit.js`, `../roomkit_props.js`).
 
 | key | what | where it appears (weight) | design |
 |---|---|---|---|

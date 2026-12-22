@@ -4,7 +4,7 @@ Every id a later builder of Ochre needs, with the design section it comes from (
 The profile is `profile.js`; regions and their mixes are in `regions.js`, looks in `looks.js`, people, the station, the
 Hollow and the drum's sound in `setting.js`, word lists and dishes in `content_city.js`, boards, notices, band and stair
 lines and court cards in `content_boards.js`, places, cast, discoveries, customs, items and tips in `content_world.js`,
-overheard lines in `content_chatter.js`. `places.json` is `[]`.
+overheard lines in `content_chatter.js`. `places.json` lists the two lot modules.
 
 ## Regions (section 3)
 
@@ -57,7 +57,9 @@ The dish tables for each form are in `content_city.js`: `WORKS_TABLE`, `CREW_TAB
 ## New lot kinds (section 5)
 
 Most important first, in bold. These are what makes a block read as Ochre's: the colour trades, the heat trades and the
-foster houses. Nobody has built any yet; until they are registered each falls back to the plain lot of its kind.
+foster houses. All are built, in `lots_own_small.js` and `lots_own_large.js`, with the room kit
+(`../roomkit.js`, `../roomkit_props.js`). `special.drab` stands on one block only, `4:12:6` (Low Yellow, in the pinned quarter
+Undertone; place `ochre-drab`; docs/merrow-rows.md).
 
 | key | what | where (weight) | place | design |
 |---|---|---|---|---|

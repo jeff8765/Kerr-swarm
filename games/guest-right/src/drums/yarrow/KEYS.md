@@ -5,7 +5,7 @@ design, `content/drums/yarrow.md`. Files: `profile.js` (drum-wide fields, pins, 
 content), `regions.js` (the six regions: mixes, plans, names, sound), `looks.js` (one look per region plus the base, and
 how people dress), `hollow.js` (the school lawns), `content_city.js` (names, trades, dishes, pride, notices, band and
 stair lines, court cards, and each region's own halves, pride and notices), `content_world.js` (CAST, PLACES),
-`content_journal.js` (DISCOVERIES, CUSTOMS, ITEMS, TIPS), `content_chatter.js` (CHATTER). `places.json` is `[]`.
+`content_journal.js` (DISCOVERIES, CUSTOMS, ITEMS, TIPS), `content_chatter.js` (CHATTER). `places.json` lists the two lot modules.
 
 A lot module reads where it stands from `LOOK.region` (`src/world/look.js`): `LOOK.region.id` is one of the region ids
 below. Use it to vary one kind by region (the rack keeps early hours in the Knock-down and takes requests on the Old
@@ -47,14 +47,14 @@ The named block (`profile.named`): **Kerfholt** (section 8), avenue Holly Camber
 Kerfholt Rack", cook Zainab Gyamfi (cast `zainab`), dish "the long bowl". Its places: `yarrow-kerfholt-rack`,
 `yarrow-flat` (flat 4-21, a Margin flat, the card "What is wrong with these chairs?"), `yarrow-kerfholt-frontroom`.
 
-## Lot keys the mixes name that nobody has built yet
+## Lot keys the mixes name (all built)
 
 They matter most in this order: **`centre.rack`** (four regions of six: nearly every block on every band),
 **`special.frontroom`** (every Sitters' block, the drum's largest region), **`special.craftschool`** (nearly every
 school block, one Yards block in three), **`middle.firstwall`** (the Schools' court and a Yards court in three),
 **`room.markroom`**, **`shop.secondtry`**, **`special.slack`**, **`special.stockhouse`**, **`centre.crit`**,
-**`centre.lending`**, then the rest. Until each is built it falls back to the plain hall, room, shop, special or the
-court's tables, in the region's colours.
+**`centre.lending`**, then the rest. All are built, in `lots_own_small.js` and `lots_own_large.js`,
+with the room kit (`../roomkit.js`, `../roomkit_props.js`).
 
 Centres (section 5):
 - `centre.rack` (yards, knockdown, sitters, oldbench): the block's free Mill table, cooked by a person; the counter

@@ -53,7 +53,7 @@ Places: `borage-tasting`, `borage-breakfast`, `borage-brighthall`; the home bloc
 
 Most important first, in bold: the kinds that are **not** about the fair, the light or the fountains, so that most blocks
 of Borage read as ordinary, kept, fed blocks. The fair's kinds sit mostly in the Lantern quarters (22% of the Low decks
-at most). Nobody has built any of these yet; until they are registered each falls back to the plain lot of its kind.
+at most). All are built, in `lots_own_small.js` and `lots_own_large.js`, with the room kit (`../roomkit.js`, `../roomkit_props.js`).
 
 | key | what | where it appears (weight) | design |
 |---|---|---|---|

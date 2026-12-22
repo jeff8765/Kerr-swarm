@@ -461,3 +461,13 @@ Inside the game:
 10. **The Sound Larder:** every block's choir recorded once a year. Fits "every block has a choir" and gives the archive a reason to exist.
 11. **The dusk book** on the Warming Shelf, every dusk written up since the year after the Count. A record of light-painting kept the way the Ledger keeps people.
 12. **Wedding petals of dyers' offcuts,** thrown high at a third of a g and swept up for the next wedding. A low-weight custom that wastes nothing.
+
+# Part three: the other drums' rooms
+
+Each drum's design, `content/drums/<id>.md`, marks what it invented, and the rooms follow those designs. The builders added, in every drum: the keepers' and customers' extra lines, the entries on boards, cards, books and ledgers, small prices for things to do, and names drawn from the drum's own lists. None of that is canon.
+
+Two rooms come from `docs/merrow-rows.md`, which is canon. What the game adds to them:
+
+- **The Drab (Ochre, deck 44).** The block's name (Low Yellow); that a minute of white lasts twenty seconds of play and six of the twelve balls are called; the keeper's staff counter, benches and scarves on the wall; Renske Abiola's lines beyond her printed card.
+- **The Boot Room (Spelt, deck 118).** The block's name (Heelbury); the cobbler's bench, the packs on their rail and the letters to hosts; a bed kept made up that nobody sleeps in; that Larkgarth has a pin on the map; Gudrun Reyes's lines about it all.
+

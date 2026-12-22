@@ -44,8 +44,8 @@ The design's tilts by Ring and Hour are each region's `weight(q)` (see "The Hour
 
 ## New lot kinds (section 5)
 
-Most important first. Nobody has built these yet; until they are registered each falls back to the plain lot of its
-kind, and the sweep lists them.
+Most important first. All are built, in `lots_own_small.js` and `lots_own_large.js`, with the room kit
+(`../roomkit.js`, `../roomkit_props.js`).
 
 | key | what | where it appears | design |
 |---|---|---|---|

@@ -8,7 +8,7 @@
 // lot for lot. Its Middle-deck quarters, which no hand-built place touches, take the design's Ringside mix, the seat
 // desk among it.
 //
-// Lot keys a mix names that nobody has built yet fall back to the plain shop, room, special or hall:
+// The lot keys only Chervil's mixes name, built in lots_own.js:
 //   centre.cookhouse; special.lidfloor; shop.standing; room.seats; middles modelhollow and settles.
 import { TRADES } from '../../content/city.js';
 import { SITTINGS, LIDWORKS, SMALLTABLES, LENT, LAMPLOUGH, APRONS } from './looks.js';
