@@ -694,13 +694,13 @@ Matches: Carillon, Dulse
 
 ### Madder and Ochre
 
-Neighbours on Merrow's Pigment Row, which grinds colours for the raft: Madder a counted drum that has just kept a Margin and gone open; Ochre a steady drum whose back crews take a guest for a shift. Madder's wash houses fill at one in the morning for the night rate, and Ochre's retired crews are tiling the River into the vault of their baths. See wander-year.md, merrow-rows.md.
+Neighbours on Merrow's Pigment Row, which grinds colours for the raft: Madder a counted drum that has just kept a Margin and gone open; Ochre a steady drum whose back crews take a guest for a shift. Madder's wash houses fill at one in the morning for the night rate, and Ochre's retired crews are tiling the River into the vault of their baths. Nearly all of Ochre is neither crew nor grinder, and one of its halls, the Drab, is lit so that no colour shows. See wander-year.md, merrow-rows.md.
 
 Matches: Madder, Ochre
 
 ### Spelt
 
-A maker drum on Merrow's Grain Row, home of Pell the baker and the raft loaf. Most of what it bakes is everyday bread for its night crews. See wander-year.md, merrow-rows.md.
+A maker drum on Merrow's Grain Row, home of Pell the baker and the raft loaf. Most of what it bakes is everyday bread for its night crews. Its Boot Room is a house for people who never took a wander year. See wander-year.md, merrow-rows.md.
 
 Matches: Spelt
 
@@ -910,11 +910,23 @@ A bath on Ochre's deck 366 whose vault its retired back crews are tiling with th
 
 Matches: crews' baths
 
+### The Drab
+
+A billiard hall on Ochre's deck 44 under sodium lamps that show no colour. Players see the balls in white light for one minute and then play them from memory. See merrow-rows.md.
+
+Matches: the Drab
+
 ### Pell's
 
 Pell's bakehouse on the Baker's Arcade, deck 17 of Spelt. Its Crock Room keeps every spoon of starter a wanderer leaves, and the year's mother. See wander-year.md, merrow-rows.md.
 
 Matches: Pell's, Crock Room
+
+### The Boot Room and the Short Road
+
+A house on Spelt's deck 118 for people who never left on a wander year. Its walkers take the Short Road, a year of three-night stays in their own drum's blocks, in the beds of wanderers who are away. See merrow-rows.md.
+
+Matches: Boot Room, Short Road
 
 ### The Wanderers' Galley
 
