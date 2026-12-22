@@ -14,7 +14,7 @@
 - **A drawn-holdings drum** (families.md § Kinds of drum). Places pass whole to one heir. A household has two children by right and a third by leave. The heirless name an heir for their place, and the rest of the drum's room is drawn by lot.
 - **Fitted,** like nearly every drum on the Row. Everyone has a contraceptive implant from fourteen. A couple with a place has theirs out for the asking, for two children, and again on a permit for a third.
 - **Draw Day** falls a week after Booking Day, when the year's room has been counted. About 43,600 permits are drawn at the nine station rings, some 4,850 at each, and every one is read out with the name of a household that ended without an heir. At five seconds a name it takes about seven hours. A couple with two children and none outside has about one chance in 450 each year, and one in eighteen over the twenty-five years it can enter.
-- **The placings** are read last. Everyone born outside and not yet placed is entered from eighteen to sixty, and Tansy draws about 250 a year, twenty-eight at each ring: one chance in about 680 a year, and one in seventeen over a life. It is the only door.
+- **The placings** are read last. Everyone born outside and not yet placed is entered from eighteen to sixty, and Tansy draws about 250 a year, twenty-eight at each ring: one chance in about 680 a year, and one in seventeen over a life. It is the only door in the rules. About once in fifteen years the assembly places one person by name (families.md § Placing).
 - **The keepers of the draw** are seven people from other drums of the Row, sworn for seven years and lodged at the drum's cost. Tansy's own offices of trust are full of people with no heirs, and those people have nieces and nephews.
 - **Waiting wallets.** About six million of Tansy's shares are unheld on any day, each waiting in a family for its next child. Tansy lends the dividend of one to each of its people born outside, from eighteen, for life.
 - **Its history.** Tansy fitted nobody until its last Count, about six hundred years ago. Before that it was a free drum: one person in forty born outside and shareless, a keep posted at every ring, and houses on one place in fifty, which it once emptied (the Emptying, about nine hundred years ago) and spent seven centuries refounding. The old Count board hangs in the Register hall. The motion to take the implants out again comes to the ballot about once a generation.
@@ -202,7 +202,7 @@ Afterwards they take her along the Quaysides to Strain & Vintage and she lets th
 - **Smaller things.** "Born outside"; "third chair", "carrying a chair" and "handed one"; "having them out"; a strain listed under its keeper's name.
 
 ## Questions it raises
-The questions about rules (whether the lot should be the only door, what a trust owes a widow from across the line, what a certificate is worth to a host) are in the open questions of families.md. The sketch's own:
+The questions about rules (what a trust owes a widow from across the line, what a certificate is worth to a host) are in the open questions of families.md. The sketch's own:
 
 - **The week to decide.** Dov and Marguerite could have ended the pregnancy and stayed in the draw. Whether a drum should ask that of a couple it failed, and whether any other rule keeps mercy from becoming the leak.
 - **The other sixteen.** Nell is elected to a house, marries late and is never drawn. What the same life looks like for a third chair whose parents cut, in a block that knows it. (deliberately open)

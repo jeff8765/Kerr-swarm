@@ -414,9 +414,21 @@ A couple's visit to the clinic when its place has come, to have its implants tak
 
 Matches: having them out, had theirs out
 
+### Not yet
+
+What a steady drum's clinic writes beside a fourteen-year-old who refuses the fitting (proposal). No clinician fits an arm that is pulled away, so the drum asks again each year, and the refuser's own household can't enter the draw until it is fitted. An open drum writes *no*, on the block court's record. See families.md § Saying no, which-arm.md.
+
+Matches: none
+
+### The asking
+
+A vote of a fitted drum's whole assembly to place one person born outside, by name, against the rule that placings go by the lot (proposal). Usually it is for a niece who nursed a childless aunt. It can only be asked after the death, sets no precedent and takes one name off that year's lot. Tansy passes one about every fifteen years. See families.md § Placing.
+
+Matches: none
+
 ### Free drums
 
-Drums that fit nobody and hold their numbers by standing alone (proposal): about three in a hundred. Births outside the allowance settle at seven to fifteen for every placing, so about one person in forty is placeless-born, shareless and at the door of a house, and over tens of thousands of years a line outside takes off and the drum counts. Marked drums fit only those born outside, and service drums let the shareless have the children they can pay for, at the survival floor. See families.md § Drums that chose otherwise.
+Drums that fit nobody and hold their numbers by standing alone: about three in a hundred. Births outside the allowance settle at seven to fifteen for every placing, so about one person in forty is placeless-born, shareless and at the door of a house, and over tens of thousands of years a line outside takes off and the drum counts. Marked drums, about one in a hundred, fit only those born outside. The service drum, where the shareless have the children they can pay for at the survival floor, is one notorious case or a rumour. See families.md § Drums that chose otherwise.
 
 Matches: free drum, free drums, marked drum, marked drums, service drum, service drums
 
