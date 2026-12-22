@@ -8,7 +8,8 @@ const WORLD = {
   QUAY_MS: 174.4,      // quay speed, m/s
   HOP_S: 140,          // glide hop, s
   C_KMS: 299792.458,
-  PLACES: 200000000,   // places per nation drum (the raft standard)
+  SHARES: 200000000,   // shares per nation drum, one a person (the raft standard)
+  PLACES: 90000000,    // places per nation drum, one a household
   LIFE: 120,           // years
 };
 
@@ -182,9 +183,9 @@ const KIND_BLURB = {
   wood: "An open drum of dim woods and long silences, where people carry slates.",
   fair: "An open drum of light and spectacle, with the rents returned to everyone.",
   maker: "An open drum of craft schools, famous for one thing people glide in to buy.",
-  steady: "A decent drum, near par, with no Margin to speak of.",
-  thin: "A crowded drum of overspent holdings, cheerful about it, mostly.",
-  counted: "A drum that licenses its births and posts the Count at every platform.",
+  steady: "A decent drum, a hair over par, with no Margin to speak of.",
+  thin: "A crowded drum, over par and not counting, cheerful about it, mostly.",
+  counted: "A drum that licenses its births by lottery until it is back at par, and posts the Count at every platform.",
 };
 
 function kindOf(x, y, blk) {

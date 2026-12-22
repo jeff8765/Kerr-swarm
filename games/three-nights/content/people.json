@@ -1702,7 +1702,7 @@
     "quayside"
    ],
    "doing": [
-    "peeling off a suit liner with a great sigh",
+    "peeling off a cold-room jersey with a great sigh",
     "holding a cup of broth in both hands after a cold shift",
     "showing a trainee how to read a dose badge",
     "sorting a bag of pump seals by size on an upturned crate",
@@ -1716,7 +1716,7 @@
     "My mother didn't want me going out. Now she asks what the River looked like after every shift, as if I'm reporting back. Some days I say 'same as yesterday'. It never is.",
     "{nb}'s crews and ours share a hut behind the radiators, where the two drums' panels meet. The kettle is ours. The chairs are theirs. Nobody has ever moved either."
    ],
-   "knows": "Back-crew work on the radiator panels: sleds, suits, ammonia leaks and pumps, the dose, the River, the Shelf and the black shapes of other rafts, and the crews' bets and habits."
+   "knows": "Back-crew work on the radiator panels: closed sleds, ammonia leaks and pumps, the dose, the River, the Shelf and the black shapes of other rafts, and the crews' bets and habits."
   },
   {
    "role": "back-crew trainee",
@@ -1732,7 +1732,7 @@
     "platform"
    ],
    "doing": [
-    "practising a suit-seal drill with clumsy gloved hands",
+    "practising a hatch-seal drill on an empty table",
     "reading a back-crew manual with a cup holding the page down",
     "listening to two old crew hands with a very straight face",
     "checking a brand-new dose badge for the fourth time",
@@ -1746,7 +1746,7 @@
     "Half the trainees in my year glided over from {nb} to learn here. They think we rush. We think they've never been late to anything in their lives.",
     "My family thinks it's dangerous. It's mostly cold, careful and slow. The most dangerous thing I've done this month is eat the crew-room stew."
    ],
-   "knows": "Training for the back crews: suit drills, signing for the dose, the first sight of the River from a sled, the old hands' habits and teasing, and why someone young would choose the job."
+   "knows": "Training for the back crews: hatch drills, working from inside a closed sled, signing for the dose, the first sight of the River from a sled, the old hands' habits and teasing, and why someone young would choose the job."
   },
   {
    "role": "retired back-crew hand",
@@ -4023,7 +4023,7 @@
     "It isn't about looks. It's about who'll still laugh at the same thing in sixty years.",
     "With the Glide free, your neighbourhood is twenty drums wide. Billions of people a few minutes away, and still people marry someone from the next block. I find that very touching.",
     "I've made {n} dozen matches. Most held. The ones that didn't are friends now, which is the second-best thing I make.",
-    "Places matter. Two people who hold places can set up a home. One with and one without have to be patient. I tell them patience is romantic. Sometimes they believe me.",
+    "Places matter. A couple only needs one, and whoever hasn't got it moves in. Two people with none can wed whenever they like, but the children have to wait. I tell them patience is romantic. Sometimes they believe me.",
     "Here three nights? Then you've time for one dinner. Sit at the hall next to whoever's eating alone. That's all the advice I've ever needed to give.",
     "A family in {nb} keeps asking me to find someone for their son. The son keeps asking me not to. I'm on the son's side, for now."
    ],
@@ -4853,7 +4853,7 @@
     "If you're staying in {block}, come to the hall tonight. They're doing his favourite stew. It's a terrible stew. Everybody's coming.",
     "My little cousin asked if I'm rich now. I've got his room, his chair and his herb shelf. In a drum, that's about as rich as anyone gets."
    ],
-   "knows": "Inheriting a grandparent's place: how places pass to heirs in the household, what changes and what doesn't, marriage and children waiting on places, grief and the small rituals after a death."
+   "knows": "Inheriting a grandparent's place: how places pass to heirs in the household, what changes and what doesn't, children waiting on places, grief and the small rituals after a death."
   },
   {
    "role": "adult on a dark fast",
@@ -5021,14 +5021,14 @@
     "checking the night's guest count against a slate"
    ],
    "lines": [
-    "Places, people, Margin, births, deaths, guests tonight. The whole drum on one wall. People think it's numbers. Look lower down. It's names.",
+    "Shares, people, Margin, places, births, deaths, guests tonight. The whole drum on one wall. People think it's numbers. Look lower down. It's names.",
     "Each newborn's name goes up beside the name of the dead whose share they carry. I read them out at lamp-dawn. Sometimes a family comes to hear it. Sometimes it's just me and the broth queue.",
     "You're on it, you know. Guests tonight. You're one of that number. Most wanderers come and stare at it as if they'll find their own face.",
     "On Booking Day the whole block crowds this board for the year's figures. I stand at the back and watch faces instead of numbers. You learn more.",
     "My grandmother's name went up in the deaths the year I started. A week later, beside it, a baby called {name}. I've watched that child grow up from the top of this ladder.",
     "If anyone in {nb} asks where you stayed, say here, and say the board was tidy."
    ],
-   "knows": "The Ledger at the station ring: places, people, the Margin, births, deaths and guests, reading each newborn's name beside the dead's, the Booking Day figures, and what the numbers mean to the drum."
+   "knows": "The Ledger at the station ring: shares, people, the Margin, places, births, deaths and guests, reading each newborn's name beside the dead's, the Booking Day figures, and what the numbers mean to the drum."
   },
   {
    "role": "assembly member drawn by lot",
@@ -5204,7 +5204,7 @@
     "Want a quiet hour in the Hollow? Ask a newlywed. We were given so many Hollow hours as gifts we can't use them all.",
     "We glide to {nb} on {weekday}s to eat with my partner's parents. They keep asking about grandchildren. We keep bringing herbs."
    ],
-   "knows": "Marrying young in an open drum: lent Margin flats, waiting for a share before children, wedding gifts and borrowed furniture, family on both sides, and starting a home with no hurry."
+   "knows": "Marrying young in an open drum: lent Margin flats, waiting for a place before children, wedding gifts and borrowed furniture, family on both sides, and starting a home with no hurry."
   },
   {
    "role": "wanderer just home from the far side",
@@ -5746,15 +5746,15 @@
     "dozing upright on a bench with a bag held firmly on the lap"
    ],
    "lines": [
-    "Births here follow deaths, so every baby I catch, somebody's share has come free somewhere in the drum. I don't think about it at the time. I think about it on the way home.",
+    "Every baby I catch will carry a share that somebody has finished with. Sometimes it's free already. As often the baby gets here first, and waits. I don't think about it at the time. I think about it on the way home.",
     "A drum this size sees about four thousand babies a day. I'm there for a handful a week. Every single one is the first baby ever, to the people in the room.",
     "The clinic sees nearly every birth. The odd one comes too fast, in a lift or on a stair. I've caught one in a cab. The cab leaned. The baby didn't mind.",
-    "A third child is still news here. A fourth gets talked about in the baths. I just ask everyone to keep their voices down. The baby has to sleep.",
+    "A third child is still news here. I just ask everyone to keep their voices down. The baby has to sleep.",
     "Lots of families here name a child for the one whose share they'll carry. I tell new parents that's the name. The nickname is theirs to choose.",
     "I trained in {nb}, where they hum to the babies. I tried it here. Now half the parents hum too, and nobody remembers why.",
     "The oldest midwife in the drum caught three babies by hand lamp in the Eleven Days. She's over a hundred now and still comes to every naming she's asked to."
    ],
-   "knows": "Midwifery in a drum where births follow deaths: the clinic, births at home and in odd places, how many babies a drum sees, naming children, families' first nights, and what it is like to catch a baby."
+   "knows": "Midwifery on Merrow, where births follow places and shares follow deaths: the clinic, births at home and in odd places, how many babies a drum sees, naming children, families' first nights, and what it is like to catch a baby."
   },
   {
    "role": "clinic nurse",
@@ -6133,19 +6133,19 @@
    ],
    "doing": [
     "reading a child's drawing upside down with great seriousness",
-    "wrapping a parcel of sweets for a relative in {nb}",
+    "wrapping a parcel of sweets for a small relative upstairs",
     "telling a long story to a child who keeps interrupting",
     "laughing at a card from a small relative"
    ],
    "lines": [
-    "My sister in {nb} had one child and wanted two. I had a birth right and wanted none. It took us about four minutes to sort out, and our mother about four years to stop crying about it.",
+    "My sister up on deck {deck} had two children and wanted a third. I had a birth right and wanted none. It took us about four minutes to sort out, and our mother about four years to stop crying about it.",
     "My sister's boy calls me Two. Short for something he's never finished saying. I've never asked him to finish it.",
     "Giving a right isn't sad. It was the best thing I owned, and I gave it to the people I love most. Most gifts aren't that tidy.",
-    "If you glide to {nb}, eat at the noodle stall by Ring {ring}. My sister runs it. Tell her Two sent you, and watch her pretend to be annoyed.",
+    "Before you go, eat at the noodle stall by Ring {ring}. My sister runs it. Tell her Two sent you, and watch her pretend to be annoyed.",
     "Going to a naming while you're here? Bring herbs, and say the dead person's name once, out loud. That's all anyone needs from a stranger.",
     "People ask if I mind. I mind my nephew's taste in music. That's all."
    ],
-   "knows": "Giving a birth right to a sibling: how a right passes between households, being a beloved extra relative, naming customs, family in a neighbouring drum, and why a childless life can be a full one."
+   "knows": "Giving a birth right to a sibling: how a right passes between households, being a beloved extra relative, naming customs, and why a childless life can be a full one."
   },
   {
    "role": "high-decker with a bright garden",
@@ -6200,7 +6200,7 @@
     "keeping a seat free with one outstretched leg"
    ],
    "lines": [
-    "There are seven of us on four places. You'd think it's cramped. It is cramped. It's also never once been quiet, and I'd miss that within a day.",
+    "There are seven of us on four shares. You'd think it's cramped. It is cramped. It's also never once been quiet, and I'd miss that within a day.",
     "I've never slept in a room on my own. I tried it once at an inn in {nb} and lay awake all night listening for somebody breathing.",
     "When Grandad's place comes free it'll be mine. I hope that's in about forty years, and I've told him so, and he says he'll do his best.",
     "The trick with a crowded table is to serve yourself last and slowly. By then everyone's arguing and you get the good end of the pot.",
@@ -6266,10 +6266,10 @@
     "We get less floor and fewer kays each, and in a bad year we'd feel it first. Everyone knows that. My mother says every good thing costs something, and I'm a good thing.",
     "If you eat in the halls here, sit where the big families sit. You'll be fed by six people, asked nine questions, and leave knowing more than any guidebook could tell you.",
     "{nb} has bigger flats and quieter children. I stayed there once. I lasted two nights and came home to be trodden on.",
-    "You can't marry here until you hold a place, and thirds wait longest. I'll be old when I wed, but I'll have had a very good party first.",
+    "Thirds wait longest for a place, and children wait on the place. I'll be old when I have mine, but I'll have had a very good party first.",
     "Invited home by a big family? Bring something to share. Not much: just enough for everyone to have one bite. That's the rule, and everyone will notice if you've kept it."
    ],
-   "knows": "Being a third child in a crowded holdings drum: thin shares, hand-me-downs, family loyalty, late marriage while waiting for a place, eating with big families in the halls, and how the neighbours see it."
+   "knows": "Being a third child in a crowded holdings drum: thin shares, hand-me-downs, family loyalty, waiting longest for a place, eating with big families in the halls, and how the neighbours see it."
   },
   {
    "role": "commons meter reader",
@@ -6300,7 +6300,7 @@
     "The kitchens worth being invited into are the ones with the worst numbers: busy pots, full tables. If someone asks you to stay for stew, say yes.",
     "The reader in {nb} does the job from a desk and never knocks. I've told them they're missing the best part, which is the biscuits."
    ],
-   "knows": "Reading the commons meters in a crowded drum: leaks, heat and food credits, households that eat more than their places, discretion and kindness at the door, guests on the meters, and how the neighbours do the job."
+   "knows": "Reading the commons meters in a crowded drum: leaks, heat and food credits, households that eat more than their shares, discretion and kindness at the door, guests on the meters, and how the neighbours do the job."
   },
   {
    "role": "registry clerk",
@@ -6352,8 +6352,8 @@
     "explaining the draw to a guest with the salt cellars"
    ],
    "lines": [
-    "Couples who both hold places put their names in. First children first: a couple with none goes ahead of a couple with one. Then we draw in public, so nobody can say it was anything but chance.",
-    "There's one licence for every {n} funerals this year. I read the number out, and then I go home and sit quietly for a while.",
+    "Couples with a place put their names in. First children first: a couple with none goes ahead of a couple with one. Then we draw in public, so nobody can say it was anything but chance.",
+    "There's one licence for about every four funerals this year. I read the number out, and then I go home and sit quietly for a while.",
     "Licences can't be sold. People have offered me things. A tomato, once. I gave it back, then went straight out and bought one, because after that I wanted a tomato very badly.",
     "The draw's in this hall and guests can watch. Sit at the back. When a name comes out the room goes so quiet you can hear the lids on the pots.",
     "Some couples who don't win swap to {nb}. Anyone can glide out; that's the rule, and it's a good one, even on the days it costs us friends.",
@@ -6369,6 +6369,9 @@
     14
    ],
    "k": [
+    "open",
+    "steady",
+    "thin",
     "counted"
    ],
    "where": [
@@ -6386,13 +6389,13 @@
    "lines": [
     "It's a tiny rod under the skin of your arm. {name} had it done last month and said it was nothing. That's the same person who said the catch was nothing and was sick on my shoes.",
     "There's a dinner after. Your whole family, your favourite food, and everyone pretends it's a birthday. Mine's going to be noodles. I've been very clear about the noodles.",
-    "When you're grown, if you win a licence, the clinic takes it out. Mum says by then the Count will be down and nobody will be fitted at all. Mum says a lot of things.",
-    "My cousin in {nb} doesn't get fitted. I asked if I could move there and Dad said yes, as long as I take my own laundry.",
+    "When you're grown and you've a place, the clinic takes it out. Mum says that's a long way off and I should finish my noodles. Mum says a lot of things.",
+    "My cousin in {nb} had hers last year and says the dinner was better than her naming. I asked if I could have two dinners and Dad said yes, as long as I cook the second.",
     "If you're here next {weekday}, come to the hall. There'll be fitting dinners at half the tables and nobody minds a guest. Bring something sweet. Everyone brings something sweet.",
     "Everyone says it doesn't hurt. Everyone also goes very quiet in the queue. I'm going to tell the truth afterwards, whatever it was.",
     "Best rice ball on the ring is at the counter nearest the lifts. Don't tell anyone I told you. It's my spot."
    ],
-   "knows": "Being fourteen in a counted drum: the fitting at the clinic, the family dinner afterwards, friends' stories, the Count and what grown-ups say about par, the best rice ball on the ring, and cousins in drums that don't count."
+   "knows": "Being fourteen on Merrow: the fitting at the clinic, which nearly every drum does, the family dinner afterwards, friends' stories, having it out when you're grown and have a place, the best rice ball on the ring, and cousins in other drums."
   },
   {
    "role": "keeper of the Count board",
@@ -6415,7 +6418,7 @@
    ],
    "lines": [
     "Every morning I change the last four digits by hand. A machine could do it. People like to see a person do it. It makes the number feel answerable.",
-    "People against places. When I started, the gap made you wince. Now it's narrow enough for people to bet on. That's what a falling Count looks like: jokes.",
+    "People against shares. When I started, the gap made you wince. Now it's narrow enough for people to bet on. That's what a falling Count looks like: jokes.",
     "Guests aren't on the board. You're a visitor, not a number. Read it if you like. Most of us glance at it the way you'd check a clock.",
     "Every drum has counted at some point. {nb}'s old board hangs in a museum. One day ours will, and I'd like to be the one who carries it there.",
     "Stand here at lamp-dawn and watch the first commuters. They look at the board before the timetable. Nobody admits it.",
