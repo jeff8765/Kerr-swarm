@@ -17,6 +17,7 @@ import { local as roomLocal, shell as roomShell, ceilingWorks } from '../places/
 import { LOT_H } from '../city/plan.js';
 import { FIN } from '../places/street_parts.js';
 import { deckRadius } from '../core/drum.js';
+import { registerMiddle } from '../city/court.js';
 import { GIVEN, FAMILY } from '../core/content.js';
 import { Rng, mixHex, shadeHex } from '../core/util.js';
 import { furnish } from './roomkit_props.js';
@@ -322,4 +323,21 @@ export function drumCentre(key, spec, build) {
       s.zoneBox({ id: lot.id, place: spec.place, box: [lot.x0, -0.5, lot.z0, lot.x1, Math.max(H, 3.4), lot.z1], name: info.hall, sub: info.name + ' · ' + (c.open ? R(spec.line) || info.dish[0] : 'shut till ' + hhmm(hrs[0])), ambience: spec.ambience || 'hall', reverb: spec.reverb || 'hall', cell: info.key, headroom: H - 0.3 });
     } finally { T0.done(); }
   });
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// A court's middle: the same context, laid over the square inside the court's walkways, u with x and q with z.
+// ---------------------------------------------------------------------------------------------------------------
+// c.cu, c.cq: the crossing. c.R: how far a round thing may reach. c.top: the court's ceiling. spec: { floor band and field, title, tints ... }
+export function drumMiddle(key, spec, build) {
+  registerMiddle(key, async (s, m) => {
+    const [x0, z0, x1, z1] = m.R2, lot = { id: m.info.key + ':middle', kind: 'middle', use: 'middle.' + key, front: 'n', x0, z0, x1, z1, seed: (m.info.seed ^ 0x3c1f) >>> 0, name: '' };
+    const T = async () => { if (m.tick) await m.tick(); }, L = marketLocal(s, lot), c = context(s, lot, m.plan, m.game, L, false);
+    c.tick = T; c.H = c.top = m.TOP; c.open = true; c.dimOnly = true; c.cu = m.CX - x0; c.cq = m.CZ - z0; c.R = Math.min(c.W, c.D) / 2 - 0.7; c.court = m; c.title = spec.title || lowerName(m.info.name); c.shutLine = ''; c.clip = m.CLIP; c.night = c.hour >= 20 || c.hour < 6;
+    c.st = styleOf(c, spec); if (c.L.o.P(1, 0)[0] < c.L.o.P(0, 0)[0]) { c.cu = c.W - c.cu; } if (c.L.o.P(0, 1)[1] < c.L.o.P(0, 0)[1]) { c.cq = c.D - c.cq; }
+    c.round = true; furnish(c);
+    // a round of its own over the court's crossing
+    if (spec.round !== false) c.struct(() => { const g = c.g, r = Math.min(c.R, spec.r || 5.2), ring = (a, b, y) => c.lathe(c.cu, c.cq, [[a, y], [b, y]], { segs: 48, capTop: false, capBottom: false }), f = c.st.floor; g.mat(f[0], f[1]); c.lathe(c.cu, c.cq, [[r, 0.014], [0, 0.014]], { segs: 48, capBottom: false }); g.mat('mosaic', c.st.dado); ring(r + 0.35, r, 0.0145); g.mat('cast', '#c09a4c', { rough: -0.2 }); ring(r + 0.4, r + 0.35, 0.0155); });
+    await build(c); await T();
+  }, spec.paint ? { paint: true } : undefined);
 }
