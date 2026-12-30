@@ -46,7 +46,7 @@
 ## Any fed hole: mass sets the scale, not the layout
 At a fixed share of Eddington, luminosity (and so population) scales with hole mass. So does the swarm's mass, and the swarm radius grows as √M.
 - **The same for every hole mass:**
-  - swarm mass ÷ hole mass, nearly (~0.13 at 3%, ~1.1–1.3 at 30%, ~3.5–4.5 at the limit; a bit lower around small holes, whose light converts less well);
+  - swarm mass ÷ hole mass, nearly (~0.13 at 3%, ~2.2 at 30%, ~7 at the limit; a bit lower around small holes, whose light converts less well);
   - layer thickness as a share of radius (~5% at 3%);
   - the trapped-light support for a closed Lantern;
   - the verdict on rings.

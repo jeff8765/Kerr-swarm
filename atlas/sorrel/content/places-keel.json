@@ -90,8 +90,8 @@
   "r": 3050,
   "wall": null,
   "blurb": "Half a metre of Sorrel's own water held outside the jacket: the drum's X-ray shield and its reservoir, which nobody has seen and everyone has drunk.",
-  "text": "Two-thirds of Sorrel's water lies outside the jacket: about 53 million tonnes, half a metre deep over the sides and the front cap, pressed against the outer wall at a full g. It keeps the Lantern's X-rays out of the cold hydrogen and throws a quarter or more of them back into the mid-raft. Nobody goes out to it. The moat-keepers work in the Keel, at the Crossings in Ring Two, where it comes in across the jacket, is cleaned, and runs through the hull's coolant loop, which holds it near 17 °C. The X-rays split fifty to a hundred tonnes of it a day into hydrogen and oxygen, and recombiners in every cell put them back together.",
-  "detail": "Nobody may go out to it. The moat's whole leak allowance is about twenty kilograms a year, two buckets out of 53 million tonnes, and its cells close a puncture in about a second.",
+  "text": "Two-thirds of Sorrel's water lies outside the jacket: about 56 million tonnes, half a metre deep over the sides and the front cap, pressed against the outer wall at a full g. It keeps the Lantern's X-rays out of the cold hydrogen and throws a quarter or more of them back into the mid-raft. Nobody goes out to it. The moat-keepers work in the Keel, at the Crossings in Ring Two, where it comes in across the jacket, is cleaned, and runs through the hull's coolant loop, which holds it near 17 °C. The X-rays split fifty to a hundred tonnes of it a day into hydrogen and oxygen, and recombiners in every cell put them back together.",
+  "detail": "Nobody may go out to it. The moat's whole leak allowance is about twenty kilograms a year, two buckets out of 56 million tonnes, and its cells close a puncture in about a second.",
   "who": {
    "name": "Rafa Okonkwo",
    "age": 63,
@@ -117,8 +117,8 @@
   "r": 3025,
   "wall": null,
   "blurb": "Fifty metres of liquid hydrogen at 20 K wrapped round the whole drum: Sorrel's shield against cosmic rays, and the fuel it would burn in a Dark.",
-  "text": "The jacket is the largest thing Sorrel owns: about 450 million tonnes of liquid hydrogen, fifty metres thick over the hull and both end caps, kept at 20 K. It stops the cosmic rays that would otherwise pass through everyone in the drum. Nobody sees it. People know it only as the short dark of a glide train's Minute, and as the cold plant's bill: each watt of heat that creeps into the hydrogen costs about 47 watts to pump back out, which comes to 18 W a person. It is also the survival reserve's fuel. In a Dark the coolers stop, the jacket warms and boils a little, and every gram that boils off is burned in the fuel cells against the banked oxygen.",
-  "detail": "Each person's share is about 3.2 tonnes of hydrogen. A 55-day Dark would boil off about 4 kg a head, a little less than the fuel cells would burn. Nothing is vented.",
+  "text": "The jacket is the largest thing Sorrel owns: about 470 million tonnes of liquid hydrogen, fifty metres thick over the hull and both end caps, kept at 20 K. It stops the cosmic rays that would otherwise pass through everyone in the drum. Nobody sees it. People know it only as the short dark of a glide train's Minute, and as the cold plant's bill: each watt of heat that creeps into the hydrogen costs about 47 watts to pump back out, which comes to 18 W a person. It is also the survival reserve's fuel. In a Dark the coolers stop, the jacket warms and boils a little, and every gram that boils off is burned in the fuel cells against the banked oxygen.",
+  "detail": "Each person's share is about 3.3 tonnes of hydrogen, counting the front cap's extra hundred metres. A 55-day Dark would boil off about 4 kg a head, a little less than the fuel cells would burn. Nothing is vented.",
   "canon": "habitat-design.md",
   "tags": [
    "jacket",
@@ -411,7 +411,7 @@
   "r": null,
   "wall": null,
   "blurb": "The biggest of Sorrel's nine methanol yards: the drum's granary and its battery, kept in pure helium and guarded, mostly out of habit.",
-  "text": "Sorrel keeps about 140 kg of methanol for every person, in nine yards, one to a Ring, and Eight's is the largest. It is the granary, half a year of feedstock for the Mill and the Vats, and the battery: when the hole flickers and the beam dims, fuel cells run on it and the drum barely notices. Each person's share of the plant handles a dozen lethal doses a day, so the yard is guarded, and its halls are filled with pure helium, as the line decks' tubes are, so that nothing in them can burn. Anyone inside wears a mask. The guards have an easy time. When gin costs less than an apple, nobody in Sorrel comes here for a drink.",
+  "text": "Sorrel keeps about 95 kg of methanol for every person, in nine yards, one to a Ring, and Eight's is the largest. It is the granary, about four months of feedstock for the Mill and the Vats, and the battery: when the hole flickers and the beam dims, fuel cells run on it and the drum barely notices. Each person's share of the plant handles a dozen lethal doses a day, so the yard is guarded, and its halls are filled with pure helium, as the line decks' tubes are, so that nothing in them can burn. Anyone inside wears a mask. The guards have an easy time. When gin costs less than an apple, nobody in Sorrel comes here for a drink.",
   "detail": "No visitors: the halls are pure helium and entry is by mask and logbook. The first-aid lockers hold the modern antidote and, by tradition, a bottle of gin, the old one.",
   "who": {
    "name": "Olu Sandvik",
@@ -438,7 +438,7 @@
   "r": null,
   "wall": null,
   "blurb": "The banked oxygen and fuel cells that would carry Sorrel's air through a Dark, and the crews who drill for one every month.",
-  "text": "If the beam stopped, this is what would keep Sorrel breathing: about 35 kg of oxygen banked for every person, held liquid in tanks the size of halls, colder than anything in the drum but the jacket, and banks of fuel cells that burn it with hydrogen boiled off the jacket. They run the survival load (fans, scrubbers, coolant pumps) on a twentieth of the usual power for about 55 days. It last ran for real in the Eleven Days, 74 years ago; that crew's names are on the wall by the fuel cells, in grease pencil, varnished over. Once a month, at 03:00, a Ring's air goes over to the fuel cells for an hour. Upstairs the only sign is the fans dropping a note.",
+  "text": "If the beam stopped, this is what would keep Sorrel breathing: about 60 kg of oxygen banked for every person, held liquid in tanks the size of halls, colder than anything in the drum but the jacket, and banks of fuel cells that burn it with hydrogen boiled off the jacket. They run the survival load (fans, scrubbers, coolant pumps) on a twentieth of the usual power for about 55 days. It last ran for real in the Eleven Days, 74 years ago; that crew's names are on the wall by the fuel cells, in grease pencil, varnished over. Once a month, at 03:00, a Ring's air goes over to the fuel cells for an hour. Upstairs the only sign is the fans dropping a note.",
   "detail": "Dark drills can be watched from the gallery; the next is posted at every Keel lift. Low-deck schools visit, and the children are allowed to press nothing.",
   "who": {
    "name": "Grete Oyelaran",

@@ -161,7 +161,7 @@
   - Over the poles, inside ~1.3 radii, a 300 K fin can't cool at all.
 - **So rafts face the Lantern and radiate only from their backs,** in the shadow of their own fronts, like the James Webb telescope's sunshield. Their rectennas face that way anyway.
 - **The fronts are louvered infrared mirrors,** their slats tilted past the Lantern's edge so they throw its glow sideways, past the Shade, not back at it.
-- Rafts are laid out at ~3 m² per person (raft-transport.md's grid), sized for daily-life.md's 2 kWe life, so the Shade's rafts add up to ~41% of the Lantern's sky (~34% of sightlines, since some overlap). A raft running the full common budget needs ~3.0 m² of rectenna and ~3.3–4.2 m² of radiator per person (~3.5 with its hot loads at ~500 K), so it is built roomier (raft-habitat.md).
+- Rafts are laid out at ~3 m² per person (raft-transport.md's grid), sized for daily-life.md's 2 kWe life, so the Shade's rafts add up to ~41% of the Lantern's sky (~34% of sightlines, since some overlap). A raft running the full common budget needs ~3.0 m² of rectenna and ~3.5–4.3 m² of radiator per person (~3.7 with its hot loads at ~500 K), so it is built roomier (raft-habitat.md).
   - The fronts throw the Lantern's glow sideways, but it still crosses the outer Shade, and some lands on other rafts' backs. That adds ~15–40% to the 300 K panels' load, worst at the inner edge, so inner rafts are laid out at ~3.3–3.8 m² per person.
 - Radiators: ~1.9 m² per person, one-sided at 300 K, for the hull's ~0.8 kW at 2 kWe (~2.5 m² for the common budget's ~1 kW). Industry, data-hall and rectenna losses radiate hotter; the data halls' ~0.8 kW (interactive and batch) needs ~0.6 m² one-sided at ~400 K (raft-habitat.md).
 
@@ -170,7 +170,7 @@
 - The corona's hard X-rays (~5% of the light) partly pass through thin collectors, and ~20–40 W/m² reaches the Shade, with a median photon energy of ~90–120 keV. Rafts' thin fronts let it through, so it floods the space between their layers.
   - Its thermal bulk cuts off near ~160 keV, as in luminous active nuclei, but planning assumes a non-thermal tail carrying ~10% of the leak on to ~100 MeV, as in black-hole binaries' soft states. Thin layers hardly notice it; thick shields and the front cap do.
 - **Other rafts throw it back.** Rafts farther out face the Lantern, lit by the leak, and scatter a few percent of it outward, so the sky behind a raft glows at ~0.1–0.4 W/m² of 30–100 keV X-rays, ~2.5–10 Gy/h unshielded. Nobody works there in a suit: back crews ride closed sleds (raft-transport.md).
-- **The Lantern is a wide source,** 42–65° in half-angle, so a standing drum's sides take 0.4–0.7× the X-ray power of its front cap. An iron parasol over the front, as first planned, leaves the sides bare.
+- **The Lantern is a wide source,** 42–65° in half-angle, so a standing drum's sides take 0.5–0.8× the X-ray power of its front cap. An iron parasol over the front, as first planned, leaves the sides bare.
 - **For drums the hazard is heat.** The hydrogen jacket stops every X-ray but absorbs about half of them at 20 K, where each watt costs ~47 W of cooling. So drums carry their water as a moat ~0.5 m deep over their sides and front caps (~0.28 t per person in a 3 km drum, ~70% of its water). It lets only 0.1–0.7% of the X-ray energy reach the jacket, for 0.5–2 W of cryocooling per person, and replaces the iron parasol (habitat-design.md). With the MeV tail, each front cap also carries ~100 m more hydrogen (~1 t a person), which keeps homes near the front wall under 1 mGy/yr.
 - **For people outside a drum the hazard is dose.** Glide cars carry closed shells of ~1.3–6.2 t/m² of sealed water (polyethylene would bleed hydrogen; element-cycles.md), ~13 t per seat, and powered cars run in shielded tubes; a glide gives at most ~2.5 µGy (raft-transport.md).
 - **Cosmic rays still need the hydrogen jacket.** Near the Galactic Centre the cosmic-ray sea is ~1–4× local at the GeV energies that give most of the dose (Fermi-LAT). Residents, behind the jacket, moat and decks, take ~1 mSv/yr (habitat-design.md).
@@ -244,7 +244,6 @@
 | Conversion | 22% | 32% |
 | Light | ~15 kW | ~8.7 kW (~13.4 at the common budget) |
 | Heavy elements | ~6.0 t drum + 0.67 t ring truss + 0.6 t tiles + ~0.08 t parasol ≈ 7.4 t | ~6.0 t drum (its water doubling as its X-ray shield) + ~0.3 t of reserves (the tank farm's methanol and liquid oxygen, the banked survival oxygen) + ~0.2 t of water in travel shields (raft-transport.md) + ~0.05 t Lantern + raft truss (~0.05 t at 0.1 AU, up to ~1 t near the cap); planning 6.7 t |
-
 | Hydrogen | ~2.2 t | ~3.3 t (~1 t of it the front cap's extra, against the corona's MeV tail) |
 | Night storage (10²² swarm) | 240–480 kg of flywheel | Hours only, plus a survival reserve |
 | Hull radiator | ~1.2 m², two-sided | ~1.9 m², one-sided (~2.5 at the common budget) |
@@ -370,7 +369,7 @@ Not in the baseline. A Blandford–Znajek (BZ) tap draws on the hole's rotation 
 - Whether the disk wind's hydrogen is vented or bottled (Where the wind goes): vented, the cluster's gas lasts ~545 Myr instead of ~675; bottled, it has to reach the belt before it can be dropped. Also whether the cold hydrogen hanging over the Lantern's outer skin dims beams longer than ~1 cm.
 - Whether a foil blanket can hold a 100 km hydrogen slug's loss to a tenth over its fall (it must pass under ~2 × 10⁻⁴ of the light on it), where the boil-off goes, and how wide the rain's lanes and the Lantern's ports are (Growth at 30%).
 - How the Lantern is assembled and sealed in practice: From rings to the full swarm has it built from light pieces and closed as a whole, but not the order or how long the closing takes.
-- The best louvered fronts. Returned glow adds ~10–30% to radiator loads (The Shade), which is why inner rafts take more than 3 m² a person.
+- The best louvered fronts. Returned glow adds ~15–40% to radiator loads (The Shade), which is why inner rafts take more than 3 m² a person.
 - The disk's real brightness pattern around a spinning hole (planning: ~2.6× at the poles), and how fast its wind erodes the Lantern's mirrors.
 - Who runs the Lantern and its relays. economy.md and governance.md set out the options: a constitution in hardware, a cooperative of rafts, an order of keepers or regional blocs. (deliberately open)
 - Large-scale dynamics of the Shade, how far the hole wanders inside it, and how the Lantern's centring keeps up.

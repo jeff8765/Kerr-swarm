@@ -19,7 +19,7 @@
   - Fast cyclers are a raft's biggest store of energy, and can be braked a little at a time to stretch a beam cut.
   - Travel no longer argues for small rafts; the truss's metal does.
 - **Layout assumed:** drums stand with their axes toward the Lantern, all spinning the same way.
-- **Drum sides,** the problem this doc first turned up (the Lantern is a wide X-ray source, so a drum's sides take ~0.4–0.7× the X-ray power of its front), are settled in habitat-design.md: a drum's own water shields them (the moat).
+- **Drum sides,** the problem this doc first turned up (the Lantern is a wide X-ray source, so a drum's sides take ~0.5–0.8× the X-ray power of its front), are settled in habitat-design.md: a drum's own water shields them (the moat).
 
 ## Setting
 

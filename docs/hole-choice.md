@@ -107,7 +107,7 @@ Electricity delivered to the habitats, from full-swarm.md's model with the Lante
 | 10¹⁰ M☉ | 3.8 × 10⁴⁰ W | 74 pc | 1.1 × 10⁴⁰ W | 2.1 / 2.8 × 10⁴⁰ W | 5.5 × 10³⁶ / 1.4 × 10³⁷ | 1.9 / 4.6 × 10¹⁰ M☉ |
 
 - **Share of the disk's light that reaches the habitats as electricity:** ~23% around 10 M☉, rising to ~29% around 10¹⁰ M☉ as the light softens; ~28% around Sgr A*.
-- **Against the baseline:** the 2 kW/m² Lantern delivers ~25% counting the compute it runs (24% beamed to the habitats). The cooler skin buys ~12% more power for a Lantern nearly twice as wide (1.56 vs. 0.82 pc around Sgr A*), and slower messages.
+- **Against the baseline:** the 2 kW/m² Lantern delivers ~23–24%, all of it beamed to the habitats. The cooler skin buys ~20% more power for a Lantern nearly twice as wide (1.56 vs. 0.82 pc around Sgr A*), and slower messages.
 - **Jets** (spin held at 0.9, feed ×2.1) multiply the power by ~2 with heat engines or ~2.5 with direct conversion. Around 10 M☉, whose disk light converts worst, it's ×2.2 / ×2.9. Holding the spin at 0.8 gives ×2.6 / ×3.5.
 - **Shedding the jets' waste heat at 300 K** as well needs ~60% more radiating area with heat engines, ~30% with direct conversion.
 - **Everything scales with hole mass and feeding level.** At the Eddington limit it's ×3.3, but the disk flickers. Held at a fixed share of Eddington, a fed hole grows, and the civilization with it (full-swarm.md, Growth at 30%).
