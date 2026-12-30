@@ -154,7 +154,7 @@ Matches: moat
 
 ### Heliox
 
-The drums' air: 21 kPa of oxygen in ~80 kPa of helium. Sound runs ~1.8× faster, voices and wind instruments sound higher, and helium chills skin, so habitats run warm. See habitat-design.md.
+The drums' air: 21 kPa of oxygen in ~80 kPa of helium. Sound runs ~1.8× faster, voices keep their pitch but brighten, wind instruments sound higher, and helium chills skin, so habitats run warm. See habitat-design.md.
 
 Matches: heliox
 
@@ -670,7 +670,7 @@ Matches: Cowslip, Osier
 
 ### The Passing
 
-A festival held while another raft passes close to Merrow: choirs and kitchens trade songs and recipes with it across the light delay. A raft comes within ~2 AU about once in four years. See wander-year.md.
+A festival held while another raft passes close to Merrow: choirs and kitchens trade songs and recipes with it across the light delay. A raft comes within ~2 AU about once in two or three years. See wander-year.md.
 
 Matches: the Passing
 

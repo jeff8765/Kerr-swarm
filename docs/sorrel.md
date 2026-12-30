@@ -321,7 +321,7 @@ Every landmark in the atlas, outside in, with where it is (deck, Ring and Hour).
 - **The data-hall vaults**. Water-walled vaults in the mid-raft where Sorrel's worlds, tutors and messages run, and almost nobody goes.
 - **The Yards**. Where things go to be remade: Sorrel's share of the raft's industry and recycling, out in the mid-raft.
 - **The glide**. 140 seconds of weightless fall to the next drum, and the only view of outside most of Sorrel ever gets.
-- **The rectenna field**. In front of Sorrel, about 390 km² of rectennas take the Lantern's beam. Nobody goes, and nobody looks.
+- **The rectenna field**. In front of Sorrel, about 460 km² of rectennas take the Lantern's beam. Nobody goes, and nobody looks.
 
 
 ## What the atlas generates

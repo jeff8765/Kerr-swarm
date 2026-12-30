@@ -224,7 +224,7 @@
     "r": null,
     "wall": "front",
     "blurb": "Power in: about 160 GW crosses a rotary joint here, and you would never know it by ear.",
-    "text": "Behind the front flying hall's wall, at the hub of the moat's front tank, Sorrel's power comes in. The cell's rectennas deliver about 340 GW. About 160 GW of it crosses the rotary joint here into the turning drum, and the rest goes to the data halls, the Yards and the tubes. This is the quiet end. Nothing flows but current, so you hear fans, your own breath and somebody writing on a slate, and the joint crew read their instruments instead of listening for trouble. On the wall hangs the booking log, a line for every Booking Day as far back as the hall's records go, and almost every line says flat. The line for 74 years ago has eleven days ruled through it.",
+    "text": "Behind the front flying hall's wall, at the hub of the moat's front tank, Sorrel's power comes in. The cell's rectennas deliver about 400 GW. About 160 GW of it crosses the rotary joint here into the turning drum, and the rest goes to the data halls, the Yards and the tubes. This is the quiet end. Nothing flows but current, so you hear fans, your own breath and somebody writing on a slate, and the joint crew read their instruments instead of listening for trouble. On the wall hangs the booking log, a line for every Booking Day as far back as the hall's records go, and almost every line says flat. The line for 74 years ago has eleven days ruled through it.",
     "detail": "Crews only, through a service door off the front gate. The joint turns with the drum, once every 110 seconds; its other half is fixed to the raft and never turns.",
     "who": {
       "name": "Amaru Lind",
@@ -252,13 +252,13 @@
     "r": null,
     "wall": "back",
     "blurb": "Heat out: pipes as wide as rooms carry a river of ammonia through the great rotary joint. The loudest place in Sorrel.",
-    "text": "Everything Sorrel does ends here as heat. Pipes as wide as rooms bring it from every deck as ammonia, about 220 cubic metres of liquid a second, a river's worth, and pass it through the great rotary joint into the still part of the raft and out to the radiators. The joint turns with the drum at 0.55 turns a minute, and its seam creeps past at a slow walk. This is the loudest place in the drum: pumps, the churn of boiling flow, a roar you feel in your teeth. Crews wear ear cups and talk by hand. Beside the joint hangs a length of cracked seal from the Summer, 1,100 years ago, when this joint lost a third of Sorrel's heat flow for forty days.",
-    "detail": "About 130,000 kg of ammonia a second, boiled in the hull and condensed in the radiators. Window parties cross the hall on a roped line, with a guide, to the despun chamber.",
+    "text": "Everything Sorrel does ends here as heat. Pipes as wide as rooms bring it from every deck as ammonia, about 240 cubic metres of liquid a second, a river's worth, and pass it through the great rotary joint into the still part of the raft and out to the radiators. The joint turns with the drum at 0.55 turns a minute, and its seam creeps past at a slow walk. This is the loudest place in the drum: pumps, the churn of boiling flow, a roar you feel in your teeth. Crews wear ear cups and talk by hand. Beside the joint hangs a length of cracked seal from the Summer, 1,100 years ago, when this joint lost a third of Sorrel's heat flow for forty days.",
+    "detail": "About 140,000 kg of ammonia a second, boiled in the hull and condensed in the radiators. Window parties cross the hall on a roped line, with a guide, to the despun chamber.",
     "who": {
       "name": "Saoirse Tamm",
       "age": 38,
       "role": "joint crew",
-      "line": "Two hundred and twenty cubic metres a second, every second of my life. Best river in Sorrel, and I've never seen a drop of it."
+      "line": "Two hundred and forty cubic metres a second, every second of my life. Best river in Sorrel, and I've never seen a drop of it."
     },
     "canon": "ashgrove.md",
     "tags": [
@@ -323,8 +323,8 @@
     "hour": null,
     "r": null,
     "wall": null,
-    "blurb": "The back crews' dock behind the back axle, where nothing turns: suit racks, sled berths, a dose board and an old bet board.",
-    "text": "Through the despun chamber you come out on the still side, the dock behind the back axle where the raft keeps its crews for the radiator layer. Nothing turns, so nothing is up: lockers open in every direction, suits hang from the walls in rows like coats, and the sleds wait in their berths. The dose board shows each hand's year so far, read out at every shift change. The bet board is older. Crews bet on which star a raft's edge will cover next, and when, and the stake is a cup of tea, settled at the Axis Tea Room. A few bets on it were placed by hands long since gone up, and the crews still honour them.",
+    "blurb": "The back crews' dock behind the back axle, where nothing turns: coat racks, sled berths, a dose board and an old bet board.",
+    "text": "Through the despun chamber you come out on the still side, the dock behind the back axle where the raft keeps its crews for the radiator layer. Nothing turns, so nothing is up: lockers open in every direction, crew coats hang from the walls in rows with nobody in them, and the sleds wait in their berths. The dose board shows each hand's year so far, read out at every shift change. The bet board is older. Crews bet on which star a raft's edge will cover next, and when, and the stake is a cup of tea, settled at the Axis Tea Room. A few bets on it were placed by hands long since gone up, and the crews still honour them.",
     "detail": "Crews and Window guides only. Shifts change at 06:00, 14:00 and 22:00, and every hand comes and goes through the despun chamber like a Window child.",
     "canon": null,
     "tags": [
@@ -346,7 +346,7 @@
     "r": null,
     "wall": null,
     "blurb": "A black plain of panels across the whole back of the raft, where all of Sorrel's heat goes out to the sky.",
-    "text": "Behind Sorrel the back of the raft is a plain of black panels, flat in every direction to a horizon as straight as a rule. Sorrel's cell is 24.5 km on a side, and about 390 km² of it is panel at 300 K for the hull's heat, warm as a room. Hotter rows carry the data halls' heat at 350 K and the Yards' at up to 600 K. None of them glows, though a gloved hand near the hottest would feel it. The panels radiate one way only, aft, in the shadow of the raft's front, and the plain runs on past Sorrel's cell into the next drum's and the next, for the width of the raft. Above the horizon is the sky.",
+    "text": "Behind Sorrel the back of the raft is a plain of black panels, flat in every direction to a horizon as straight as a rule. Sorrel's cell is 24.5 km on a side, and about 390 km² of it is panel at 300 K for the hull's heat, warm as a room. Hotter rows carry the data halls' heat at 400 K and the Yards' at up to 600 K. None of them glows, though a sled passing the hottest warms on that side. The panels radiate one way only, aft, in the shadow of the raft's front, and the plain runs on past Sorrel's cell into the next drum's and the next, for the width of the raft. Above the horizon is the sky.",
     "detail": "About 2 m² of hull radiator for every person in Sorrel. The panels are the raft's; the crews who keep the rows behind Sorrel work out of its back axle.",
     "canon": "raft-habitat.md",
     "tags": [
@@ -523,8 +523,8 @@
     "hour": null,
     "r": null,
     "wall": null,
-    "blurb": "In front of Sorrel, about 390 km² of rectennas take the Lantern's beam. Nobody goes, and nobody looks.",
-    "text": "Round Sorrel's front cap and its tank of water, the front of the cell is a field of rectennas, about 390 km² of them, taking the Lantern's microwave beam at about a kilowatt a square metre and turning nine-tenths of it into current: about 340 GW for the cell, 160 GW of it for the drum. Nobody goes there. The beam would cook you, and the Lantern's hard X-rays strike the field face-on, lethal within minutes. Its diodes are diamond and gallium nitride, and machines replace them on a schedule. The power arriving today left the Lantern about eleven months ago, so nearly a year of Sorrel's lamps, kitchens and worlds is always on its way.",
+    "blurb": "In front of Sorrel, about 460 km² of rectennas take the Lantern's beam. Nobody goes, and nobody looks.",
+    "text": "Round Sorrel's front cap and its tank of water, the front of the cell is a field of rectennas, about 460 km² of them, taking the Lantern's microwave beam at about a kilowatt a square metre and turning nine-tenths of it into current: about 400 GW for the cell, 160 GW of it for the drum. Nobody goes there. The beam would cook you, and the Lantern's hard X-rays strike the field face-on, lethal within minutes. Its diodes are diamond and gallium nitride, and machines replace them on a schedule. The power arriving today left the Lantern about eleven months ago, so nearly a year of Sorrel's lamps, kitchens and worlds is always on its way.",
     "detail": "No window anywhere faces it, and nobody in Sorrel has seen it. The front axle crew watch its output on a board, and in the Eleven Days the board read zero.",
     "canon": "raft-habitat.md",
     "tags": [

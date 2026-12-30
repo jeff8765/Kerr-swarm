@@ -12,10 +12,10 @@
 - **Lifting is the bill; the trip is cheap.** Per kg of heavy element: ~4,000–8,000 GJ to take apart the star it's mixed into, ~14 GJ to launch it inward, ~85 GJ released on arrival, ~0.1 GJ to fabricate it into habitat.
 - **Old stars are too dim to lift themselves quickly.** On half their own light, a Sun-like star takes ~60 Myr and a red dwarf ~700 Myr. So the frontier runs on light beamed from the Lantern: ~0.2–0.4% of the mature civilization's electricity at the planning pace. A Lantern built ahead of its people could lift faster: spare output of ~1.8 × 10³⁶ W during the build-out lifts ~4–7 M☉ of heavy elements a year. The core pays in light; the frontier pays in metal. Outposts can still live on their stars' own light; only the mining needs the beam (governance.md).
 - **Payloads fall for ~1–1.5 Myr** from the disk (~2.5–4 Myr from the bulge's edge) and reach the Shade at ~420–520 km/s (up to ~570 from 0.4 kpc), ~1 keV per nucleon, against orbits of ~145–215 km/s.
-- **The catch is a momentum problem.** About 2 kg arriving prograde for each 1 kg retrograde keeps catchers on station, leaving ~90 GJ/kg to shed.
-  - That's ~12,000× what it takes to vaporize iron.
+- **The catch is a momentum problem.** About 2 kg arriving prograde for each 1 kg retrograde keeps catchers on station, leaving ~85 GJ/kg to shed.
+  - That's ~11,000× what it takes to vaporize iron.
   - So payloads either carry their own magnets for lossless braking, or are vaporized on purpose and caught as plasma, which sorts the elements on the way in.
-- **Arrival energy is a windfall locally and a rounding error globally:** ~900× what fabrication needs, so catchers run the foundries, but the whole stream is ~6 × 10⁻⁵ of the Lantern.
+- **Arrival energy is a windfall locally and a rounding error globally:** ~850× what fabrication needs, so catchers run the foundries, but the whole stream is ~6 × 10⁻⁵ of the Lantern.
 - **Sort at the source, build at the core.**
   - Shipping bulk star material moves ~47× the mass and pours ~100× the hole's appetite of gas into the central parsecs.
   - Condensation strips out hydrogen, helium and neon almost for free.
@@ -146,7 +146,7 @@ Payloads leave circular orbits by cancelling nearly all their orbital speed, the
   - The catch becomes the refinery.
 - **What the energy is worth:**
   - Locally, a windfall: ~850× the ~0.1 GJ/kg needed to turn the metal into habitat, so catchers run their own foundries and export the rest.
-  - Globally, a rounding error: at the planning pace the stream carries ~2 × 10³² W, ~4 × 10⁻⁵ of the Lantern's output.
+  - Globally, a rounding error: at the planning pace the stream carries ~3 × 10³² W, ~6 × 10⁻⁵ of the Lantern's output.
 
 ## Processing: sort there, build here
 **Don't ship bulk.**
@@ -180,7 +180,7 @@ Payloads leave circular orbits by cancelling nearly all their orbital speed, the
   - A person's 6.7 t from stars costs ~25–55 PJ at the minimum, ~50,000× the ~0.75 TJ to build their habitat.
   - From gas, ~0.1 TJ to ~0.4 PJ, depending on how much collecting costs. At the low end that's less than building the habitat, so a gas-fed frontier is limited by how fast gas arrives, not by energy.
   - energy-budget.md's 0.1 kWe growth line now pays mostly for metal: about that much per person at the start of the build-out, and a few watts once growth tracks the hole.
-- **Core and frontier depend on each other, but only slowly.** The core pays in light, the frontier in metal. Cut off from the beam, a frontier still lives on starlight: the nuclear stellar disk's stars could support ~10³¹ people, ~1–2% of the core, so a cut slows its mining but starves no one. With fusion it wouldn't need the beam even to mine. And ~1 Myr of metal is always falling, so an embargo wouldn't bite for a megayear. Neither side can coerce the other on any human timescale (governance.md). What each wants from the other is in economy.md § The frontier (6 Nov 2026, proposal): the core wants metal for new rafts, its one outlet for its placeless; the frontier, capped by starlight, wants beam to grow on.
+- **Core and frontier depend on each other, but only slowly.** The core pays in light, the frontier in metal. Cut off from the beam, a frontier still lives on starlight: the nuclear stellar disk's stars could support ~1–5 × 10³¹ people, ~1–3% of the core, so a cut slows its mining but starves no one. With fusion it wouldn't need the beam even to mine. And ~1 Myr of metal is always falling, so an embargo wouldn't bite for a megayear. Neither side can coerce the other on any human timescale (governance.md). What each wants from the other is in economy.md § The frontier (6 Nov 2026, proposal): the core wants metal for new rafts, its one outlet for its placeless; the frontier, capped by starlight, wants beam to grow on.
 - **Fuel after ~675 Myr.** When the cluster's hydrogen runs out, the hole has grown ~3.0× and eats ~0.03 M☉/yr. A simulation puts the Galaxy's own inflow from the CMZ to the central parsecs at about that today, so for a while the Galaxy feeds the hole by itself; as the hole keeps growing, the stream carries fuel too.
 
 ## Open questions

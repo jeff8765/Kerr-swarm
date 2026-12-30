@@ -82,7 +82,7 @@ Two layers. The commons is what the drum and raft run for everyone. The wallet i
 - **The year is the unit.** Beams are booked a year ahead (full-swarm.md), so a raft knows its energy for the year, and a wallet is naturally an annual allotment. Saving works by trade: one resident's banked kWh are another's spending.
 
 ## A day on the meter
-A weekday for a resident who works in the drum's strain library (food-system.md). The meals are cuisine.md's Vat-table day. The air is heliox, so voices ring high and rooms run warm (habitat-design.md).
+A weekday for a resident who works in the drum's strain library (food-system.md). The meals are cuisine.md's Vat-table day. The air is heliox, so voices ring bright and rooms run warm (habitat-design.md).
 
 | Time | What happens | kWh |
 |---|---|---|

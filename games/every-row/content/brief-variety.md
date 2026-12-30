@@ -138,7 +138,7 @@ Each has a file, an export, an id, the card, the deck it stands on, a palette no
 - **Light:** black and deep violet under near-ultraviolet lamps; white gloves and collars glowing; nothing else bright.
 - **Subject:** Carillon's signing choir. Sixty people on a raked stage signing the piece the big choirs are sending to Selkie tonight, in four parts a bar apart, so the hands make the round that the voices make (wander-year.md, Day 140). A conductor with one small lamp. Two hundred in the seats, many signing along. At the end, hands up and shaken everywhere.
 - **Reveal:** a foyer with a bill (TONIGHT: THE PIECE FOR SELKIE, IN HANDS), a felt curtain, dark, and then the gloves.
-- **Physics:** this is the room where the air does not matter, and that is its point: heliox puts every voice ten semitones up, and hands are the same in any air. What the drum does give it is the gap: Selkie is seventeen light-minutes off, so a clock over the stage counts the thirty-three minutes to the answer.
+- **Physics:** this is the room where the air does not matter, and that is its point: heliox brightens every voice, and hands are the same in any air. What the drum does give it is the gap: Selkie is seventeen light-minutes off, so a clock over the stage counts the thirty-three minutes to the answer.
 - **Moving:** sixty pairs of gloves (each a small bright shape moved in a vertex shader of your own: a part's hands move as one, the four parts a phrase apart), the conductor's lamp, the audience's hands, the clock.
 - **Before:** `squall_march` (overcast white, placards). **After:** `carillon_peal` (a bronze bell tower). A way out that suits: into the conductor's lamp.
 

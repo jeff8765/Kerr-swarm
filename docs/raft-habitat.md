@@ -99,7 +99,7 @@ At 2 kW and 3 m² per person:
 | Data halls (interactive ~100, batch ~60) / Yards / travel | ~160 / ~58 / ~20 GW |
 | Hull radiators (one-sided, ~283 K and ~330 K loops) | ~390 km² (~450–550 km² at the Shade's inner edge) |
 | Cryocoolers | ~3.6–4.0 GW (the moat's leak is the extra) |
-| Shield hydrogen / water | ~470 Mt / ~80 Mt (~56 Mt of it in the moat) |
+| Shield hydrogen / water | ~660 Mt (~470 Mt in the 50 m shell, the rest the front cap's extra) / ~80 Mt (~56 Mt of it in the moat) |
 | Banked oxygen, survival reserve | ~12 Mt |
 | Tank farm: methanol / liquid oxygen | ~19 Mt / ~29 Mt (its burn's ~26 Mt of CO₂ goes to tanks in the cold) |
 
@@ -252,7 +252,7 @@ At 2 kW and 3 m² per person:
 - **How many children.** A drum of 200 M has ~1.7 M births a year (people.md), so a block of 3,000 has ~25, and ~300 children under twelve, a tenth of the block.
 - **What stands there.** A play corner: swings, a slide, a climbing frame or a net, a seesaw, a roundabout, a sand or water table, stepping posts, a ball wall, games chalked on the paving, and a bench for whoever is minding. It keeps to a quarter of the court's floor or stands beside its middle, clear of the walks and the doors.
 - **What it costs.** ~200 m² of the court's 5,400, out of each person's 5 m² of park. A set is ~500 kg, ~12,500 kWh new at 25 kWh a kg (daily-life.md): ~4 kWh a head for the block, under two dinners each, once. Most sets are older than anyone who plays on them, and are remade a part at a time. Light is by floor area, so the corner costs what the same paving cost before (Open height).
-- **Not every court has one.** A set rings like anything else in a court, and children's voices are the highest in a drum of high voices (Life inside), so where it goes is each block's argument, and the one household in seven with a court window argues loudest. In Chervil about one court in three has a set: two in three in the family quarters and about one in ten round the works. A court without one sends its children next door.
+- **Not every court has one.** A set rings like anything else in a court, and children's voices are the brightest in a drum of bright voices (Life inside), so where it goes is each block's argument, and the one household in seven with a court window argues loudest. In Chervil about one court in three has a set: two in three in the family quarters and about one in ten round the works. A court without one sends its children next door.
 - **The day.** The smallest come in the morning with a parent or a grandparent on the bench. In school hours the corner is nearly empty. The rush is from half past three (ashgrove.md): every seat taken, two waiting at the swings, and as many children running round the set as on it. The older ones have it in the early evening. After lamp-down it stands empty under one lamp.
 - **Weight shows.**
   - **A swing is a clock for its deck.** On 2.2 m chains it takes 3.0 s over and back at the rim, 3.5 s on deck 201 and 4.2 s at half weight, whoever sits on it. A chain half as long at half weight swings like the rim's.

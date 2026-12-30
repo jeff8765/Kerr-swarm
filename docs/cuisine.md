@@ -120,7 +120,7 @@ Two points frame it:
 | Dinner | Mycelium steak basted with butter and cultivated beef fat; frites; béarnaise with tarragon; salad with cherry tomatoes; a glass of wine; crème caramel | 869 | 2.48 |
 | **Day, all-in** | ~85 g protein; ~100 g of Garden produce | **2,199** | **7.75 (323 W)** |
 
-- **The Vat table costs ~2.1 kWh a day more (≈93 W).** Against Mill-starch prices, the premium splits into precision proteins 0.86 kWh, Garden 0.39 (for ~100 g of produce), mycelium 0.35, cultivated fat 0.29, plant cells 0.27 and protein flour 0.13. Dairy, egg and gluten are the biggest line, bigger than meat. Ribosome reactors would cut 0.7 kWh a day, about a third of the premium.
+- **The Vat table costs ~2.25 kWh a day more (≈94 W).** Against Mill-starch prices, the premium splits into precision proteins 0.86 kWh, Garden 0.39 (for ~100 g of produce), mycelium 0.35, cultivated fat 0.29, plant cells 0.27 and protein flour 0.13. Dairy, egg and gluten are the biggest line, bigger than meat. Ribosome reactors would cut 0.7 kWh a day, about a third of the premium.
 - **The Mill table costs the same per calorie at every meal (~1.8 Wh/kcal); the Vat table runs 2.4–2.9.**
 - **The Vat day is food-system.md's common day, re-priced.** That diet comes to 8.0 kWh (332 W) at these efficiencies, down from 10.9 at planning values.
 - **Food isn't where tight energy bites first.** On the common budget (3.1 kWe) the Mill table is 7% and the Vat table 10%. On the lean budget (0.96 kWe) they're 24% and 34%.
